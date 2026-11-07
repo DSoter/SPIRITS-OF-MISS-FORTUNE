@@ -3,6 +3,7 @@ using UnityEngine;
 public class LuckyNumberManager : MonoBehaviour
 {
     [SerializeField] LuckyNumberDisplay numberDisplay;
+    [SerializeField] CharacterAbilityManager characterAbilityManager;
     private int numberOfFaces;
     private int actualFace;
 
@@ -14,10 +15,11 @@ public class LuckyNumberManager : MonoBehaviour
             numberDisplay = FindAnyObjectByType<LuckyNumberDisplay>();
         }
         numberDisplay.ChangeDisplayedNumber(actualFace);
-        numberOfFaces = transform.GetComponent<CharacterAbilityManager>().GetNumberOfFaces();
+        characterAbilityManager = FindAnyObjectByType<CharacterAbilityManager>();
+        numberOfFaces = characterAbilityManager.GetNumberOfFaces();
     }
 
-    public void UpdateNumber() { 
+    public void UpdateNumber(Vector3 playerPosition, Vector3 attackDirection) { 
         if (actualFace < numberOfFaces)
         {
             actualFace++;
@@ -27,13 +29,13 @@ public class LuckyNumberManager : MonoBehaviour
             actualFace = 1;
         }
         numberDisplay.ChangeDisplayedNumber(actualFace);
-        ExecutePlayerAbilities(actualFace);
+        ExecutePlayerAbilities(actualFace, playerPosition, attackDirection);
         DoEnemiesActions();
     }
 
-    private void ExecutePlayerAbilities(int actualFace)
+    private void ExecutePlayerAbilities(int actualFace, Vector3 playerPosition, Vector3 attackDirection)
     {
-        //toda la logica de que el jugador haga sus cosos en este script u otro
+        StartCoroutine(characterAbilityManager.ExecuteAbilities(actualFace, playerPosition, attackDirection));
     }
     private void DoEnemiesActions()
     {

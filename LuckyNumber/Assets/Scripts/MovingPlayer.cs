@@ -4,7 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using DG.Tweening;
-public class MovingPlayer : MonoBehaviour
+public class MovingPlayer : MonoBehaviour 
 {
 
     //System imputs
@@ -13,6 +13,7 @@ public class MovingPlayer : MonoBehaviour
 
     //Moving and looking logic
     private Vector2 lookingDirection;
+    private Vector3 attackDirection;
     private bool isMoving;
     [SerializeField] float moveTime;
 
@@ -65,6 +66,7 @@ public class MovingPlayer : MonoBehaviour
     {
         
         Vector3 moveDirection = new Vector3(lookingDirection.x, lookingDirection.y, 0);
+        attackDirection = moveDirection;
         transform.DOMove(transform.position + moveDirection, moveTime);
 
         yield return new WaitForSeconds(moveTime);
@@ -73,7 +75,7 @@ public class MovingPlayer : MonoBehaviour
     }
     private void DoLuckyNumberActions()
     {
-        luckyNumberManager.UpdateNumber();
+        luckyNumberManager.UpdateNumber(transform.position,attackDirection);
     }
     private void OnEnable()
     {

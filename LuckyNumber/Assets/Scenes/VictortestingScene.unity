@@ -923,6 +923,7 @@ GameObject:
   m_Component:
   - component: {fileID: 846814821}
   - component: {fileID: 846814822}
+  - component: {fileID: 846814823}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameController
@@ -958,7 +959,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LuckyNumberManager
   numberDisplay: {fileID: 659892043}
+  characterAbilityManager: {fileID: 0}
+--- !u!114 &846814823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846814820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73168703e6af195449427320d1e4af39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAbilityManager
   numberOfFaces: 6
+  maxHealth: 3
+  emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+  timeBetweenAbilities: 0.3
+  defaultCharacterDefaultAbility: {fileID: 11400000, guid: 06572d7a41fa14f4faa7a81286631a8b, type: 2}
 --- !u!1 &978060352
 GameObject:
   m_ObjectHideFlags: 0
@@ -3007,6 +3025,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 32a4239f60b741545a4a0fe70d01c8cf, type: 3}
+--- !u!1001 &4285996728440872248
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2157946043452805989, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2157946043452805989, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2157946043452805989, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2157946043452805989, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2157946043452805989, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2157946043452805989, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2157946043452805989, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2157946043452805989, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2157946043452805989, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2157946043452805989, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+      propertyPath: m_Name
+      value: empty
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c38b4e10b65719146b55873f054993c8, type: 3}
 --- !u!1001 &8511297456467069635
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3022,7 +3097,7 @@ PrefabInstance:
     - target: {fileID: 2438126605918191685, guid: c2fdac99fd5f7444db7a814aec91f93c, type: 3}
       propertyPath: luckyNumberManager
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 846814822}
     - target: {fileID: 4544267670341652397, guid: c2fdac99fd5f7444db7a814aec91f93c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.5
@@ -3111,3 +3186,4 @@ SceneRoots:
   - {fileID: 35100832}
   - {fileID: 2052001429}
   - {fileID: 846814821}
+  - {fileID: 4285996728440872248}
