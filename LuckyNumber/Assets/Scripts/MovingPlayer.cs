@@ -14,7 +14,7 @@ public class MovingPlayer : MonoBehaviour
     //Moving and looking logic
     private Vector2 lookingDirection;
     private Vector3 attackDirection;
-    private bool isMoving;
+    public bool isMoving;
     [SerializeField] float moveTime;
 
     //LuckyNumberManager
@@ -39,15 +39,13 @@ public class MovingPlayer : MonoBehaviour
     }
     private void TryToMove()
     {
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, lookingDirection,1);
-        Debug.Log(lookingDirection);
+        RaycastHit2D hit = Physics2D.Raycast(transform.position + (new Vector3(lookingDirection.x * 0.9f, lookingDirection.y*0.9f,0)), lookingDirection,0.2f);
         if (hit.collider != null){
             //se ha detectado algo a 1 o menos
             string tag = hit.collider.tag;
-            Debug.Log("Se ha chocado con algo");
             if (tag == "Wall" || tag == "Enemy")
             {
-                Debug.Log("Se ha intentado mover hacia un muro");
+                Debug.Log("Se ha intentado mover hacia un muro o enemigo");
             }
             else
             { 
@@ -64,18 +62,16 @@ public class MovingPlayer : MonoBehaviour
     }
     private IEnumerator MovePlayerAndWait()
     {
-        
+        isMoving = true;
         Vector3 moveDirection = new Vector3(lookingDirection.x, lookingDirection.y, 0);
         attackDirection = moveDirection;
         transform.DOMove(transform.position + moveDirection, moveTime);
-
         yield return new WaitForSeconds(moveTime);
         DoLuckyNumberActions();
-        isMoving = false;
     }
     private void DoLuckyNumberActions()
     {
-        luckyNumberManager.UpdateNumber(transform.position,attackDirection);
+        StartCoroutine(luckyNumberManager.UpdateNumber(transform,attackDirection));
     }
     private void OnEnable()
     {

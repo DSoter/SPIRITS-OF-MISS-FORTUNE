@@ -1,9 +1,12 @@
+using System.Collections;
 using UnityEngine;
 
 public class LuckyNumberManager : MonoBehaviour
 {
     [SerializeField] LuckyNumberDisplay numberDisplay;
     [SerializeField] CharacterAbilityManager characterAbilityManager;
+    [SerializeField] EnemiesManager enemiesManager;
+    private MovingPlayer playerScriptReference;
     private int numberOfFaces;
     private int actualFace;
 
@@ -19,7 +22,12 @@ public class LuckyNumberManager : MonoBehaviour
         numberOfFaces = characterAbilityManager.GetNumberOfFaces();
     }
 
-    public void UpdateNumber(Vector3 playerPosition, Vector3 attackDirection) { 
+    public IEnumerator UpdateNumber(Transform playerTransform, Vector3 attackDirection) {
+        Vector3 playerPosition = playerTransform.position;
+        if (playerScriptReference == null) {
+            playerScriptReference = playerTransform.gameObject.GetComponent<MovingPlayer>();
+        }
+        playerScriptReference.isMoving = true;
         if (actualFace < numberOfFaces)
         {
             actualFace++;
@@ -29,16 +37,9 @@ public class LuckyNumberManager : MonoBehaviour
             actualFace = 1;
         }
         numberDisplay.ChangeDisplayedNumber(actualFace);
-        ExecutePlayerAbilities(actualFace, playerPosition, attackDirection);
-        DoEnemiesActions();
-    }
+        yield return(StartCoroutine(characterAbilityManager.ExecuteAbilities(actualFace, playerPosition, attackDirection)));
+        yield return (StartCoroutine(enemiesManager.DoEnemiesActions()));
 
-    private void ExecutePlayerAbilities(int actualFace, Vector3 playerPosition, Vector3 attackDirection)
-    {
-        StartCoroutine(characterAbilityManager.ExecuteAbilities(actualFace, playerPosition, attackDirection));
-    }
-    private void DoEnemiesActions()
-    {
-        //llamar al gestor de enemigos para que ejecute la accion de todos los enemigos
+        playerScriptReference.isMoving = false;
     }
 }

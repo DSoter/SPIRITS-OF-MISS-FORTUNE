@@ -10,19 +10,46 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f416d524c8a12fc45813c79ec50b52ea, type: 3}
-  m_Name: Testing1
+  m_Name: ConeDamage
   m_EditorClassIdentifier: Assembly-CSharp::BaseDamageAbility
-  abilityName: SelfDefenseRush
+  abilityName: SaltSplash
   attackHitbox: {fileID: 2452292434063309925, guid: 94a7525492874c94da66631f06cc7421, type: 3}
   baseDamage: 1
   tilesAffected:
   - coordX: 1
-    coordY: 1
-    coordZ: 0
-  - coordX: 1
     coordY: 0
     coordZ: 0
-  - coordX: 1
+    damagePoint: 1
+  - coordX: 2
+    coordY: 1
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 2
     coordY: -1
     coordZ: 0
-  posibleFaces: 020000000400000006000000i
+    damagePoint: 1
+  - coordX: 2
+    coordY: 0
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 3
+    coordY: -2
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 3
+    coordY: -1
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 3
+    coordY: 0
+    coordZ: 0
+    damagePoint: 0
+  - coordX: 3
+    coordY: 1
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 3
+    coordY: 2
+    coordZ: 0
+    damagePoint: 1
+  posibleFaces: 010000000500000006000000i

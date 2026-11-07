@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class AttackHitbox : MonoBehaviour
 {
-    [SerializeField] private int Damage;
+    public int Damage { get; set; }
     private void Awake()
     {
         StartCoroutine(WaitAndDestroy());
@@ -14,10 +14,12 @@ public class AttackHitbox : MonoBehaviour
     {
         if (collision != null)
         {
+            Debug.Log("El ataque ha chocado contra algo");
             if (collision.gameObject.tag == "Enemy")
             {
+                Debug.Log("Ha chocado contra un enemigo el ataque");
                 //Lo comentamos porque todavia no existe una clase enemy
-                //collision.gameObject.GetComponent<Enemy>().TakeDamage(Damage);
+                collision.gameObject.GetComponent<Enemy>().TakeDamage(Damage);
                 
             }
         }
@@ -26,6 +28,6 @@ public class AttackHitbox : MonoBehaviour
     private IEnumerator WaitAndDestroy()
     {
         yield return new WaitForSeconds(0.3f);
-        Destroy(gameObject);
+        Destroy(transform.parent.gameObject);
     }
 }

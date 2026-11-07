@@ -14,7 +14,6 @@ public class Ability
     {
         this.AbilityName = AbilityName;
         this.Face = Face;
-        Debug.Log(this.Face.Length);
         this.tipo= type;
     }
     public virtual void ExecuteAbility(Vector3 playerPosition, Vector3 attackDirection)
