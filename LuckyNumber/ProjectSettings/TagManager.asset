@@ -48,6 +48,9 @@ TagManager:
   - name: Foreground
     uniqueID: 2958984765
     locked: 0
+  - name: UI
+    uniqueID: 65572363
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
