@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4544267670341652397}
   - component: {fileID: 8954878697419718994}
+  - component: {fileID: 2438126605918191685}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -92,3 +93,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2438126605918191685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5932980487631296006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68c8e55605e194f4f85653f2f04e6c4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovingPlayer
+  moveTime: 0.3
+  luckyNumberManager: {fileID: 0}
