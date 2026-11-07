@@ -42,4 +42,25 @@ public class LuckyNumberManager : MonoBehaviour
 
         playerScriptReference.isMoving = false;
     }
+    public IEnumerator UpdateNumberWithoutAttack(Transform playerTransform, Vector3 attackDirection)
+    {
+        Vector3 playerPosition = playerTransform.position;
+        if (playerScriptReference == null)
+        {
+            playerScriptReference = playerTransform.gameObject.GetComponent<MovingPlayer>();
+        }
+        playerScriptReference.isMoving = true;
+        if (actualFace < numberOfFaces)
+        {
+            actualFace++;
+        }
+        else
+        {
+            actualFace = 1;
+        }
+        numberDisplay.ChangeDisplayedNumber(actualFace);
+        yield return (StartCoroutine(enemiesManager.DoEnemiesActions()));
+
+        playerScriptReference.isMoving = false;
+    }
 }

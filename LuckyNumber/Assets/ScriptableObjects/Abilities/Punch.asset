@@ -12,20 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f416d524c8a12fc45813c79ec50b52ea, type: 3}
   m_Name: Punch
   m_EditorClassIdentifier: Assembly-CSharp::BaseDamageAbility
-  abilityName: SelfDefenseRush
+  abilityName: Fortune's Blessing
   attackHitbox: {fileID: 2452292434063309925, guid: 94a7525492874c94da66631f06cc7421, type: 3}
   baseDamage: 1
   tilesAffected:
   - coordX: 1
-    coordY: 1
-    coordZ: 0
-    damagePoint: 1
-  - coordX: 1
     coordY: 0
     coordZ: 0
     damagePoint: 1
-  - coordX: 1
+  - coordX: 0
+    coordY: 1
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 0
     coordY: -1
     coordZ: 0
     damagePoint: 1
-  posibleFaces: 020000000400000006000000i
+  - coordX: -1
+    coordY: 0
+    coordZ: 0
+    damagePoint: 1
+  posibleFaces: 010000000300000006000000i

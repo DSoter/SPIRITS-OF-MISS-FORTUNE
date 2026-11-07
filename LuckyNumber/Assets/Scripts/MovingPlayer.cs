@@ -28,13 +28,23 @@ public class MovingPlayer : MonoBehaviour
         m_player = m_actions.Player;
         m_player.MovePlayer.performed += OnMove;
         m_player.MovePlayer.canceled += OnMove;
-       }
+        m_player.Attack.performed += OnAttack;
+        m_player.Attack.canceled += OnAttack;
+    }
     public void OnMove (InputAction.CallbackContext context){
         if (context.performed)
         {
             if (isMoving) { return; }
             lookingDirection = context.ReadValue<Vector2>();
             TryToMove();
+        }
+    }
+    public void OnAttack(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            if (isMoving) { return; }
+            DoLuckyNumberActions();
         }
     }
     private void TryToMove()
@@ -67,7 +77,11 @@ public class MovingPlayer : MonoBehaviour
         attackDirection = moveDirection;
         transform.DOMove(transform.position + moveDirection, moveTime);
         yield return new WaitForSeconds(moveTime);
-        DoLuckyNumberActions();
+        MoveWithoutAttack(transform, attackDirection);
+    }
+    private void MoveWithoutAttack(Transform transform, Vector3 attackDirection)
+    {
+        StartCoroutine(luckyNumberManager.UpdateNumberWithoutAttack(transform, attackDirection));
     }
     private void DoLuckyNumberActions()
     {

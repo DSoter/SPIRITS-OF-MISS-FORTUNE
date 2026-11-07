@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 
@@ -33,6 +34,7 @@ public class Enemy : MonoBehaviour
     }
     public void TakeTurn()
     {
+        Debug.Log("Camina");
         if (oddWalk == 0)
         {
             oddWalk = 1;
@@ -45,7 +47,8 @@ public class Enemy : MonoBehaviour
                 Debug.Log("El enemigo es to tonto");
             }
             else {
-                transform.position = transform.position + lookingDirection;
+                //MoveOneTile(lookingDirection);
+                transform.DOMove(transform.position + lookingDirection, enemyActionDuration);
             }
                 
         }
@@ -63,7 +66,8 @@ public class Enemy : MonoBehaviour
             }
             else
             {
-                transform.position = transform.position + lookingDirection;
+                //MoveOneTile(lookingDirection);
+                transform.DOMove(transform.position + lookingDirection, enemyActionDuration);
             }
         }
     }
@@ -101,5 +105,10 @@ public class Enemy : MonoBehaviour
     {
         //logica de ataque
         Debug.Log("Ha atacado al jugador");
+    }
+    private IEnumerator MoveOneTile(Vector3 lookingDirection)
+    {
+        transform.DOMove(transform.position + lookingDirection, enemyActionDuration);
+        yield return new WaitForSeconds(enemyActionDuration);
     }
 }

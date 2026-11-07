@@ -17,8 +17,8 @@
                     "priority": 0
                 },
                 {
-                    "name": "New action",
-                    "type": "Value",
+                    "name": "Attack",
+                    "type": "Button",
                     "id": "6e7b76d8-9db3-4d9d-a896-a0eefeb07a7c",
                     "expectedControlType": "",
                     "processors": "",
@@ -84,13 +84,90 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "",
-                    "id": "b8ddff52-e0f9-44aa-af64-95b376ac7405",
-                    "path": "",
+                    "name": "Arrows",
+                    "id": "7df7ae35-5aff-4bb3-aee5-b713b00548c9",
+                    "path": "2DVector",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "New action",
+                    "action": "MovePlayer",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "up",
+                    "id": "dfc5fd3a-7740-4f2b-8e38-343203413c16",
+                    "path": "<Keyboard>/upArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MovePlayer",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "down",
+                    "id": "06850876-4fd3-461a-88e7-e59b6d8de52d",
+                    "path": "<Keyboard>/downArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MovePlayer",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "left",
+                    "id": "18609a0c-b86c-4d34-b17e-ce9149ca4218",
+                    "path": "<Keyboard>/leftArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MovePlayer",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "right",
+                    "id": "fedc75f3-36b8-4106-a96b-02763ce47916",
+                    "path": "<Keyboard>/rightArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MovePlayer",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "b8ddff52-e0f9-44aa-af64-95b376ac7405",
+                    "path": "<Keyboard>/backspace",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2fb85ca1-e6e5-4f6f-8865-8659f09176e4",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "710dd610-82df-4e37-bb0e-22cbd3d36dd8",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Attack",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
