@@ -1,0 +1,32 @@
+using System.Collections;
+using UnityEngine;
+
+public class MainMenuController : MonoBehaviour
+{
+    [SerializeField] TransitionController _transition;
+
+    // Update is called once per frame
+    void Start()
+    {
+        StartCoroutine(TitleCoroutine());
+    }
+
+    private IEnumerator TitleCoroutine()
+    {
+        yield return new WaitForSeconds(2f); // Espera 2 segundos antes de desvelar la pantalla de título
+
+        _transition.ToggleState(); // Se revela la pantalla
+
+        while (_transition.IsInTransition) { yield return null; } // Esperar a que termine la animación
+
+        while(!Input.anyKeyDown ||_transition.IsInTransition) { yield return null; } // Esperar a que se pulse cualquier tecla
+
+        _transition.ToggleState(); // Se cierra la pantalla
+
+        while (_transition.IsInTransition) { yield return null; } // Espera a que termine la animación
+
+        yield return new WaitForSeconds(0.5f); // Esperar medio segundo de margen
+
+        Debug.Log($"Pasar a siguiente escena");
+    }
+}
