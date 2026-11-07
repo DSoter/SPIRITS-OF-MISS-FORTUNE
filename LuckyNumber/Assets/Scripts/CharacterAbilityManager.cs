@@ -11,6 +11,7 @@ public class CharacterAbilityManager : MonoBehaviour
 
     [SerializeField] int numberOfFaces;
     [SerializeField] int maxHealth;
+    private PreviewManager previewManager;
     private int actualHealth;
     private List<DamageAbility> damageAbilitiesArray = new List<DamageAbility>();
 
@@ -40,7 +41,42 @@ public class CharacterAbilityManager : MonoBehaviour
     }
     private void Awake()
     {
-      InitializeDefaultCharacter();  
+      InitializeDefaultCharacter();
+      previewManager = FindAnyObjectByType<PreviewManager>();
+    }
+    public void CalculatePreviewDamageAbilities(int luckyNumber, Vector3 playerPosition, Vector3 lookingDirection)
+    {
+        luckyNumber++;
+        if (luckyNumber > numberOfFaces){
+            luckyNumber = 1;
+        }
+        foreach(var ability in damageAbilitiesArray)
+        {
+            if (ability == null)
+            {
+                Debug.Log("Es nulo");
+            }
+            else
+            {
+                int[] Cara = ability.Face;
+                if (ability.Face.Contains(luckyNumber))
+                {
+                    int realDamage = ability.damage;
+                    foreach (BaseDamageAbility.TileAffected tile in ability.tilesAffected)
+                    {
+                        float x = tile.coordX * lookingDirection.x - tile.coordY * lookingDirection.y;
+                        float y = tile.coordX * lookingDirection.y - tile.coordY * lookingDirection.x;
+                        BaseDamageAbility.TileAffected auxTile = new BaseDamageAbility.TileAffected();
+                        auxTile.coordX = x + playerPosition.x;
+                        auxTile.coordY = y + playerPosition.y;
+                        auxTile.coordZ = 0;
+                        auxTile.damagePoint = tile.damagePoint;
+                        previewManager.RegisterTile(auxTile, PreviewManager.TypeTile.PlayerAttack);
+                    }
+                }
+            }
+        }
+        previewManager.PreviewTiles();
     }
     public IEnumerator ExecuteAbilities(int luckyNumber,Vector3 playerPosition, Vector3 lookingDirection)
     {
