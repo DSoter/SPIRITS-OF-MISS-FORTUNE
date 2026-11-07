@@ -1,7 +1,6 @@
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
-using DG.Tweening;
 
 public class StartText : MonoBehaviour
 {
@@ -30,5 +29,4 @@ public class StartText : MonoBehaviour
             .SetEase(Ease.InQuad)
             .SetLoops(-1, LoopType.Yoyo);
     }
-
 }
