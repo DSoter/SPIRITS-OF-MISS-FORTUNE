@@ -7,6 +7,9 @@ public class Enemy : MonoBehaviour
     [SerializeField] int maxHealth;
     [SerializeField] float durationDeathSeconds = 0.3f;
     [SerializeField] float durationAction = 0.3f;
+    [SerializeField] GameObject emptyParent;
+    [SerializeField] int selectionWeigh;
+
     public EnemiesManager enemiesManager { get; set; }
 
     public float enemyActionDuration
@@ -33,9 +36,9 @@ public class Enemy : MonoBehaviour
         yield return new WaitForSeconds(durationDeathSeconds);
         Destroy(gameObject);
     }
-    public virtual void TakeTurn()
+    public virtual float TakeTurn()
     {
-        
+        return durationAction;
     }
     protected bool CanMoveThisDirection(Vector3 lookingDirection)
     {
@@ -48,14 +51,300 @@ public class Enemy : MonoBehaviour
         }
         return true;
     }
-    protected bool IsNextToPlayer(Vector3 lookingDirection)
+    protected bool IsNextToPlayer()
     {
         Vector3 playerPosition  = enemiesManager.PlayerReference.transform.position;
-        if (Mathf.Abs(playerPosition.x - lookingDirection.x) + Mathf.Abs(playerPosition.y - lookingDirection.y) <= 1)
+        if (Mathf.Abs(playerPosition.x - transform.position.x) + Mathf.Abs(playerPosition.y - transform.position.y) <= 1)
         {
             return true;
         }
         return false;
+    }
+    protected Vector3 TurnToPlayerEvadingWalls()
+    {
+        Vector3 playerPosition = enemiesManager.PlayerReference.transform.position;
+        Vector3 lookingDirection;
+        float x = playerPosition.x - transform.position.x;
+        float y = playerPosition.y - transform.position.y;
+        if (Mathf.Abs(x) >= Mathf.Abs(y))
+        {
+            if (x < 0)
+            {
+                lookingDirection = Vector3.left;
+                if (!isPathEnemyFree(lookingDirection, Mathf.Abs(x)))
+                {
+                    if (y < 0)
+                    {
+                        lookingDirection = Vector3.down;
+                        if (isPathEnemyFree(lookingDirection, Mathf.Abs(y)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.up;
+                        }
+                    }
+                    else
+                    {
+                        lookingDirection = Vector3.up;
+                        if (isPathEnemyFree(lookingDirection, Mathf.Abs(y)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.down;
+                        }
+                    }
+                }
+                else { return lookingDirection; }
+
+            }
+            else
+            {
+                lookingDirection = Vector3.right;
+                if (!isPathEnemyFree(lookingDirection, Mathf.Abs(x)))
+                {
+                    if (y < 0)
+                    {
+                        lookingDirection = Vector3.down;
+                        if (isPathEnemyFree(lookingDirection, Mathf.Abs(y)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.up;
+                        }
+                    }
+                    else
+                    {
+                        lookingDirection = Vector3.up;
+                        if (isPathEnemyFree(lookingDirection, Mathf.Abs(y)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.down;
+                        }
+                    }
+                }
+                else { return lookingDirection; }
+            }
+        }
+        else
+        {
+            if (y < 0)
+            {
+                lookingDirection = Vector3.down;
+                if (!isPathEnemyFree(lookingDirection, Mathf.Abs(y)))
+                {
+                    if (x < 0)
+                    {
+                        lookingDirection = Vector3.left;
+                        if (isPathEnemyFree(lookingDirection, Mathf.Abs(x)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.right;
+                        }
+                    }
+                    else
+                    {
+                        lookingDirection = Vector3.right;
+                        if (isPathEnemyFree(lookingDirection, Mathf.Abs(x)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.left;
+                        }
+                    }
+                }
+                else { return lookingDirection; }
+
+            }
+            else
+            {
+                lookingDirection = Vector3.up;
+                if (!isPathEnemyFree(lookingDirection, Mathf.Abs(y)))
+                {
+                    if (x < 0)
+                    {
+                        lookingDirection = Vector3.left;
+                        if (isPathEnemyFree(lookingDirection, Mathf.Abs(x)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.right;
+                        }
+                    }
+                    else
+                    {
+                        lookingDirection = Vector3.right;
+                        if (isPathEnemyFree(lookingDirection, Mathf.Abs(x)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.left;
+                        }
+                    }
+                }
+                else { return lookingDirection; }
+            }
+        }
+    }
+    protected Vector3 TurnToPlayer()
+    {
+        Vector3 playerPosition = enemiesManager.PlayerReference.transform.position;
+        Vector3 lookingDirection;
+        float x = playerPosition.x - transform.position.x;
+        float y = playerPosition.y - transform.position.y;
+        if (Mathf.Abs(x) >= Mathf.Abs(y))
+        {
+            if (x < 0)
+            {
+                lookingDirection = Vector3.left;
+                if (!isPathFree(lookingDirection, Mathf.Abs(x)))
+                {
+                    if (y < 0)
+                    {
+                        lookingDirection = Vector3.down;
+                        if (isPathFree(lookingDirection, Mathf.Abs(y)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.up;
+                        }
+                    }
+                    else
+                    {
+                        lookingDirection = Vector3.up;
+                        if (isPathFree(lookingDirection, Mathf.Abs(y)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.down;
+                        }
+                    }
+                }
+                else { return lookingDirection; }
+
+            }
+            else
+            {
+                lookingDirection = Vector3.right;
+                if (!isPathFree(lookingDirection, Mathf.Abs(x)))
+                {
+                    if (y < 0)
+                    {
+                        lookingDirection = Vector3.down;
+                        if (isPathFree(lookingDirection, Mathf.Abs(y)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.up;
+                        }
+                    }
+                    else
+                    {
+                        lookingDirection = Vector3.up;
+                        if (isPathFree(lookingDirection, Mathf.Abs(y)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.down;
+                        }
+                    }
+                }
+                else { return lookingDirection; }
+            }
+        }
+        else
+        {
+            if (y < 0)
+            {
+                lookingDirection = Vector3.down;
+                if (!isPathFree(lookingDirection, Mathf.Abs(y)))
+                {
+                    if (x < 0)
+                    {
+                        lookingDirection = Vector3.left;
+                        if (isPathFree(lookingDirection, Mathf.Abs(x)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.right;
+                        }
+                    }
+                    else
+                    {
+                        lookingDirection = Vector3.right;
+                        if (isPathFree(lookingDirection, Mathf.Abs(x)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.left;
+                        }
+                    }
+                }
+                else { return lookingDirection; }
+
+            }
+            else
+            {
+                lookingDirection = Vector3.up;
+                if (!isPathFree(lookingDirection, Mathf.Abs(y)))
+                {
+                    if (x < 0)
+                    {
+                        lookingDirection = Vector3.left;
+                        if (isPathFree(lookingDirection, Mathf.Abs(x)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.right;
+                        }
+                    }
+                    else
+                    {
+                        lookingDirection = Vector3.right;
+                        if (isPathFree(lookingDirection, Mathf.Abs(x)))
+                        {
+                            return lookingDirection;
+                        }
+                        else
+                        {
+                            return Vector3.left;
+                        }
+                    }
+                }
+                else { return lookingDirection; }
+            }
+        }
     }
     protected bool isMovingTowardsPlayer(Vector3 lookingDirection)
     {
@@ -87,17 +376,104 @@ public class Enemy : MonoBehaviour
         }
         return false;
     }
-    protected void Attack(Vector3 lookingDirection)
+    protected bool isPathFree(Vector3 lookingDirection, float raycastLentgh)
     {
-        Debug.Log("Ha atacado al jugador");
+        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position + lookingDirection * 0.9f, lookingDirection,raycastLentgh);
+        Debug.Log(lookingDirection);
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.collider != null)
+            {
+                //se ha detectado algo a 1 o menos
+                string tag = hit.collider.tag;
+                if (tag == "Wall" || tag == "Enemy")
+                {
+                    return false;
+                }
+                if (tag == "Player")
+                {
+                    return true;
+                }
+            }
+        }
+        return true;
+    }
+    protected bool isPathEnemyFree(Vector3 lookingDirection, float raycastLentgh)
+    {
+        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position + lookingDirection * 0.9f, lookingDirection, raycastLentgh);
+        Debug.Log(lookingDirection);
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.collider != null)
+            {
+                //se ha detectado algo a 1 o menos
+                string tag = hit.collider.tag;
+                if ( tag == "Enemy")
+                {
+                    return false;
+                }
+                if (tag == "Player")
+                {
+                    return true;
+                }
+            }
+        }
+        return true;
+    }
+    protected void Attack(Vector3 lookingDirection, EnemyAttack enemyAttack)
+    {
+        if(enemyAttack.attackAnimation == null)
+        {
+            AttackWithoutRotation(lookingDirection, enemyAttack);
+        }
+        else
+        {
+            AttackWithRotation(lookingDirection, enemyAttack);
+        }
+    }
+    protected void AttackWithoutRotation(Vector3 lookingDirection, EnemyAttack enemyAttack)
+    {
+        Transform parent = Instantiate(emptyParent, transform.position, Quaternion.identity).transform;
+        BaseDamageAbility.TileAffected[] tilesToAttack =  enemyAttack.TileAffecteds;
+        foreach (var tile in tilesToAttack)
+        {
+            float x = tile.coordX * lookingDirection.x - tile.coordY * lookingDirection.y;
+            float y = tile.coordX * lookingDirection.y - tile.coordY * lookingDirection.x;
+            Vector3 attackPosition = new Vector3(x + transform.position.x, y + transform.position.y, 0);
+            GameObject attack = Instantiate(enemyAttack.attackHitbox, attackPosition, Quaternion.identity, parent);
+            attack.GetComponent<AttackHitbox>().Damage = tile.damagePoint;
+        }
+    }
+    protected void AttackWithRotation(Vector3 lookingDirection, EnemyAttack enemyAttack)
+    {
+        Transform parent = Instantiate(emptyParent, transform.position, Quaternion.identity).transform;
+        foreach (BaseDamageAbility.TileAffected tile in enemyAttack.TileAffecteds)
+        {
+            Vector3 nuevaPosicion = new Vector3(transform.position.x + tile.coordX, transform.position.y + tile.coordY, transform.position.z);
+            GameObject attack = Instantiate(enemyAttack.attackHitbox, nuevaPosicion, Quaternion.identity, parent);
+            attack.GetComponent<AttackHitbox>().Damage = tile.damagePoint;
+        }
+        Instantiate(enemyAttack.attackAnimation, Vector3.right, Quaternion.identity, parent);
+        Vector3 rotationVector = new Vector3(0, 0, lookingDirection.y * (90) + (90 + lookingDirection.x * (-90)) * Mathf.Abs(lookingDirection.x));
+        parent.Rotate(rotationVector);
     }
     protected IEnumerator MoveOneTile(Vector3 lookingDirection)
     {
         transform.DOMove(transform.position + lookingDirection, enemyActionDuration);
         yield return new WaitForSeconds(enemyActionDuration);
     }
-    protected void PrepareAttack(Vector3 lookingDirection, int damage)
+    protected void PrepareAttack(Vector3 lookingDirection,BaseDamageAbility.TileAffected[] tilesToAttack)
     {
-        return;
+
+        foreach (var tile in tilesToAttack) {
+            float x = tile.coordX * lookingDirection.x - tile.coordY * lookingDirection.y;
+            float y = tile.coordX * lookingDirection.y - tile.coordY * lookingDirection.x;
+            BaseDamageAbility.TileAffected auxTile = new BaseDamageAbility.TileAffected();
+            auxTile.coordX = x + transform.position.x;
+            auxTile.coordY = y + transform.position.y;
+            auxTile.coordZ = 0;
+            auxTile.damagePoint = tile.damagePoint;
+            enemiesManager.RegisterEnemyAttackTile(auxTile);
+        }
     }
 }

@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 5549789839704685585}
   - component: {fileID: 4024030413975464555}
-  - component: {fileID: 3858694980261998583}
   - component: {fileID: 2154403154962790628}
   - component: {fileID: -9126476854729990607}
+  - component: {fileID: 4157661057789492739}
   m_Layer: 0
   m_Name: Skeleton
   m_TagString: Enemy
@@ -86,7 +86,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: efb6eee69fffd604eadd073876e2c06d, type: 3}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 0.0990566, b: 0.0990566, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -96,21 +96,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &3858694980261998583
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7456473773859522304}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3ad49f3d492d62146b03025340c26c21, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  maxHealth: 3
-  durationDeathSeconds: 0.3
-  durationAction: 0.3
 --- !u!61 &2154403154962790628
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -184,6 +169,26 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &4157661057789492739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7456473773859522304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af56e2262e2c3e24699b9d5f861602ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skeleton
+  maxHealth: 3
+  durationDeathSeconds: 0.3
+  durationAction: 0.3
+  emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+  enemyAttackDuration: 0.3
+  enemyMoveDuration: 0.5
+  basicAttack: {fileID: 11400000, guid: e0b4cfc878200e340b996cd087773a75, type: 2}
+  state: 0
 --- !u!1001 &3518354364835683622
 PrefabInstance:
   m_ObjectHideFlags: 0

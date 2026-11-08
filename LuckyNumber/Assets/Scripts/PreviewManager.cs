@@ -64,6 +64,33 @@ public class PreviewManager : MonoBehaviour
                 }
                 return;
             case TypeTile.EnemyAttack:
+                foreach (TilePreview tile in tilesPreviewed)
+                {
+                    if (tile.typeTile == typeTile)
+                    {
+                        if (tile.coordX == tileAffected.coordX && tile.coordY == tileAffected.coordY && tile.coordZ == tileAffected.coordZ)
+                        {
+                            tileAux = tile;
+                            tileAdded = true;
+                            break;
+                        }
+                    }
+                }
+                if (tileAdded)
+                {
+                    tilesPreviewed.Remove(tileAux);
+                    tileAux.damagePoint += tileAffected.damagePoint;
+                    tilesPreviewed.Add(tileAux);
+                }
+                else
+                {
+                    tileAux.coordX = tileAffected.coordX;
+                    tileAux.coordY = tileAffected.coordY;
+                    tileAux.coordZ = tileAffected.coordZ;
+                    tileAux.damagePoint = tileAffected.damagePoint;
+                    tileAux.typeTile = typeTile;
+                    tilesPreviewed.Add(tileAux);
+                }
                 return;
             case TypeTile.SpawnEnemy:
                 return;
@@ -90,6 +117,13 @@ public class PreviewManager : MonoBehaviour
             {
                 Vector3 position = new Vector3(tile.coordX, tile.coordY, tile.coordZ);
                 GameObject instantiatedTile = poolingManager.GetPlayerAttackPreview(position);
+                instantiatedTile.gameObject.GetComponentInChildren<TextMeshProUGUI>().text = tile.damagePoint.ToString();
+                previewTilesInstantited.Add(instantiatedTile);
+            }
+            if (tile.typeTile == TypeTile.EnemyAttack)
+            {
+                Vector3 position = new Vector3(tile.coordX, tile.coordY, tile.coordZ);
+                GameObject instantiatedTile = poolingManager.GetEnemyAttackPreview(position);
                 instantiatedTile.gameObject.GetComponentInChildren<TextMeshProUGUI>().text = tile.damagePoint.ToString();
                 previewTilesInstantited.Add(instantiatedTile);
             }

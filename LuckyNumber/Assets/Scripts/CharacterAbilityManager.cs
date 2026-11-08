@@ -28,20 +28,21 @@ public class CharacterAbilityManager : MonoBehaviour
     public void InitializeDefaultCharacter()
     {
         numberOfFaces = 6;
-        int[] posibleFacesNormalAttack = { 3 };
+        int[] posibleFacesNormalAttack = { 3, 6 };
         int[] posibleFacesStrongAttack = {6};
         DamageAbility punch = new(defaultCharacterDefaultAbility.abilityName, 
             posibleFacesNormalAttack, defaultCharacterDefaultAbility.attackHitbox,
-            defaultCharacterDefaultAbility.baseDamage, defaultCharacterDefaultAbility.tilesAffected);
+            defaultCharacterDefaultAbility.baseDamage, defaultCharacterDefaultAbility.tilesAffected, defaultCharacterDefaultAbility.attackAnimation, defaultCharacterDefaultAbility.attackDuration);
         damageAbilitiesArray.Add(punch);
         DamageAbility saltSplash = new(defaultCharacterStrongerAbility.abilityName,
             posibleFacesStrongAttack, defaultCharacterStrongerAbility.attackHitbox,
-            defaultCharacterStrongerAbility.baseDamage, defaultCharacterStrongerAbility.tilesAffected);
+            defaultCharacterStrongerAbility.baseDamage, defaultCharacterStrongerAbility.tilesAffected, defaultCharacterStrongerAbility.attackAnimation, defaultCharacterStrongerAbility.attackDuration);
         damageAbilitiesArray.Add(saltSplash);
     }
     private void Awake()
     {
       InitializeDefaultCharacter();
+        actualHealth = maxHealth;
       previewManager = FindAnyObjectByType<PreviewManager>();
     }
     public void CalculatePreviewDamageAbilities(int luckyNumber, Vector3 playerPosition, Vector3 lookingDirection)
@@ -91,6 +92,7 @@ public class CharacterAbilityManager : MonoBehaviour
                 {
                     int realDamage = ability.damage;
                     ExecuteDamageAbility(ability, playerPosition, lookingDirection, realDamage);
+                    Debug.Log($"Habiliad {ability.AbilityName} lanzada");
                     yield return new WaitForSeconds(timeBetweenAbilities);
                 }
             }
@@ -98,18 +100,57 @@ public class CharacterAbilityManager : MonoBehaviour
     }
 
     public void ExecuteDamageAbility(DamageAbility ability, Vector3 playerPosition, Vector3 attackDirection, int damage)
+    { 
+        if(ability.attackAnimation == null)
+        {
+            ExecuteDamageAbilityWithoutRotation(ability, playerPosition, attackDirection, damage);
+        }
+        else
+        {
+            ExecuteDamageAbilityWithRotation(ability, playerPosition, attackDirection, damage);
+        }
+    }
+
+    public void ExecuteDamageAbilityWithoutRotation(DamageAbility ability, Vector3 playerPosition, Vector3 attackDirection, int damage)
     {
+        Debug.Log(attackDirection);
+        Transform parent = Instantiate(emptyParent, playerPosition, Quaternion.identity).transform;
+        foreach (BaseDamageAbility.TileAffected tile in ability.tilesAffected)
+        {
+            float x = tile.coordX * attackDirection.x - tile.coordY * attackDirection.y;
+            float y = tile.coordX * attackDirection.y - tile.coordY * attackDirection.x;
+            Vector3 attackPosition = new Vector3(x + playerPosition.x, y + playerPosition.y, 0);
+            GameObject attack = Instantiate(ability.attackHitbox, attackPosition, Quaternion.identity, parent);
+            attack.GetComponent<AttackHitbox>().Damage = tile.damagePoint;
+            attack.GetComponent<AttackHitbox>().LifeDuration = timeBetweenAbilities;
+        }     
         
+    }
+    public void ExecuteDamageAbilityWithRotation(DamageAbility ability, Vector3 playerPosition, Vector3 attackDirection, int damage)
+    {
+        Debug.Log(attackDirection);
         Transform parent = Instantiate(emptyParent, playerPosition, Quaternion.identity).transform;
         foreach (BaseDamageAbility.TileAffected tile in ability.tilesAffected)
         {
             Vector3 nuevaPosicion = new Vector3(playerPosition.x + tile.coordX, playerPosition.y + tile.coordY, playerPosition.z);
             GameObject attack = Instantiate(ability.attackHitbox, nuevaPosicion, Quaternion.identity, parent);
             attack.GetComponent<AttackHitbox>().Damage = tile.damagePoint;
-        }     
-        Vector3 rotationVector = new Vector3(0, 0, attackDirection.y * (90) + (90 + attackDirection.x * (-90))*Mathf.Abs(attackDirection.x));
+            attack.GetComponent<AttackHitbox>().LifeDuration = timeBetweenAbilities;
+        }
+        Instantiate(ability.attackAnimation, Vector3.right, Quaternion.identity, parent);
+        Vector3 rotationVector = new Vector3(0, 0, attackDirection.y * (90) + (90 + attackDirection.x * (-90)) * Mathf.Abs(attackDirection.x));
         parent.Rotate(rotationVector);
 
+    }
+
+    public void TakeDamage(int damage)
+    {
+        actualHealth -= damage;
+        if (actualHealth < 0)
+        {
+            Destroy(FindAnyObjectByType<MovingPlayer>().gameObject);
+            //pantalla de game over
+        }
     }
 
 

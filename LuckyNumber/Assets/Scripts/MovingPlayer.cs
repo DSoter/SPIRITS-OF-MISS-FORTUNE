@@ -92,6 +92,7 @@ public class MovingPlayer : MonoBehaviour
     {
         StartCoroutine(luckyNumberManager.UpdateNumber(transform,attackDirection));
     }
+
     private void OnEnable()
     {
         m_player.Enable();

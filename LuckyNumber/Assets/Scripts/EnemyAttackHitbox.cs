@@ -1,0 +1,31 @@
+using System.Collections;
+using UnityEngine;
+
+public class EnemyAttackHitbox : MonoBehaviour {
+    public int Damage { get; set; }
+    public float LifeDuration { get; set; }
+    private void Awake()
+    {
+        StartCoroutine(WaitAndDestroy());
+    }
+    protected virtual void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision != null)
+        {
+            Debug.Log("El ataque ha chocado contra algo");
+            if (collision.gameObject.tag == "Player")
+            {
+                Debug.Log("Ha chocado contra un enemigo el ataque");
+                //Lo comentamos porque todavia no existe una clase enemy
+                FindAnyObjectByType<CharacterAbilityManager>().TakeDamage(Damage);
+            }
+        }
+    }
+
+    private IEnumerator WaitAndDestroy()
+    {
+        yield return new WaitForSeconds(LifeDuration);
+        Destroy(transform.parent.gameObject);
+    }
+
+}

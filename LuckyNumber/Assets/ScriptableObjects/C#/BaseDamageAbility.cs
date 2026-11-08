@@ -9,6 +9,8 @@ public class BaseDamageAbility : ScriptableObject
     public int baseDamage;
     public TileAffected[] tilesAffected;
     public int[] posibleFaces;
+    public GameObject attackAnimation; //si esto es none no rotará, si se añade algo si rotará
+    public float attackDuration;
    
     [Serializable]
     public struct TileAffected

@@ -6,11 +6,16 @@ using UnityEngine;
 public class AttackHitbox : MonoBehaviour
 {
     public int Damage { get; set; }
+    private float lifeDuration = 0.3f;
+    public float LifeDuration { 
+        get { return lifeDuration; }
+        set { lifeDuration = value; }
+    }
     private void Awake()
     {
         StartCoroutine(WaitAndDestroy());
     }
-    private void OnTriggerEnter2D(Collider2D collision)
+    protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision != null)
         {
@@ -27,7 +32,7 @@ public class AttackHitbox : MonoBehaviour
 
     private IEnumerator WaitAndDestroy()
     {
-        yield return new WaitForSeconds(0.3f);
+        yield return new WaitForSeconds(lifeDuration);
         Destroy(transform.parent.gameObject);
     }
 }

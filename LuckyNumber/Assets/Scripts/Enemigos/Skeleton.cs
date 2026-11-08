@@ -1,50 +1,44 @@
-using DG.Tweening;
 using UnityEngine;
 
 public class Skeleton : Enemy
 {
-    private int oddWalk = 0;
-    public override void TakeTurn()
+    [SerializeField] float enemyAttackDuration;
+    [SerializeField] float enemyMoveDuration;
+    [SerializeField] EnemyAttack basicAttack;
+    private Vector3 attackingDirection;
+    public enum SkeletonState
     {
-        Debug.Log("Camina");
-        if (oddWalk == 0)
-        {
-            oddWalk = 1;
-            Vector3 lookingDirection = new Vector3(0, -1, 0);
-            if (base.isMovingTowardsPlayer(lookingDirection))
-            {
-                base.Attack(lookingDirection);
-            }
-            else if (base.isMovingTowardsAWall(lookingDirection))
-            {
-                Debug.Log("El enemigo es to tonto");
-            }
-            else
-            {
-                //MoveOneTile(lookingDirection);
-                transform.DOMove(transform.position + lookingDirection, enemyActionDuration);
-            }
-
-        }
-        else
-        {
-            oddWalk = 0;
-            Vector3 lookingDirection = new Vector3(0, 1, 0);
-            if (base.isMovingTowardsPlayer(lookingDirection))
-            {
-                base.Attack(lookingDirection);
-            }
-            else if (base.isMovingTowardsAWall(lookingDirection))
-            {
-                Debug.Log("El enemigo es to tonto");
-            }
-            else
-            {
-                //MoveOneTile(lookingDirection);
-                transform.DOMove(transform.position + lookingDirection, enemyActionDuration);
-            }
-        }
-        base.TakeTurn();
+        Wait, Ready, Attacking
     }
-
+    public SkeletonState state = SkeletonState.Wait;
+    public override float TakeTurn()
+    {
+        switch (state)
+        {
+            case SkeletonState.Wait:
+                state = SkeletonState.Ready;
+                return 0;
+            case SkeletonState.Ready:
+                attackingDirection = TurnToPlayer();
+                if (base.IsNextToPlayer())
+                {  
+                    base.PrepareAttack(attackingDirection, basicAttack.TileAffecteds);
+                    state = SkeletonState.Attacking;
+                    return enemyAttackDuration;
+                }
+                else
+                {
+                    state = SkeletonState.Wait;
+                    StartCoroutine(MoveOneTile(attackingDirection));
+                    return enemyMoveDuration;
+                }
+                
+            case SkeletonState.Attacking:
+                base.Attack(attackingDirection, basicAttack);
+                state = SkeletonState.Wait;
+                return enemyAttackDuration;
+            default:
+                return 0;
+        }
+    }
 }
