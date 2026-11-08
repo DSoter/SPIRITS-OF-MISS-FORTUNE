@@ -45,6 +45,7 @@ public class MovingPlayer : MonoBehaviour
         if (context.performed)
         {
             if (isMoving) { return; }
+            if (previewManager.WillAttack() == false) { return; }
             previewManager.CleanLastPreview();
             DoLuckyNumberActions();
         }

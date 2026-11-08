@@ -10,11 +10,14 @@ public class EnemiesManager : MonoBehaviour
     [SerializeField] GameObject testingEnemy;
     private List<Enemy> enemiesReferences = new List<Enemy>();
     [SerializeField] Transform enemySpawner;
+
+    public MovingPlayer PlayerReference {  get { return playerReference; } }
     
 
     private void Awake()
     {
         Enemy enemyTestReference = Instantiate(testingEnemy, enemySpawner.position, Quaternion.identity).GetComponent<Enemy>();
+        enemyTestReference.enemiesManager = this;
         enemiesReferences.Add(enemyTestReference);
     }
     public IEnumerator DoEnemiesActions()

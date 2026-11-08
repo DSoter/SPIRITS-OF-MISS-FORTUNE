@@ -71,6 +71,17 @@ public class PreviewManager : MonoBehaviour
                 return;
         }
     }
+
+    public bool WillAttack() { 
+        foreach (var tile in tilesPreviewed)
+        {
+            if(tile.typeTile == TypeTile.PlayerAttack)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
     public void PreviewTiles()
     {
         foreach (var tile in tilesPreviewed) 
