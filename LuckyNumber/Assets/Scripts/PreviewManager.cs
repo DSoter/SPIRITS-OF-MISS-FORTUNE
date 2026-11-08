@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEditor.Tilemaps;
 using UnityEngine;
 
@@ -9,9 +10,9 @@ public class PreviewManager : MonoBehaviour
     [Serializable]
     public struct TilePreview
     {
-        public int coordX;
-        public int coordY;
-        public int coordZ;
+        public float coordX;
+        public float coordY;
+        public float coordZ;
         public TypeTile typeTile;
         public int damagePoint;
     }
@@ -21,11 +22,16 @@ public class PreviewManager : MonoBehaviour
     {
         PlayerAttack, EnemyAttack, SpawnEnemy, EnemyMove
     }
+
     public TypeTile tipoCasilla { get; set; }
 
-    private void RegisterTile(BaseDamageAbility.TileAffected tileAffected, TypeTile typeTile)
+    [SerializeField] PoolingManager poolingManager;
+    private List<GameObject> previewTilesInstantited = new List<GameObject>();
+
+    public void RegisterTile(BaseDamageAbility.TileAffected tileAffected, TypeTile typeTile)
     {
         bool tileAdded = false;
+        TilePreview tileAux = new TilePreview();
         switch (typeTile)
         {
             case TypeTile.PlayerAttack:
@@ -35,6 +41,7 @@ public class PreviewManager : MonoBehaviour
                     {
                         if (tile.coordX == tileAffected.coordX && tile.coordY == tileAffected.coordY && tile.coordZ == tileAffected.coordZ)
                         {
+                            tileAux=tile;
                             tileAdded = true;
                             break;                      
                         }
@@ -42,7 +49,18 @@ public class PreviewManager : MonoBehaviour
                 }
                 if (tileAdded)
                 {
-                    //tile.damagePoint += tileAffected.damagePoint;
+                    tilesPreviewed.Remove(tileAux);
+                    tileAux.damagePoint += tileAffected.damagePoint;
+                    tilesPreviewed.Add(tileAux);
+                }
+                else
+                {
+                    tileAux.coordX= tileAffected.coordX;
+                    tileAux.coordY = tileAffected.coordY;
+                    tileAux.coordZ = tileAffected.coordZ;
+                    tileAux.damagePoint = tileAffected.damagePoint;
+                    tileAux.typeTile = typeTile;
+                    tilesPreviewed.Add(tileAux);
                 }
                 return;
             case TypeTile.EnemyAttack:
@@ -53,5 +71,28 @@ public class PreviewManager : MonoBehaviour
                 return;
         }
     }
+    public void PreviewTiles()
+    {
+        foreach (var tile in tilesPreviewed) 
+        { 
+            if(tile.typeTile == TypeTile.PlayerAttack)
+            {
+                Vector3 position = new Vector3(tile.coordX, tile.coordY, tile.coordZ);
+                GameObject instantiatedTile = poolingManager.GetPlayerAttackPreview(position);
+                instantiatedTile.gameObject.GetComponentInChildren<TextMeshProUGUI>().text = tile.damagePoint.ToString();
+                previewTilesInstantited.Add(instantiatedTile);
+            }
+        }
+    }
+    public void CleanLastPreview()
+    {
+        foreach (var tile in previewTilesInstantited)
+        {
+            tile.SetActive(false);
+        }
+        previewTilesInstantited.Clear();
+        tilesPreviewed.Clear();
+    }
 
+    
 }

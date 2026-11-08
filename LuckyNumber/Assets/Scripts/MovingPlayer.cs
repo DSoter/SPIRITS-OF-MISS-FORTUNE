@@ -10,7 +10,7 @@ public class MovingPlayer : MonoBehaviour
     //System imputs
     private InputActions m_actions;
     private InputActions.PlayerActions m_player;
-
+    private PreviewManager previewManager;
     //Moving and looking logic
     private Vector2 lookingDirection;
     private Vector3 attackDirection;
@@ -24,6 +24,7 @@ public class MovingPlayer : MonoBehaviour
         {
             luckyNumberManager = FindAnyObjectByType<LuckyNumberManager>();
         }
+        previewManager = FindAnyObjectByType<PreviewManager>();
         m_actions = new InputActions();
         m_player = m_actions.Player;
         m_player.MovePlayer.performed += OnMove;
@@ -44,6 +45,7 @@ public class MovingPlayer : MonoBehaviour
         if (context.performed)
         {
             if (isMoving) { return; }
+            previewManager.CleanLastPreview();
             DoLuckyNumberActions();
         }
     }
@@ -72,6 +74,7 @@ public class MovingPlayer : MonoBehaviour
     }
     private IEnumerator MovePlayerAndWait()
     {
+        previewManager.CleanLastPreview();
         isMoving = true;
         Vector3 moveDirection = new Vector3(lookingDirection.x, lookingDirection.y, 0);
         attackDirection = moveDirection;
@@ -81,6 +84,7 @@ public class MovingPlayer : MonoBehaviour
     }
     private void MoveWithoutAttack(Transform transform, Vector3 attackDirection)
     {
+        previewManager.CleanLastPreview();
         StartCoroutine(luckyNumberManager.UpdateNumberWithoutAttack(transform, attackDirection));
     }
     private void DoLuckyNumberActions()

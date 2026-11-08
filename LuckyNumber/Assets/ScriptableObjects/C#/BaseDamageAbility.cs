@@ -13,9 +13,9 @@ public class BaseDamageAbility : ScriptableObject
     [Serializable]
     public struct TileAffected
     {
-        public int coordX;
-        public int coordY;
-        public int coordZ;
+        public float coordX;
+        public float coordY;
+        public float coordZ;
         public int damagePoint;
     }
 }

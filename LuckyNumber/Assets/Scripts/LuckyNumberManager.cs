@@ -40,6 +40,8 @@ public class LuckyNumberManager : MonoBehaviour
         yield return(StartCoroutine(characterAbilityManager.ExecuteAbilities(actualFace, playerPosition, attackDirection)));
         yield return (StartCoroutine(enemiesManager.DoEnemiesActions()));
 
+        characterAbilityManager.CalculatePreviewDamageAbilities(actualFace, playerPosition, attackDirection);
+
         playerScriptReference.isMoving = false;
     }
     public IEnumerator UpdateNumberWithoutAttack(Transform playerTransform, Vector3 attackDirection)
@@ -60,6 +62,8 @@ public class LuckyNumberManager : MonoBehaviour
         }
         numberDisplay.ChangeDisplayedNumber(actualFace);
         yield return (StartCoroutine(enemiesManager.DoEnemiesActions()));
+
+        characterAbilityManager.CalculatePreviewDamageAbilities(actualFace, playerPosition, attackDirection);
 
         playerScriptReference.isMoving = false;
     }
