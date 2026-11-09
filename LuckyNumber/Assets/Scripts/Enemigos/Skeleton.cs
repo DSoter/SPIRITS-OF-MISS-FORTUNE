@@ -6,6 +6,8 @@ public class Skeleton : Enemy
     [SerializeField] float enemyMoveDuration;
     [SerializeField] EnemyAttack basicAttack;
     private Vector3 attackingDirection;
+
+    private bool isCounterAttackLoaded = false;
     public enum SkeletonState
     {
         Wait, Ready, Attacking
@@ -16,6 +18,18 @@ public class Skeleton : Enemy
         switch (state)
         {
             case SkeletonState.Wait:
+
+                // Si el enemigo habia recibido daño del jugador, puede comenzar a preparar un ataque directamente
+                if (isCounterAttackLoaded)
+                {
+                    if (base.IsNextToPlayer())
+                    {
+                        base.PrepareAttack(attackingDirection, basicAttack.TileAffecteds);
+                        state = SkeletonState.Attacking;
+                        return enemyAttackDuration;
+                    }
+                }
+
                 state = SkeletonState.Ready;
 
                 return 0;
@@ -41,5 +55,12 @@ public class Skeleton : Enemy
             default:
                 return 0;
         }
+    }
+
+    public override void TakeDamage(int damage)
+    {
+        base.TakeDamage(damage);
+        
+        isCounterAttackLoaded = true; // Prepara una flag para que al ejecutar su turno prepare un ataque directamente
     }
 }
