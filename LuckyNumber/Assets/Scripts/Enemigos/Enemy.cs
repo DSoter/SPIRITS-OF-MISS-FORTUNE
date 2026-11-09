@@ -23,7 +23,7 @@ public class Enemy : MonoBehaviour
     {
         actualHealth = maxHealth;
     }
-    public void TakeDamage(int damage)
+    public virtual void TakeDamage(int damage)
     {
         actualHealth -= damage;
         Debug.Log($"Ha recibido {damage} puntos de daño");
