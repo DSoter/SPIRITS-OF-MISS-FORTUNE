@@ -36,7 +36,10 @@ public class MovingPlayer : MonoBehaviour
         if (context.performed)
         {
             if (isMoving) { return; }
+
             lookingDirection = context.ReadValue<Vector2>();
+            if (lookingDirection.x != 0 && lookingDirection.y != 0) { return; } // Si se intenta mover en diagonal, ignorar
+
             TryToMove();
         }
     }

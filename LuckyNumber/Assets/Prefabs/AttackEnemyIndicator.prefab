@@ -89,8 +89,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3808958993676866518, guid: a1731c81f29450f489878f861b584047, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 1260715531048141648, guid: 88a237835d7388e4abf542c41382330b, type: 2}
+    - target: {fileID: 3808958993676866518, guid: a1731c81f29450f489878f861b584047, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4279900927
+      objectReference: {fileID: 0}
+    - target: {fileID: 3808958993676866518, guid: a1731c81f29450f489878f861b584047, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4799852171364947276, guid: a1731c81f29450f489878f861b584047, type: 3}
       propertyPath: m_Name
