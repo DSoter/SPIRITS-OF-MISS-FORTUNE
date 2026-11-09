@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MainMenuController : MonoBehaviour
 {
@@ -25,8 +26,8 @@ public class MainMenuController : MonoBehaviour
 
         while (_transition.IsInTransition) { yield return null; } // Espera a que termine la animación
 
-        yield return new WaitForSeconds(0.5f); // Esperar medio segundo de margen
+        yield return new WaitForSeconds(1.5f); // Esperar medio segundo de margen
 
-        Debug.Log($"Pasar a siguiente escena");
+        SceneManager.LoadSceneAsync(1);
     }
 }
