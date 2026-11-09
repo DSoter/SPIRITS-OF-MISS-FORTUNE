@@ -30,13 +30,17 @@ public class CharacterAbilityManager : MonoBehaviour
         numberOfFaces = 6;
         int[] posibleFacesNormalAttack = { 3, 6 };
         int[] posibleFacesStrongAttack = {6};
+
         DamageAbility punch = new(defaultCharacterDefaultAbility.abilityName, 
             posibleFacesNormalAttack, defaultCharacterDefaultAbility.attackHitbox,
             defaultCharacterDefaultAbility.baseDamage, defaultCharacterDefaultAbility.tilesAffected, defaultCharacterDefaultAbility.attackAnimation, defaultCharacterDefaultAbility.attackDuration);
+
         damageAbilitiesArray.Add(punch);
+
         DamageAbility saltSplash = new(defaultCharacterStrongerAbility.abilityName,
             posibleFacesStrongAttack, defaultCharacterStrongerAbility.attackHitbox,
             defaultCharacterStrongerAbility.baseDamage, defaultCharacterStrongerAbility.tilesAffected, defaultCharacterStrongerAbility.attackAnimation, defaultCharacterStrongerAbility.attackDuration);
+
         damageAbilitiesArray.Add(saltSplash);
     }
     private void Awake()
