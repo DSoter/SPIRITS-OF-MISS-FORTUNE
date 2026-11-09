@@ -37,13 +37,15 @@ public class LuckyNumberManager : MonoBehaviour
         //{
         //    actualFace = 1;
         //}
-        actualFace = actualFace % numberOfFaces + 1; // Pasa al siguiente turno
-
-        numberDisplay.ChangeDisplayedNumber(actualFace);
+        
         yield return StartCoroutine(characterAbilityManager.ExecuteAbilities(actualFace, playerPosition, attackDirection));
         yield return StartCoroutine(enemiesManager.DoEnemiesActions());
 
+
         characterAbilityManager.CalculatePreviewDamageAbilities(actualFace, playerPosition, attackDirection);
+        actualFace = actualFace % numberOfFaces + 1; // Pasa al siguiente turno
+
+        numberDisplay.ChangeDisplayedNumber(actualFace);
 
         playerScriptReference.isMoving = false;
     }
@@ -55,18 +57,15 @@ public class LuckyNumberManager : MonoBehaviour
             playerScriptReference = playerTransform.gameObject.GetComponent<MovingPlayer>();
         }
         playerScriptReference.isMoving = true;
-        if (actualFace < numberOfFaces)
-        {
-            actualFace++;
-        }
-        else
-        {
-            actualFace = 1;
-        }
-        numberDisplay.ChangeDisplayedNumber(actualFace);
+
+        
         yield return (StartCoroutine(enemiesManager.DoEnemiesActions()));
 
         characterAbilityManager.CalculatePreviewDamageAbilities(actualFace, playerPosition, attackDirection);
+
+        actualFace = actualFace % numberOfFaces + 1;
+
+        numberDisplay.ChangeDisplayedNumber(actualFace);
 
         playerScriptReference.isMoving = false;
     }

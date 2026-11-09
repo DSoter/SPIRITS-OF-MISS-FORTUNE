@@ -43,10 +43,10 @@ public class EnemiesManager : MonoBehaviour
                 float timeOnAction = enemy.TakeTurn();
                 yield return new WaitForSeconds(timeOnAction);
             }
-            else
-            {
-                enemiesReferences.Remove(enemy);
-            }
+            //else
+            //{
+            //    enemiesReferences.Remove(enemy);
+            //}
         }
     }
     public void RegisterEnemyAttackTile(BaseDamageAbility.TileAffected tile)
