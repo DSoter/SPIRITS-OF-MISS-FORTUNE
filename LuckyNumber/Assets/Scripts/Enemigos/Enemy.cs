@@ -82,7 +82,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
-                            return Vector3.up;
+                            lookingDirection = Vector3.up;
+                            if (isPathEnemyFree(lookingDirection, Mathf.Abs(y)))
+                                return lookingDirection;
+                            else { return Vector3.right; }
                         }
                     }
                     else
@@ -94,7 +97,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
-                            return Vector3.down;
+                            lookingDirection = Vector3.down;
+                            if (isPathEnemyFree(lookingDirection, Mathf.Abs(y)))
+                                return lookingDirection;
+                            else { return Vector3.right; }
                         }
                     }
                 }
@@ -115,7 +121,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
-                            return Vector3.up;
+                            lookingDirection = Vector3.up;
+                            if (isPathEnemyFree(lookingDirection, Mathf.Abs(y)))
+                                return lookingDirection;
+                            else { return Vector3.left; }
                         }
                     }
                     else
@@ -127,7 +136,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
-                            return Vector3.down;
+                            lookingDirection = Vector3.down;
+                            if (isPathEnemyFree(lookingDirection, Mathf.Abs(y)))
+                                return lookingDirection;
+                            else { return Vector3.right; }
                         }
                     }
                 }
@@ -150,7 +162,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
-                            return Vector3.right;
+                            lookingDirection = Vector3.right;
+                            if (isPathEnemyFree(lookingDirection, Mathf.Abs(x)))
+                                return lookingDirection;
+                            else { return Vector3.up; }
                         }
                     }
                     else
@@ -162,7 +177,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
-                            return Vector3.left;
+                            lookingDirection = Vector3.left;
+                            if (isPathEnemyFree(lookingDirection, Mathf.Abs(x)))
+                                return lookingDirection;
+                            else { return Vector3.up; }
                         }
                     }
                 }
@@ -183,7 +201,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
-                            return Vector3.right;
+                            lookingDirection = Vector3.right;
+                            if (isPathEnemyFree(lookingDirection, Mathf.Abs(x)))
+                                return lookingDirection;
+                            else { return Vector3.down; }
                         }
                     }
                     else
@@ -195,7 +216,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
-                            return Vector3.left;
+                            lookingDirection = Vector3.left;
+                            if (isPathEnemyFree(lookingDirection, Mathf.Abs(x)))
+                                return lookingDirection;
+                            else { return Vector3.down; }
                         }
                     }
                 }

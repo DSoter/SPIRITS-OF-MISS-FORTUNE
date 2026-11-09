@@ -17,6 +17,7 @@ public class Skeleton : Enemy
         {
             case SkeletonState.Wait:
                 state = SkeletonState.Ready;
+
                 return 0;
             case SkeletonState.Ready:
                 attackingDirection = TurnToPlayer();

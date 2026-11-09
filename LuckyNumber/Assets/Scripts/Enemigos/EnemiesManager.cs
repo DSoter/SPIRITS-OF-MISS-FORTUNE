@@ -11,6 +11,7 @@ public class EnemiesManager : MonoBehaviour
     [SerializeField] GameObject testingEnemy;
 
     private List<Enemy> enemiesReferences = new List<Enemy>();
+    public List<Enemy> EnemiesReferences {  get { return enemiesReferences; } set { enemiesReferences = value; } }
     [SerializeField] Transform[] enemySpawners;
 
     public MovingPlayer PlayerReference {  get { return playerReference; } }
@@ -24,14 +25,13 @@ public class EnemiesManager : MonoBehaviour
         {
             if (enemySpawner != null)
             {
-                int numberTypesEnemies = enemiesReferences.Count;
-                Enemy enemyTestReference = Instantiate(testingEnemy, enemySpawner.position, Quaternion.identity).GetComponent<Enemy>();
-                enemyTestReference.enemiesManager = this;
-                enemiesReferences.Add(enemyTestReference);
+                Debug.Log("Se ha visto un spawner");
+                EnemySpawner script = enemySpawner.gameObject.GetComponent<EnemySpawner>();
+                script.enemiesManager = this;
+                script.SpendAllTokens();
+ 
             }
         }
-        
-        ;
         previewManager = FindAnyObjectByType<PreviewManager>();
     }
     public IEnumerator DoEnemiesActions()
