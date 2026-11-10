@@ -6,6 +6,10 @@ public class Crow : Enemy
     [SerializeField] float enemyMoveDuration;
     [SerializeField] EnemyAttack basicAttack;
     private Vector3 attackingDirection;
+    private void Awake()
+    {
+        base.enemyActionDuration = enemyAttackDuration;
+    }
     public enum CrowState
     {
        Ready, Attacking

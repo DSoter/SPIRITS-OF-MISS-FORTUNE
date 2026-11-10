@@ -10,6 +10,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] GameObject emptyParent;
     [SerializeField] int selectionWeigh;
 
+
     public EnemiesManager enemiesManager { get; set; }
 
     public float enemyActionDuration
@@ -487,6 +488,7 @@ public class Enemy : MonoBehaviour
             float y = tile.coordX * lookingDirection.y - tile.coordY * lookingDirection.x;
             Vector3 attackPosition = new Vector3(x + transform.position.x, y + transform.position.y, 0);
             GameObject attack = Instantiate(enemyAttack.attackHitbox, attackPosition, Quaternion.identity, parent);
+            attack.GetComponent<EnemyAttackHitbox>().LifeDuration = enemyActionDuration;
             attack.GetComponent<EnemyAttackHitbox>().Damage = tile.damagePoint;
         }
     }
@@ -497,7 +499,8 @@ public class Enemy : MonoBehaviour
         {
             Vector3 nuevaPosicion = new Vector3(transform.position.x + tile.coordX, transform.position.y + tile.coordY, transform.position.z);
             GameObject attack = Instantiate(enemyAttack.attackHitbox, nuevaPosicion, Quaternion.identity, parent);
-            attack.GetComponent<AttackHitbox>().Damage = tile.damagePoint;
+            attack.GetComponent<EnemyAttackHitbox>().Damage = tile.damagePoint;
+            attack.GetComponent<EnemyAttackHitbox>().LifeDuration = enemyActionDuration;
         }
         Instantiate(enemyAttack.attackAnimation, Vector3.right, Quaternion.identity, parent);
         Vector3 rotationVector = new Vector3(0, 0, lookingDirection.y * (90) + (90 + lookingDirection.x * (-90)) * Mathf.Abs(lookingDirection.x));

@@ -12,8 +12,9 @@ GameObject:
   - component: {fileID: 4024030413975464555}
   - component: {fileID: 2154403154962790628}
   - component: {fileID: -9126476854729990607}
+  - component: {fileID: 5323909107486752987}
   m_Layer: 0
-  m_Name: BaseEnemy 1
+  m_Name: Goliat
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -168,6 +169,28 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &5323909107486752987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7456473773859522304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f57110f034348249bb27585b4c686cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Goliat
+  maxHealth: 5
+  durationDeathSeconds: 0.3
+  durationAction: 0.3
+  emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+  selectionWeigh: 0
+  enemyAttackDuration: 0.3
+  enemyMoveDuration: 0.1
+  innerAttack: {fileID: 11400000, guid: d0625e7f33a0a254289d6d2aa971ae24, type: 2}
+  outerAttack: {fileID: 11400000, guid: 2402ca8ca953e8d4eb144a0c28701591, type: 2}
+  state: 0
 --- !u!1001 &3518354364835683622
 PrefabInstance:
   m_ObjectHideFlags: 0

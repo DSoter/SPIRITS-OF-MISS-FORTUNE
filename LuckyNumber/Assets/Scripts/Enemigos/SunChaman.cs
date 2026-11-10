@@ -7,6 +7,7 @@ public class SunChaman : Enemy
     [SerializeField] EnemyAttack beamAttack;
     [SerializeField] EnemyAttack slashAttack;
     [SerializeField] int beamRange;
+    private Vector3 shootDirection;
     private Vector3 attackingDirection;
 
     private bool isCounterAttackLoaded = false;
@@ -15,8 +16,13 @@ public class SunChaman : Enemy
         Wait, Ready, Attacking, CounterAttacking
     }
     public ChamanState state = ChamanState.Wait;
+    private void Awake()
+    {
+        base.enemyActionDuration = enemyAttackDuration;
+    }
     public override float TakeTurn()
     {
+        Debug.Log($"Estado del chaman {state}");
         switch (state)
         {
             case ChamanState.Wait:
@@ -24,9 +30,10 @@ public class SunChaman : Enemy
                 // Si el enemigo habia recibido daño del jugador, puede comenzar a preparar un ataque directamente
                 if (isCounterAttackLoaded)
                 {
+                    isCounterAttackLoaded = false;
                     if (base.IsNextToPlayer())
                     {
-                        isCounterAttackLoaded = false;
+                        
                         attackingDirection = TurnToPlayer();
                         base.PrepareAttack(attackingDirection, slashAttack.TileAffecteds);
                         state = ChamanState.CounterAttacking;
@@ -39,8 +46,10 @@ public class SunChaman : Enemy
                 return 0;
             case ChamanState.Ready:
                 attackingDirection = TurnToPlayer();
-                if (HasPlayerAtRange(beamRange))
+                shootDirection = DirectionToShoot(beamRange);
+                if (shootDirection!= Vector3.zero)
                 {
+                    attackingDirection = shootDirection;
                     base.PrepareAttack(attackingDirection, beamAttack.TileAffecteds);
                     state = ChamanState.Attacking;
                     return enemyAttackDuration;
@@ -51,7 +60,6 @@ public class SunChaman : Enemy
                     StartCoroutine(MoveOneTile(attackingDirection));
                     return enemyMoveDuration;
                 }
-
             case ChamanState.Attacking:
                 base.Attack(attackingDirection, beamAttack);
                 state = ChamanState.Wait;
@@ -65,13 +73,32 @@ public class SunChaman : Enemy
         }
     }
 
-    private bool HasPlayerAtRange(int attackRange)
+    private Vector3 DirectionToShoot(int attackRange)
     {
         Vector3 playerPosition = enemiesManager.PlayerReference.transform.position;
 
         float x = playerPosition.x - transform.position.x;
         float y = playerPosition.y - transform.position.y;
-        return ((x == 0 && Mathf.Abs(y) <= attackRange) || (y == 0 && Mathf.Abs(x) <= attackRange));
+        if((x == 0 && Mathf.Abs(y) <= attackRange) || (y == 0 && Mathf.Abs(x) <= attackRange))
+        {
+            if (y == -1)
+            {
+                return Vector3.down;
+            }
+            if (y == 1)
+            {
+                return Vector3.up;
+            }
+            if (x == -1)
+            {
+                return Vector3.left;
+            }
+            if (x == 1)
+            {
+                return Vector3.right;
+            }
+        }
+        return Vector3.zero;
     }
 
     public override void TakeDamage(int damage)

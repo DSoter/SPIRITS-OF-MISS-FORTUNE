@@ -24,6 +24,8 @@ public class EnemyAttackHitbox : MonoBehaviour {
 
     private IEnumerator WaitAndDestroy()
     {
+        yield return new WaitForSeconds(0.0001f);
+        Debug.Log($"Se va a esperar {LifeDuration} segundos");
         yield return new WaitForSeconds(LifeDuration);
         Destroy(transform.parent.gameObject);
     }
