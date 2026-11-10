@@ -16,7 +16,7 @@ public class Crow : Enemy
         switch (state)
         {
             case CrowState.Ready:
-                attackingDirection = TurnToPlayer();
+                attackingDirection = TurnToPlayerEvadingWalls();
                 if (base.IsNextToPlayer())
                 {
                     base.PrepareAttack(attackingDirection, basicAttack.TileAffecteds);

@@ -45,19 +45,32 @@ public class EnemySpawner : MonoBehaviour
             if (totalWeight <= tokenChosen)
             {
                 currentTokens -= enemiesTypes[key].weigth;
-                Instantiate(enemiesTypes[key].enemyPrefab, blankTiles[0], Quaternion.identity);
+                GameObject esqueleto = Instantiate(enemiesTypes[key].enemyPrefab, blankTiles[0], Quaternion.identity);
                 blankTiles.RemoveAt(0);
-                Enemy res = enemiesTypes[key].enemyPrefab.GetComponent<Enemy>();  
+                Enemy res = esqueleto.GetComponent<Enemy>();
+                res.enemiesManager = enemiesManager;
                 enemiesManager.EnemiesReferences.Add(res);
             }
         }
     }
     public void SpendAllTokens()
     {
+        if(blankTiles.Count== 0)
+        {
+            foreach (var key in enemiesTypes.Keys)
+            {
+                rangeForRandom += enemiesTypes[key].weigth;
+            }
+            currentTokens = maxTokens;
+            maxtiles = (int)Mathf.Pow(spawnRange * 2.0f + 1.0f, 2);
+            PreCalculatePosibleTiles();
+        }
         while (true)
         {
             Debug.Log("Estoy en spend all tokens");
-            if(currentTokens <= 0 || blankTiles.Count<=0) { return; }
+            Debug.Log($"Longitud de blankTiles {blankTiles.Count}");
+            Debug.Log($"Numero de tokens {currentTokens}");
+            if (currentTokens <= 0 || blankTiles.Count<=0) { return; }
             SpawnEnemy();
         }
     }
@@ -79,13 +92,15 @@ public class EnemySpawner : MonoBehaviour
     private void PreCalculatePosibleTiles()
     {
         int negativeSpawnRange = -spawnRange;
+        Vector3 res = new Vector3(0, 0, 0);
         Debug.Log(negativeSpawnRange);
         Debug.Log(spawnRange);
         for (int x = -spawnRange; x <= spawnRange; x++)
         {
             for (int y = -spawnRange; y <= spawnRange; y++)
             {
-                blankTiles.Add(new Vector3(x, y, 0));
+                res = new Vector3(x + transform.position.x, y + transform.position.y, 0 + transform.position.z);
+                blankTiles.Add(res);
             }
         }
         Debug.Log($"Longitud de blankTiles {blankTiles.Count}");

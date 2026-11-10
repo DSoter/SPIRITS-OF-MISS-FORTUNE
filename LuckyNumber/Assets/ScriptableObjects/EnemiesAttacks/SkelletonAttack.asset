@@ -17,5 +17,5 @@ MonoBehaviour:
     coordY: 0
     coordZ: 0
     damagePoint: 1
-  attackHitbox: {fileID: 2452292434063309925, guid: 94a7525492874c94da66631f06cc7421, type: 3}
+  attackHitbox: {fileID: 3857662673929460525, guid: 4c289553d3073374fb366e4e6d995a85, type: 3}
   attackAnimation: {fileID: 0}

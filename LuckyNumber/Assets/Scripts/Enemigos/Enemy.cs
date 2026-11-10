@@ -66,6 +66,16 @@ public class Enemy : MonoBehaviour
         Vector3 lookingDirection;
         float x = playerPosition.x - transform.position.x;
         float y = playerPosition.y - transform.position.y;
+        if (Mathf.Abs(x) == 0)
+        {
+            if (y == 1) { return Vector3.up; }
+            if (y == -1) { return Vector3.down; }
+        }
+        if (Mathf.Abs(y) == 0)
+        {
+            if (x == 1) { return Vector3.right; }
+            if (x == -1) { return Vector3.left; }
+        }
         if (Mathf.Abs(x) >= Mathf.Abs(y))
         {
             if (x < 0)
@@ -232,7 +242,19 @@ public class Enemy : MonoBehaviour
         Vector3 playerPosition = enemiesManager.PlayerReference.transform.position;
         Vector3 lookingDirection;
         float x = playerPosition.x - transform.position.x;
+        Debug.Log(x);
         float y = playerPosition.y - transform.position.y;
+        Debug.Log(y);
+        if (Mathf.Abs(x) == 0)
+        {
+            if (y == 1) { return Vector3.up; }
+            if (y == -1) { return Vector3.down; }
+        }
+        if (Mathf.Abs(y) == 0)
+        {
+            if (x == 1) { return Vector3.right; }
+            if (x == -1) { return Vector3.left; }
+        }
         if (Mathf.Abs(x) >= Mathf.Abs(y))
         {
             if (x < 0)

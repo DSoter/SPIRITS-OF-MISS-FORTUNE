@@ -24,6 +24,7 @@ public class Skeleton : Enemy
                 {
                     if (base.IsNextToPlayer())
                     {
+                        attackingDirection = TurnToPlayer();
                         base.PrepareAttack(attackingDirection, basicAttack.TileAffecteds);
                         state = SkeletonState.Attacking;
                         return enemyAttackDuration;
@@ -36,7 +37,7 @@ public class Skeleton : Enemy
             case SkeletonState.Ready:
                 attackingDirection = TurnToPlayer();
                 if (base.IsNextToPlayer())
-                {  
+                {
                     base.PrepareAttack(attackingDirection, basicAttack.TileAffecteds);
                     state = SkeletonState.Attacking;
                     return enemyAttackDuration;

@@ -48,7 +48,7 @@ MonoBehaviour:
   - key: skeleton
     value:
       enemyPrefab: {fileID: 7456473773859522304, guid: 4166174670e6b3548bacc2614590dd02, type: 3}
-      weigth: 1
-  maxTokens: 15
+      weigth: 3
+  maxTokens: 12
   currentTokens: 0
   spawnRange: 1

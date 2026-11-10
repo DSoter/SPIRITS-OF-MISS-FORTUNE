@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -40,6 +41,7 @@ public class EnemiesManager : MonoBehaviour
         {
             if (enemy != null)
             {
+                
                 float timeOnAction = enemy.TakeTurn();
                 yield return new WaitForSeconds(timeOnAction);
             }
