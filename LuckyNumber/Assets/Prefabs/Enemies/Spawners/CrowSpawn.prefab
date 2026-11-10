@@ -47,7 +47,7 @@ MonoBehaviour:
   enemiesTypes:
   - key: crow
     value:
-      enemyPrefab: {fileID: 5425055389991588813, guid: 554215d6c76eb5d479371921cde7469a, type: 3}
+      enemyPrefab: {fileID: 7456473773859522304, guid: f485d0c2d7c1b2e47bad222e540a2824, type: 3}
       weigth: 1
   maxTokens: 3
   currentTokens: 0

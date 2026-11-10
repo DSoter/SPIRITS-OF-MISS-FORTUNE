@@ -487,7 +487,7 @@ public class Enemy : MonoBehaviour
             float y = tile.coordX * lookingDirection.y - tile.coordY * lookingDirection.x;
             Vector3 attackPosition = new Vector3(x + transform.position.x, y + transform.position.y, 0);
             GameObject attack = Instantiate(enemyAttack.attackHitbox, attackPosition, Quaternion.identity, parent);
-            attack.GetComponent<AttackHitbox>().Damage = tile.damagePoint;
+            attack.GetComponent<EnemyAttackHitbox>().Damage = tile.damagePoint;
         }
     }
     protected void AttackWithRotation(Vector3 lookingDirection, EnemyAttack enemyAttack)
