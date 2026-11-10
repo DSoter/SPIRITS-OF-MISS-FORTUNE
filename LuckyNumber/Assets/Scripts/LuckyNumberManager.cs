@@ -8,6 +8,7 @@ public class LuckyNumberManager : MonoBehaviour
     [SerializeField] EnemiesManager enemiesManager;
     private MovingPlayer playerScriptReference;
     private int numberOfFaces;
+    public int NumberOfFaces {  get { return numberOfFaces; } }
     private int actualFace;
 
     private void Awake()
