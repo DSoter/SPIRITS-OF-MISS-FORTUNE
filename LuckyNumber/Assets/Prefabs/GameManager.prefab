@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8026091022699971987
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5753052143214959007}
+  - component: {fileID: 433675967103968240}
+  - component: {fileID: 8531520975331921426}
+  - component: {fileID: 3106513612795019163}
+  - component: {fileID: 4235321157029097459}
+  - component: {fileID: 6725221973777225430}
+  - component: {fileID: 6052416782250698884}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: GameController
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5753052143214959007
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8026091022699971987}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &433675967103968240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8026091022699971987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afebb1670afe79643b957129826c0f04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  characterAbilityManager: {fileID: 0}
+  luckyNumberManager: {fileID: 0}
+  enemiesManager: {fileID: 0}
+  poolingManager: {fileID: 0}
+  previewManager: {fileID: 0}
+--- !u!114 &8531520975331921426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8026091022699971987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 915123e679a16f647a57a2ed456f6088, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LuckyNumberManager
+  numberDisplay: {fileID: 0}
+  characterAbilityManager: {fileID: 0}
+  enemiesManager: {fileID: 4235321157029097459}
+--- !u!114 &3106513612795019163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8026091022699971987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73168703e6af195449427320d1e4af39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAbilityManager
+  numberOfFaces: 6
+  maxHealth: 3
+  emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+  timeBetweenAbilities: 0.4
+  defaultCharacterDefaultAbility: {fileID: 11400000, guid: 06572d7a41fa14f4faa7a81286631a8b, type: 2}
+  defaultCharacterStrongerAbility: {fileID: 11400000, guid: b9862b63a0f33af4380bc60f5845d138, type: 2}
+--- !u!114 &4235321157029097459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8026091022699971987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2814b228549e67842b6a97bea92ba65a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemiesManager
+  playerReference: {fileID: 0}
+  testingEnemy: {fileID: 7456473773859522304, guid: 4166174670e6b3548bacc2614590dd02, type: 3}
+  enemySpawners:
+  - {fileID: 0}
+  - {fileID: 0}
+--- !u!114 &6725221973777225430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8026091022699971987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86064f13d848c474283e437481ef8417, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PoolingManager
+  playerAttackPreview: {fileID: 4799852171364947276, guid: a1731c81f29450f489878f861b584047, type: 3}
+  enemyAttackPreview: {fileID: 6912486275003004988, guid: 163617d609c83d443824f667f826d427, type: 3}
+--- !u!114 &6052416782250698884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8026091022699971987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54e98a4ad04536e4fb669692d8cc7d84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PreviewManager
+  tilesPreviewed: []
+  poolingManager: {fileID: 6725221973777225430}

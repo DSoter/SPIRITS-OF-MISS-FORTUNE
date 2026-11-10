@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f416d524c8a12fc45813c79ec50b52ea, type: 3}
-  m_Name: Punch
+  m_Name: Salt_Crystals
   m_EditorClassIdentifier: Assembly-CSharp::BaseDamageAbility
-  abilityName: Fortune's Blessing
+  abilityName: SaltCrystals
   attackHitbox: {fileID: 2452292434063309925, guid: 94a7525492874c94da66631f06cc7421, type: 3}
   baseDamage: 1
   tilesAffected:
@@ -20,16 +20,19 @@ MonoBehaviour:
     coordY: 0
     coordZ: 0
     damagePoint: 1
-  - coordX: 0
+  - coordX: 2
     coordY: 1
     coordZ: 0
     damagePoint: 1
-  - coordX: 0
+  - coordX: 2
     coordY: -1
     coordZ: 0
     damagePoint: 1
-  - coordX: -1
+  - coordX: 2
     coordY: 0
     coordZ: 0
     damagePoint: 1
-  posibleFaces: 010000000300000006000000i
+  posibleFaces: 010000000500000006000000i
+  attackAnimation: {fileID: 0}
+  attackDuration: 0
+  icon: {fileID: 21300000, guid: 33711c3d4c50bdb44991362ff08da6b5, type: 3}
