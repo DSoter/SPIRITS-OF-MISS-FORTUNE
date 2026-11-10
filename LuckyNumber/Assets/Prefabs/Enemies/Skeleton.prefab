@@ -181,10 +181,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af56e2262e2c3e24699b9d5f861602ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skeleton
-  maxHealth: 3
+  maxHealth: 2
   durationDeathSeconds: 0.3
   durationAction: 0.3
   emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
+  selectionWeigh: 0
   enemyAttackDuration: 0.3
   enemyMoveDuration: 0.5
   basicAttack: {fileID: 11400000, guid: e0b4cfc878200e340b996cd087773a75, type: 2}
