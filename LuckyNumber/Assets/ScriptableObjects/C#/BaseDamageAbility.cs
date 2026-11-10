@@ -11,7 +11,14 @@ public class BaseDamageAbility : ScriptableObject
     public int[] posibleFaces;
     public GameObject attackAnimation; //si esto es none no rotará, si se añade algo si rotará
     public float attackDuration;
-   
+
+    [SerializeField]
+    private Sprite icon;
+    public Sprite Icon
+    {
+        get { return icon; }
+    }
+
     [Serializable]
     public struct TileAffected
     {

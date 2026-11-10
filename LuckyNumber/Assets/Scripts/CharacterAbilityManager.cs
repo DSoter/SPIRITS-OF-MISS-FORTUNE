@@ -17,7 +17,7 @@ public class CharacterAbilityManager : MonoBehaviour
 
     [SerializeField] GameObject emptyParent;
 
-    [SerializeField] float timeBetweenAbilities; 
+    [SerializeField] float timeBetweenAbilities;
 
     [SerializeField] BaseDamageAbility defaultCharacterDefaultAbility;
     [SerializeField] BaseDamageAbility defaultCharacterStrongerAbility;
@@ -29,9 +29,9 @@ public class CharacterAbilityManager : MonoBehaviour
     {
         numberOfFaces = 6;
         int[] posibleFacesNormalAttack = { 3, 6 };
-        int[] posibleFacesStrongAttack = {6};
+        int[] posibleFacesStrongAttack = { 6 };
 
-        DamageAbility punch = new(defaultCharacterDefaultAbility.abilityName, 
+        DamageAbility punch = new(defaultCharacterDefaultAbility.abilityName,
             posibleFacesNormalAttack, defaultCharacterDefaultAbility.attackHitbox,
             defaultCharacterDefaultAbility.baseDamage, defaultCharacterDefaultAbility.tilesAffected, defaultCharacterDefaultAbility.attackAnimation, defaultCharacterDefaultAbility.attackDuration);
 
@@ -45,17 +45,18 @@ public class CharacterAbilityManager : MonoBehaviour
     }
     private void Awake()
     {
-      InitializeDefaultCharacter();
+        InitializeDefaultCharacter();
         actualHealth = maxHealth;
-      previewManager = FindAnyObjectByType<PreviewManager>();
+        previewManager = FindAnyObjectByType<PreviewManager>();
     }
     public void CalculatePreviewDamageAbilities(int luckyNumber, Vector3 playerPosition, Vector3 lookingDirection)
     {
         luckyNumber++;
-        if (luckyNumber > numberOfFaces){
+        if (luckyNumber > numberOfFaces)
+        {
             luckyNumber = 1;
         }
-        foreach(var ability in damageAbilitiesArray)
+        foreach (var ability in damageAbilitiesArray)
         {
             if (ability == null)
             {
@@ -83,14 +84,16 @@ public class CharacterAbilityManager : MonoBehaviour
         }
         previewManager.PreviewTiles();
     }
-    public IEnumerator ExecuteAbilities(int luckyNumber,Vector3 playerPosition, Vector3 lookingDirection)
+    public IEnumerator ExecuteAbilities(int luckyNumber, Vector3 playerPosition, Vector3 lookingDirection)
     {
         foreach (var ability in damageAbilitiesArray)
         {
-            if (ability == null) { 
+            if (ability == null)
+            {
                 Debug.Log("Es nulo");
             }
-            else { 
+            else
+            {
                 int[] Cara = ability.Face;
                 if (ability.Face.Contains(luckyNumber))
                 {
@@ -104,8 +107,8 @@ public class CharacterAbilityManager : MonoBehaviour
     }
 
     public void ExecuteDamageAbility(DamageAbility ability, Vector3 playerPosition, Vector3 attackDirection, int damage)
-    { 
-        if(ability.attackAnimation == null)
+    {
+        if (ability.attackAnimation == null)
         {
             ExecuteDamageAbilityWithoutRotation(ability, playerPosition, attackDirection, damage);
         }
@@ -127,8 +130,8 @@ public class CharacterAbilityManager : MonoBehaviour
             GameObject attack = Instantiate(ability.attackHitbox, attackPosition, Quaternion.identity, parent);
             attack.GetComponent<AttackHitbox>().Damage = tile.damagePoint;
             attack.GetComponent<AttackHitbox>().LifeDuration = timeBetweenAbilities;
-        }     
-        
+        }
+
     }
     public void ExecuteDamageAbilityWithRotation(DamageAbility ability, Vector3 playerPosition, Vector3 attackDirection, int damage)
     {
@@ -157,5 +160,15 @@ public class CharacterAbilityManager : MonoBehaviour
         }
     }
 
+    public void AddAttack(BaseDamageAbility ability, int face)
+    {
+        int[] faces = { face };
+
+        DamageAbility newAtk = new(ability.abilityName,
+            faces, ability.attackHitbox,
+            ability.baseDamage, ability.tilesAffected, ability.attackAnimation, ability.attackDuration);
+
+        damageAbilitiesArray.Add(newAtk);
+    }
 
 }
