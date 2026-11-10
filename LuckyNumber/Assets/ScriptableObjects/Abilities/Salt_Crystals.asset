@@ -35,4 +35,4 @@ MonoBehaviour:
   posibleFaces: 010000000500000006000000i
   attackAnimation: {fileID: 0}
   attackDuration: 0
-  icon: {fileID: 21300000, guid: 33711c3d4c50bdb44991362ff08da6b5, type: 3}
+  icon: {fileID: 21300000, guid: 4739f6178c58ef84bbe0d9f38b0bcbfa, type: 3}
