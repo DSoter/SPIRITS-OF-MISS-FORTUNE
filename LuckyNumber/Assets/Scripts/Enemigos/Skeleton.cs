@@ -24,6 +24,7 @@ public class Skeleton : Enemy
                 {
                     if (base.IsNextToPlayer())
                     {
+                        isCounterAttackLoaded = false;
                         attackingDirection = TurnToPlayer();
                         base.PrepareAttack(attackingDirection, basicAttack.TileAffecteds);
                         state = SkeletonState.Attacking;

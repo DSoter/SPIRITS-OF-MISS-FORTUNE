@@ -12,7 +12,7 @@ public class SunChaman : Enemy
     private bool isCounterAttackLoaded = false;
     public enum ChamanState
     {
-        Wait, Ready, Attacking
+        Wait, Ready, Attacking, CounterAttacking
     }
     public ChamanState state = ChamanState.Wait;
     public override float TakeTurn()
@@ -26,9 +26,10 @@ public class SunChaman : Enemy
                 {
                     if (base.IsNextToPlayer())
                     {
+                        isCounterAttackLoaded = false;
                         attackingDirection = TurnToPlayer();
                         base.PrepareAttack(attackingDirection, slashAttack.TileAffecteds);
-                        state = ChamanState.Attacking;
+                        state = ChamanState.CounterAttacking;
                         return enemyAttackDuration;
                     }
                 }
@@ -55,6 +56,10 @@ public class SunChaman : Enemy
                 base.Attack(attackingDirection, beamAttack);
                 state = ChamanState.Wait;
                 return enemyAttackDuration;
+            case ChamanState.CounterAttacking:
+                base.Attack(attackingDirection, slashAttack);
+                state = ChamanState.Wait;
+                return enemyAttackDuration;
             default:
                 return 0;
         }
@@ -72,7 +77,7 @@ public class SunChaman : Enemy
     public override void TakeDamage(int damage)
     {
         base.TakeDamage(damage);
-
+        Debug.Log("Has pegado al chaman");
         isCounterAttackLoaded = true; // Prepara una flag para que al ejecutar su turno prepare un ataque directamente
     }
 }

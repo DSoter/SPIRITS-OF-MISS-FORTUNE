@@ -26,7 +26,7 @@ public class Enemy : MonoBehaviour
     public virtual void TakeDamage(int damage)
     {
         actualHealth -= damage;
-        Debug.Log($"Ha recibido {damage} puntos de daño");
+        Debug.Log($"El enemigo ha recibido {damage} puntos de daño");
         if (actualHealth <= 0) {
             StartCoroutine(AnimateAndDestroy());
         }

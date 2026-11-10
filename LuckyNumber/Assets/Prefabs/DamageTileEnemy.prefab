@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 630642762113464395}
   - component: {fileID: 5429751556902641712}
   - component: {fileID: 6086394959420649170}
-  - component: {fileID: 8642136358343419927}
+  - component: {fileID: 9001371581296243200}
   m_Layer: 0
   m_Name: DamageTileEnemy
   m_TagString: Untagged
@@ -140,7 +140,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9, y: 0.9}
   m_EdgeRadius: 0
---- !u!114 &8642136358343419927
+--- !u!114 &9001371581296243200
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -149,6 +149,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 3857662673929460525}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 085a4c99f7c5d394c81b148e443be3fe, type: 3}
+  m_Script: {fileID: 11500000, guid: 035660a218025cb47a41c6517b14090a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AttackHitbox
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackHitbox
