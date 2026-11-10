@@ -187,7 +187,7 @@ MonoBehaviour:
   emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
   selectionWeigh: 10
   enemyAttackDuration: 0.3
-  enemyMoveDuration: 0.3
+  enemyMoveDuration: 0.1
   beamAttack: {fileID: 11400000, guid: f147a286f33532d43bc658561ce3f828, type: 2}
   slashAttack: {fileID: 11400000, guid: 724cd10609405dc4397f037e3a05695f, type: 2}
   beamRange: 3

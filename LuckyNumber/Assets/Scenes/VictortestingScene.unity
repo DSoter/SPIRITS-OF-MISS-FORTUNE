@@ -1951,7 +1951,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4235321157029097459, guid: a5f9c2923b13f824e9fbb2e7d2c957ae, type: 3}
       propertyPath: enemySpawners.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4235321157029097459, guid: a5f9c2923b13f824e9fbb2e7d2c957ae, type: 3}
       propertyPath: 'enemySpawners.Array.data[0]'
@@ -1960,11 +1960,11 @@ PrefabInstance:
     - target: {fileID: 4235321157029097459, guid: a5f9c2923b13f824e9fbb2e7d2c957ae, type: 3}
       propertyPath: 'enemySpawners.Array.data[1]'
       value: 
-      objectReference: {fileID: 724246754}
+      objectReference: {fileID: 646125654}
     - target: {fileID: 4235321157029097459, guid: a5f9c2923b13f824e9fbb2e7d2c957ae, type: 3}
       propertyPath: 'enemySpawners.Array.data[2]'
       value: 
-      objectReference: {fileID: 646125654}
+      objectReference: {fileID: 724246754}
     - target: {fileID: 5753052143214959007, guid: a5f9c2923b13f824e9fbb2e7d2c957ae, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.13884
@@ -3162,7 +3162,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3990408225567476422, guid: c2fdac99fd5f7444db7a814aec91f93c, type: 3}
       propertyPath: orthographic size
-      value: 6.2777777
+      value: 6.5
       objectReference: {fileID: 0}
     - target: {fileID: 4544267670341652397, guid: c2fdac99fd5f7444db7a814aec91f93c, type: 3}
       propertyPath: m_LocalPosition.x
