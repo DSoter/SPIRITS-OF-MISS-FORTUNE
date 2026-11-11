@@ -1,0 +1,34 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class CharmSelectionController : MonoBehaviour
+{
+    [SerializeField] private GameObject charmCard;
+
+    [SerializeField] private List<CharmInfo> charmsPool;
+
+    [SerializeField] private GameObject options;
+    [SerializeField] int numberOfOptions = 1;
+
+    private void Start()
+    {
+        for (int i = 0; i < numberOfOptions; i++)
+        {
+            Debug.Log("Trying to creat lucky charm option " + i);
+            CharmOptionInfo optionCard = Instantiate(charmCard).GetComponent<CharmOptionInfo>();
+
+            int index = Random.Range(0, charmsPool.Count);
+            CharmInfo charm = charmsPool[index]; // Obtiene un amuleto aleatorio de la pool de amuletos
+
+            optionCard.Initialize(charm); // Prepara la información de la card
+            optionCard.transform.SetParent(options.transform, false);
+        }
+    }
+
+    public void ExitSelectionScene()
+    {
+        SceneManager.UnloadSceneAsync("Charm_Selection");
+        Time.timeScale = 1.0f;
+    }
+}

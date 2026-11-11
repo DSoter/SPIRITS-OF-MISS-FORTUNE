@@ -8,6 +8,8 @@ public class GameManager : Singleton<GameManager>
     [HideInInspector] public PoolingManager poolingManager;
     [HideInInspector] public PreviewManager previewManager;
 
+    [HideInInspector] public AmuletManager amuletManager;
+
     public override void Awake()
     {
         base.Awake();
@@ -17,6 +19,7 @@ public class GameManager : Singleton<GameManager>
         enemiesManager = GetComponent<EnemiesManager>();
         poolingManager = GetComponent<PoolingManager>();
         previewManager = GetComponent<PreviewManager>();
+        amuletManager = GetComponent<AmuletManager>();
     }
 
 }

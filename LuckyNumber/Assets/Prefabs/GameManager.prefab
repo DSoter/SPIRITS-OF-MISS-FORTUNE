@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4235321157029097459}
   - component: {fileID: 6725221973777225430}
   - component: {fileID: 6052416782250698884}
+  - component: {fileID: 969045688864395058}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameController
@@ -30,7 +31,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8026091022699971987}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -54,6 +55,7 @@ MonoBehaviour:
   enemiesManager: {fileID: 0}
   poolingManager: {fileID: 0}
   previewManager: {fileID: 0}
+  amuletManager: {fileID: 0}
 --- !u!114 &8531520975331921426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67,8 +69,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LuckyNumberManager
   numberDisplay: {fileID: 0}
-  characterAbilityManager: {fileID: 0}
+  characterAbilityManager: {fileID: 3106513612795019163}
   enemiesManager: {fileID: 4235321157029097459}
+  amuletManager: {fileID: 969045688864395058}
 --- !u!114 &3106513612795019163
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104,6 +107,8 @@ MonoBehaviour:
   enemySpawners:
   - {fileID: 0}
   - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!114 &6725221973777225430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -132,3 +137,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PreviewManager
   tilesPreviewed: []
   poolingManager: {fileID: 6725221973777225430}
+--- !u!114 &969045688864395058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8026091022699971987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eddf14fda836e8e45b322c82e2c5d580, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmuletManager
+  amuletDic:
+  - key: clover
+    value: {fileID: 0}
+  - key: neko
+    value: {fileID: 0}
