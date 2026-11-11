@@ -1,16 +1,15 @@
 using UnityEngine;
 
-public class Clover : MonoBehaviour
+public class Clover : Amulet
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private CharacterAbilityManager abilityManager;
+    public override void Activate()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        if (abilityManager == null)
+        {
+            abilityManager = FindAnyObjectByType<CharacterAbilityManager>();
+        }
+        abilityManager.Heal(1);
+        base.Activate();
     }
 }

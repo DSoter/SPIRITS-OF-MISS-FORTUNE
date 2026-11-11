@@ -6,6 +6,7 @@ public class LuckyNumberManager : MonoBehaviour
     [SerializeField] LuckyNumberDisplay numberDisplay;
     [SerializeField] CharacterAbilityManager characterAbilityManager;
     [SerializeField] EnemiesManager enemiesManager;
+    [SerializeField] AmuletManager amuletManager;
     private MovingPlayer playerScriptReference;
     private int numberOfFaces;
     public int NumberOfFaces {  get { return numberOfFaces; } }
@@ -38,9 +39,11 @@ public class LuckyNumberManager : MonoBehaviour
         //{
         //    actualFace = 1;
         //}
-        
+
+        yield return StartCoroutine(amuletManager.ChangeNumber(actualFace));
         yield return StartCoroutine(characterAbilityManager.ExecuteAbilities(actualFace, playerPosition, attackDirection));
         yield return StartCoroutine(enemiesManager.DoEnemiesActions());
+
 
 
         characterAbilityManager.CalculatePreviewDamageAbilities(actualFace, playerPosition, attackDirection);
