@@ -1,18 +1,35 @@
 using Mono.Cecil.Cil;
 using NUnit.Framework;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CharacterAbilityManager : MonoBehaviour
 {
-
     [SerializeField] int numberOfFaces;
     [SerializeField] int maxHealth;
-    private PreviewManager previewManager;
+
+    public int MaxHealth
+    {
+        get { return maxHealth; }
+    }
     private int actualHealth;
+
+    public int ActualHealth
+    {
+        get { return actualHealth; }
+    }
+
+    // Health Events
+
+    public static event Action<int> onHealthModified;
+    public static event Action<int> onMaxHealthModified;
+
+    private PreviewManager previewManager;
     private List<DamageAbility> damageAbilitiesArray = new List<DamageAbility>();
 
     [SerializeField] GameObject emptyParent;
@@ -149,17 +166,6 @@ public class CharacterAbilityManager : MonoBehaviour
         parent.Rotate(rotationVector);
 
     }
-
-    public void TakeDamage(int damage)
-    {
-        actualHealth -= damage;
-        if (actualHealth < 0)
-        {
-            Destroy(FindAnyObjectByType<MovingPlayer>().gameObject);
-            //pantalla de game over
-        }
-    }
-
     public void AddAttack(BaseDamageAbility ability, int face)
     {
         int[] faces = { face };
@@ -171,4 +177,43 @@ public class CharacterAbilityManager : MonoBehaviour
         damageAbilitiesArray.Add(newAtk);
     }
 
+    public void TakeDamage(int damage)
+    {
+        actualHealth = Math.Max(actualHealth - damage, 0);
+
+        onHealthModified?.Invoke(actualHealth);
+
+        if (actualHealth < 0)
+        {
+            Destroy(FindAnyObjectByType<MovingPlayer>().gameObject);
+            //pantalla de game over
+        }
+    }
+
+    [ContextMenu("Testing/Heal")]
+    void HealOne()
+    {
+        Heal(1);
+    }
+
+    public void Heal(int amount)
+    {
+        actualHealth = Math.Min(actualHealth + amount, maxHealth);
+
+        onHealthModified?.Invoke(actualHealth);
+    }
+
+    [ContextMenu("Testing/Add Max Health")]
+    void AddOneHeart()
+    {
+        AddMaxHealth(1);
+    }
+
+    public void AddMaxHealth(int amount) 
+    {
+        maxHealth += amount;
+        actualHealth++;
+
+        onMaxHealthModified?.Invoke(maxHealth);
+    }
 }
