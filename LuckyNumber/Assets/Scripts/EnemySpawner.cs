@@ -67,9 +67,6 @@ public class EnemySpawner : MonoBehaviour
         }
         while (true)
         {
-            Debug.Log("Estoy en spend all tokens");
-            Debug.Log($"Longitud de blankTiles {blankTiles.Count}");
-            Debug.Log($"Numero de tokens {currentTokens}");
             if (currentTokens <= 0 || blankTiles.Count<=0) { return; }
             SpawnEnemy();
         }
@@ -103,9 +100,7 @@ public class EnemySpawner : MonoBehaviour
                 blankTiles.Add(res);
             }
         }
-        Debug.Log($"Longitud de blankTiles {blankTiles.Count}");
         Shuffle(blankTiles);
-        Debug.Log($"Longitud de blankTiles {blankTiles.Count}");
     }
 
     //Hacer toda la logica, se spawnean en lugares aleaorios en el rango, incluido el centro

@@ -16,34 +16,34 @@ MonoBehaviour:
   - coordX: -1
     coordY: -1
     coordZ: 0
-    damagePoint: 1
+    damagePoint: 2
   - coordX: -1
     coordY: 0
     coordZ: 0
-    damagePoint: 1
+    damagePoint: 2
   - coordX: -1
     coordY: 1
     coordZ: 0
-    damagePoint: 1
+    damagePoint: 2
   - coordX: 0
     coordY: 1
     coordZ: 0
-    damagePoint: 1
+    damagePoint: 2
   - coordX: 0
     coordY: -1
     coordZ: 0
-    damagePoint: 1
+    damagePoint: 2
   - coordX: 1
     coordY: 0
     coordZ: 0
-    damagePoint: 1
+    damagePoint: 2
   - coordX: 1
     coordY: -1
     coordZ: 0
-    damagePoint: 1
+    damagePoint: 2
   - coordX: 1
     coordY: 1
     coordZ: 0
-    damagePoint: 1
+    damagePoint: 2
   attackHitbox: {fileID: 3857662673929460525, guid: 4c289553d3073374fb366e4e6d995a85, type: 3}
   attackAnimation: {fileID: 0}

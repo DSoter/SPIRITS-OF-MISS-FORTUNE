@@ -20,9 +20,10 @@ public class Enemy : MonoBehaviour
     }
     private int actualHealth;
 
-    private void Awake()
+    protected void NosDespertamos()
     {
         actualHealth = maxHealth;
+        Debug.Log($"Se instancia la vida a {actualHealth}");
     }
     public virtual void TakeDamage(int damage)
     {

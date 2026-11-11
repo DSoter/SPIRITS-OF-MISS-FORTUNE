@@ -9,6 +9,7 @@ public class Crow : Enemy
     private void Awake()
     {
         base.enemyActionDuration = enemyAttackDuration;
+        base.NosDespertamos();
     }
     public enum CrowState
     {

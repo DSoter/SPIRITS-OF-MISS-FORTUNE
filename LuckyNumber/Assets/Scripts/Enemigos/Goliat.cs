@@ -10,11 +10,12 @@ public class Goliat: Enemy
 
     public enum GoliatState
     {
-        Wait, Ready, Attacking, Preparing2ElRetorno, Attacking2ElRetorno
+        Wait, Ready, Attacking, Attacking2ElRetorno
     }
     private void Awake()
     {
         base.enemyActionDuration = enemyAttackDuration;
+        base.NosDespertamos();
     }
     public GoliatState state = GoliatState.Wait;
     public override float TakeTurn()
@@ -27,7 +28,7 @@ public class Goliat: Enemy
                 return 0;
             case GoliatState.Ready:
                 attackingDirection = TurnToPlayer();
-                if (base.IsNextToPlayer())
+                if (IsAtAttackRange())
                 {
                     base.PrepareAttack(attackingDirection, innerAttack.TileAffecteds);
                     state = GoliatState.Attacking;
@@ -45,10 +46,6 @@ public class Goliat: Enemy
                 state = GoliatState.Attacking2ElRetorno;
                 base.PrepareAttack(attackingDirection, outerAttack.TileAffecteds);
                 return enemyAttackDuration;
-            case GoliatState.Preparing2ElRetorno:
-                base.PrepareAttack(attackingDirection, outerAttack.TileAffecteds);
-                state = GoliatState.Attacking2ElRetorno;
-                return enemyAttackDuration;
             case GoliatState.Attacking2ElRetorno:
                 base.Attack(attackingDirection, outerAttack);
                 state = GoliatState.Wait;
@@ -58,6 +55,15 @@ public class Goliat: Enemy
         }
     }
 
-   //public bool
+    private bool IsAtAttackRange()
+    {
+        Vector3 playerPosition = enemiesManager.PlayerReference.transform.position;
+        if (Mathf.Abs(playerPosition.x - transform.position.x) <= 2 && Mathf.Abs(playerPosition.y - transform.position.y) <= 2)
+        {
+            return true;
+        }
+        return false;
+    }
+    //public bool
 }
 

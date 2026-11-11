@@ -19,6 +19,7 @@ public class SunChaman : Enemy
     private void Awake()
     {
         base.enemyActionDuration = enemyAttackDuration;
+        base.NosDespertamos();
     }
     public override float TakeTurn()
     {

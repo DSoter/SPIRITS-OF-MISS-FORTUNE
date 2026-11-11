@@ -15,6 +15,7 @@ public class Skeleton : Enemy
     private void Awake()
     {
         base.enemyActionDuration = enemyAttackDuration;
+        base.NosDespertamos();
     }
     public SkeletonState state = SkeletonState.Wait;
     public override float TakeTurn()
