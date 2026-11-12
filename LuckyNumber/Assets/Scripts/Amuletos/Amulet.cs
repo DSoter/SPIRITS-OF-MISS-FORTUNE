@@ -2,14 +2,14 @@ using UnityEngine;
 
 public class Amulet : MonoBehaviour
 {
+    [SerializeField] bool isPasive; 
     [SerializeField] int frequencyOfActivation;
-    private int turnsWithoutActivation;
     [SerializeField] int turnOnActivate; // si es 0 no se activa en ningun turno en concreto
-    [SerializeField] Sprite selectionImage;
-    [SerializeField] Sprite iconImage;
+    private int turnsWithoutActivation;
+    
     public enum amuletType
     {
-        Clover, Neko
+        Clover, Neko, Ladybug, Horsehoe
     }
     [SerializeField] amuletType tipo;
     public amuletType Tipo { get; }
@@ -19,9 +19,10 @@ public class Amulet : MonoBehaviour
     private Transform playerReference;
     public void ChangeTurn(int turn)
     {
+        if (isPasive) { return; }
         if (turnOnActivate == turn)
         {
-            Activate();
+            ActivateXTimes();
         }
         if (frequencyOfActivation == 0) { return; }
         turnsWithoutActivation++;
@@ -45,5 +46,9 @@ public class Amulet : MonoBehaviour
             playerReference = FindAnyObjectByType<MovingPlayer>().transform;
         }
         Debug.Log($"Se ha activado un amuleto");
+    }
+    public virtual int ActivateIntIntPasive(int coins)
+    {
+        return 0;
     }
 }

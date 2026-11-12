@@ -6,17 +6,32 @@ public class AmuletManager : MonoBehaviour
 {
     private List<Amulet> equipedAmulets;
     [SerializeField] private Dictionary<string, GameObject> amuletDic;
+    public bool nekoEquipped;
 
+    public int TriggerNeko(int coins)
+    {
+        if (nekoEquipped)
+        {
+            foreach(var amulet in equipedAmulets)
+            {
+                if(amulet.Tipo == Amulet.amuletType.Neko)
+                {
+                    return amulet.ActivateIntIntPasive(coins);
+                }
+            }
+        }
+        return coins;
+    }
     public void AddAmulet(string key)
     {
         GameObject obj = amuletDic[key];
         Amulet amulet = obj.GetComponent<Amulet>();
-        foreach( Amulet amulet1 in equipedAmulets)
+        foreach( Amulet amuletEquiped in equipedAmulets)
         {
-            if(amulet1 != null)
+            if(amuletEquiped != null)
             {
-                if(amulet.Tipo == amulet1.Tipo) { 
-                    amulet.NumberOfStacks++;
+                if(amulet.Tipo == amuletEquiped.Tipo) { 
+                    amuletEquiped.NumberOfStacks++;
                     return;
                 
                 }
@@ -24,7 +39,11 @@ public class AmuletManager : MonoBehaviour
             }
         }
         equipedAmulets.Add(amulet);
+        if(amulet.Tipo == Amulet.amuletType.Neko) { 
+            nekoEquipped = true;
+        }
         Instantiate(obj, gameObject.transform);
+        obj.gameObject.GetComponent<Amulet>().NumberOfStacks = 1;
     }
     public IEnumerator ChangeNumber(int number)
     {

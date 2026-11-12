@@ -151,6 +151,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AmuletManager
   amuletDic:
   - key: clover
-    value: {fileID: 0}
+    value: {fileID: 8867118887833139284, guid: e5a3fc766e83a0b4f93c522bf8b3e40f, type: 3}
   - key: neko
-    value: {fileID: 0}
+    value: {fileID: 8867118887833139284, guid: d0b3c241f34594d4ab3ad8a2afd53d09, type: 3}
+  - key: ladybug
+    value: {fileID: 8867118887833139284, guid: ddfc767d24bb16c4786d31c839787a31, type: 3}
+  - key: horsehoe
+    value: {fileID: 8867118887833139284, guid: 607eb4d9ec2fa0f45a3cf0ab5dcafb96, type: 3}
+  nekoEquipped: 0
