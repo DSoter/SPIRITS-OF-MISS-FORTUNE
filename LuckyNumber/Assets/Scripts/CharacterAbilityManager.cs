@@ -1,5 +1,3 @@
-using Mono.Cecil.Cil;
-using NUnit.Framework;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -62,7 +60,7 @@ public class CharacterAbilityManager : MonoBehaviour
     }
     private void Awake()
     {
-        //InitializeDefaultCharacter(); -> ACTIVAR CON CONVERSACIÓN CON DIOSA FORTUNA
+        //InitializeDefaultCharacter(); //-> ACTIVAR CON CONVERSACIÓN CON DIOSA FORTUNA
         actualHealth = maxHealth;
         previewManager = FindAnyObjectByType<PreviewManager>();
     }

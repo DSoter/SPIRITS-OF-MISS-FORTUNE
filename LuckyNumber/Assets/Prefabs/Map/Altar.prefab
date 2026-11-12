@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1335982531
   m_SortingLayer: 1
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 388827dcb000ea448b2c7b332740447f, type: 3}
   m_Color: {r: 0, g: 0.6622659, b: 1, a: 1}
@@ -204,6 +204,14 @@ PrefabInstance:
     - target: {fileID: 2576100718264727451, guid: 7f45cc82767a0db48a7d321131003258, type: 3}
       propertyPath: m_Name
       value: FondoFicha
+      objectReference: {fileID: 0}
+    - target: {fileID: 3229733375209823114, guid: 7f45cc82767a0db48a7d321131003258, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3229733375209823114, guid: 7f45cc82767a0db48a7d321131003258, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
