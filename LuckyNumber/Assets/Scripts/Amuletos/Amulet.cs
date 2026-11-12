@@ -12,7 +12,7 @@ public class Amulet : MonoBehaviour
         Clover, Neko, Ladybug, Horsehoe
     }
     [SerializeField] amuletType tipo;
-    public amuletType Tipo { get; }
+    public amuletType Tipo => tipo;
 
     [SerializeField] private int numberOfStacks;
     public int NumberOfStacks { get { return numberOfStacks; } set { numberOfStacks = value; } }
@@ -40,6 +40,13 @@ public class Amulet : MonoBehaviour
         {
             Activate();
         }
+    }
+    public virtual void IsObtained()
+    {
+    }
+    public virtual void IsLost(int numberOfStacks)
+    {
+
     }
     public virtual void Activate()
     {

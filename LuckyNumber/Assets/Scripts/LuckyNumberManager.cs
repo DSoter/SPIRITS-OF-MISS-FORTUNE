@@ -62,7 +62,8 @@ public class LuckyNumberManager : MonoBehaviour
         }
         playerScriptReference.isMoving = true;
 
-        
+        yield return StartCoroutine(amuletManager.ChangeNumber(actualFace));
+
         yield return (StartCoroutine(enemiesManager.DoEnemiesActions()));
 
         characterAbilityManager.CalculatePreviewDamageAbilities(actualFace, playerPosition, attackDirection);

@@ -39,6 +39,10 @@ public class Enemy : MonoBehaviour
     }
     public virtual float TakeTurn()
     {
+        if (IsVeryFar())
+        {
+            return 0;
+        }
         return durationAction;
     }
     protected bool CanMoveThisDirection(Vector3 lookingDirection)
@@ -56,6 +60,15 @@ public class Enemy : MonoBehaviour
     {
         Vector3 playerPosition  = enemiesManager.PlayerReference.transform.position;
         if (Mathf.Abs(playerPosition.x - transform.position.x) + Mathf.Abs(playerPosition.y - transform.position.y) <= 1)
+        {
+            return true;
+        }
+        return false;
+    }
+    protected bool IsVeryFar()
+    {
+        Vector3 playerPosition = enemiesManager.PlayerReference.transform.position;
+        if (Mathf.Abs(playerPosition.x - transform.position.x) >=10 || Mathf.Abs(playerPosition.y - transform.position.y) >= 7)
         {
             return true;
         }
@@ -423,7 +436,7 @@ public class Enemy : MonoBehaviour
     }
     protected bool isPathFree(Vector3 lookingDirection, float raycastLentgh)
     {
-        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position + lookingDirection * 0.9f, lookingDirection,raycastLentgh);
+        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position + lookingDirection * 0.99f, lookingDirection,raycastLentgh);
         Debug.Log(lookingDirection);
         foreach (RaycastHit2D hit in hits)
         {
@@ -431,7 +444,7 @@ public class Enemy : MonoBehaviour
             {
                 //se ha detectado algo a 1 o menos
                 string tag = hit.collider.tag;
-                if (tag == "Wall" || tag == "Enemy")
+                if (tag == "Wall" || tag == "Enemy" || tag == "Pickup")
                 {
                     return false;
                 }

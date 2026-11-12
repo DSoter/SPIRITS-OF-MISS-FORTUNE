@@ -18,6 +18,7 @@ public class Crow : Enemy
     public CrowState state = CrowState.Ready;
     public override float TakeTurn()
     {
+        if (IsVeryFar()) { return 0; }
         switch (state)
         {
             case CrowState.Ready:

@@ -183,7 +183,7 @@ public class CharacterAbilityManager : MonoBehaviour
 
         onHealthModified?.Invoke(actualHealth);
 
-        if (actualHealth < 0)
+        if (actualHealth <=0)
         {
             Destroy(FindAnyObjectByType<MovingPlayer>().gameObject);
             //pantalla de game over

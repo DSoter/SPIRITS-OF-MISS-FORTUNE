@@ -34,4 +34,8 @@ public class PoolingManager : MonoBehaviour
     {
         return SpawnObjectFromPool(enemyAttackPreview, poolEnemyAttackPreview, location);
     }
+    public GameObject GetCurseAttackPreview(Vector3 location)
+    {
+        return SpawnObjectFromPool(enemyAttackPreview, poolEnemyAttackPreview, location);
+    }
 }

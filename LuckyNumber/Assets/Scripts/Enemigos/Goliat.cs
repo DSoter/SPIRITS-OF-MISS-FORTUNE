@@ -20,6 +20,7 @@ public class Goliat: Enemy
     public GoliatState state = GoliatState.Wait;
     public override float TakeTurn()
     {
+        if (IsVeryFar()) { return 0; }
         switch (state)
         {
             case GoliatState.Wait:

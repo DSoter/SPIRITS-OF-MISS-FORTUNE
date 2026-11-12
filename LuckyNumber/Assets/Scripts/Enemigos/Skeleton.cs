@@ -20,6 +20,7 @@ public class Skeleton : Enemy
     public SkeletonState state = SkeletonState.Wait;
     public override float TakeTurn()
     {
+        if (IsVeryFar()) { return 0; }
         switch (state)
         {
             case SkeletonState.Wait:

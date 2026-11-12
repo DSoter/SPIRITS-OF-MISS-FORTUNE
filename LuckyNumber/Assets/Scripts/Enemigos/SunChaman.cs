@@ -23,6 +23,7 @@ public class SunChaman : Enemy
     }
     public override float TakeTurn()
     {
+        if (IsVeryFar()) { return 0; }
         Debug.Log($"Estado del chaman {state}");
         switch (state)
         {
@@ -80,8 +81,6 @@ public class SunChaman : Enemy
 
         float x = playerPosition.x - transform.position.x;
         float y = playerPosition.y - transform.position.y;
-        Debug.Log($" El atack range es {attackRange} ");
-        Debug.Log($"Chaman esta distancia de {x} {y}");
         
         if((x == 0 && Mathf.Abs(y) <= attackRange) || (y == 0 && Mathf.Abs(x) <= attackRange))
         {

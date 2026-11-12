@@ -4,14 +4,13 @@ public class Clover : Amulet
 {
     private CharacterAbilityManager abilityManager;
     public new amuletType Tipo = amuletType.Clover;
-    public override void Activate()
+    public override void IsObtained()
     {
-        Debug.Log("Se ha activado el trebol");
+        base.IsObtained();
         if (abilityManager == null)
         {
             abilityManager = FindAnyObjectByType<CharacterAbilityManager>();
         }
-        abilityManager.Heal(1);
-        base.Activate();
+        abilityManager.Heal(4);
     }
 }

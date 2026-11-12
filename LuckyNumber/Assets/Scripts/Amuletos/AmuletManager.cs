@@ -4,16 +4,24 @@ using UnityEngine;
 
 public class AmuletManager : MonoBehaviour
 {
-    [SerializeField] List<Amulet> equipedAmulets = new List<Amulet>();
+    [SerializeField] List<GameObject> equipedAmulets = new List<GameObject>();
     [SerializeField] private Dictionary<string, GameObject> amuletDic;
+    private List<string> listOfKeys = new List<string>();
     public bool nekoEquipped;
-
+    private void Awake()
+    {
+        foreach(string key in amuletDic.Keys)
+        {
+            listOfKeys.Add(key);
+        }
+    }
     public int TriggerNeko(int coins)
     {
         if (nekoEquipped)
         {
-            foreach(var amulet in equipedAmulets)
+            foreach(var obj in equipedAmulets)
             {
+                Amulet amulet = obj.GetComponent<Amulet>();
                 if(amulet.Tipo == Amulet.amuletType.Neko)
                 {
                     return amulet.ActivateIntIntPasive(coins);
@@ -24,16 +32,22 @@ public class AmuletManager : MonoBehaviour
     }
     public void AddAmulet(string key)
     {
-        
+        //if (listOfKeys.Contains(key))
+        //{
+        //    listOfKeys.Remove(key);
+
+        //}
         GameObject obj = amuletDic[key];
         Amulet amulet = obj.GetComponent<Amulet>();
         Debug.Log(key);
-        foreach( Amulet amuletEquiped in equipedAmulets)
+        foreach( GameObject objeto in equipedAmulets)
         {
+            Amulet amuletEquiped = objeto.GetComponent<Amulet>();
             if(amuletEquiped != null)
             {
                 if(amulet.Tipo == amuletEquiped.Tipo) { 
                     amuletEquiped.NumberOfStacks++;
+                    amuletEquiped.IsObtained();
                     Debug.Log($"Numero de stacks = {amuletEquiped.NumberOfStacks}");
                     return;  
                 }
@@ -45,14 +59,16 @@ public class AmuletManager : MonoBehaviour
         if(amulet.Tipo == Amulet.amuletType.Neko) { 
             nekoEquipped = true;
         }
-        Instantiate(obj, gameObject.transform);
-        equipedAmulets.Add(obj.GetComponent<Amulet>());
-        obj.GetComponent<Amulet>().NumberOfStacks = 1;
+        GameObject newAmulet = Instantiate(obj, gameObject.transform);
+        equipedAmulets.Add(newAmulet);
+        newAmulet.GetComponent<Amulet>().NumberOfStacks = 1;
+        newAmulet.GetComponent<Amulet>().IsObtained();
     }
     public IEnumerator ChangeNumber(int number)
     {
-        foreach(Amulet amulet in equipedAmulets)
+        foreach(GameObject obj in equipedAmulets)
         {
+            Amulet amulet = obj.GetComponent<Amulet>();
             Debug.Log("Amuleto pasado el turno");
             amulet.ChangeTurn(number);
             yield return new WaitForSeconds(0.01f);
