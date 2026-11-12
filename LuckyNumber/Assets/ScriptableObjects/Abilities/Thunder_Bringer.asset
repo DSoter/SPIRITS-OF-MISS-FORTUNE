@@ -10,29 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f416d524c8a12fc45813c79ec50b52ea, type: 3}
-  m_Name: Lanzas diagonales
+  m_Name: Thunder_Bringer
   m_EditorClassIdentifier: Assembly-CSharp::BaseDamageAbility
-  abilityName: Purifying Beam
+  abilityName: Thunder Bringer
   attackHitbox: {fileID: 2452292434063309925, guid: 94a7525492874c94da66631f06cc7421, type: 3}
   baseDamage: 2
   tilesAffected:
-  - coordX: 1
+  - coordX: 4
+    coordY: 0
+    coordZ: 0
+    damagePoint: 2
+  - coordX: 3
     coordY: 1
     coordZ: 0
     damagePoint: 2
-  - coordX: 2
-    coordY: 2
-    coordZ: 0
-    damagePoint: 2
-  - coordX: -1
+  - coordX: 3
     coordY: -1
     coordZ: 0
     damagePoint: 2
-  - coordX: -2
-    coordY: -2
-    coordZ: 0
-    damagePoint: 2
-  posibleFaces: 0100000002000000i
+  posibleFaces: 
   attackAnimation: {fileID: 0}
   attackDuration: 0
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 2855b8084d3cac64db360a2596baf2d9, type: 3}

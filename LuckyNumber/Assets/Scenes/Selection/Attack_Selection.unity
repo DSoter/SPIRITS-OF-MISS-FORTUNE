@@ -829,6 +829,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b9862b63a0f33af4380bc60f5845d138, type: 2}
   - {fileID: 11400000, guid: bc6df26638c8fb0409b6c8a38d5913b7, type: 2}
   - {fileID: 11400000, guid: 012d82cd20985714dbad44fe0d2f9bab, type: 2}
+  - {fileID: 11400000, guid: 8857adb0fbaa5824eb5618593563dbba, type: 2}
   options: {fileID: 591400862}
 --- !u!1001 &1721880126
 PrefabInstance:
@@ -884,7 +885,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8131978360999995154, guid: 31a8cd930b5f2e14e984b6b5da252b1d, type: 3}
       propertyPath: orthographic size
-      value: 6.5
+      value: 6.2777777
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4867568150921019764, guid: 31a8cd930b5f2e14e984b6b5da252b1d, type: 3}

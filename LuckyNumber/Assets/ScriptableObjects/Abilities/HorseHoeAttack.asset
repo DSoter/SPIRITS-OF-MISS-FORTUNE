@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f416d524c8a12fc45813c79ec50b52ea, type: 3}
   m_Name: HorseHoeAttack
   m_EditorClassIdentifier: Assembly-CSharp::BaseDamageAbility
-  abilityName: HorseHoeAttack
+  abilityName: Horseshoe Crusher
   attackHitbox: {fileID: 2452292434063309925, guid: 94a7525492874c94da66631f06cc7421, type: 3}
   baseDamage: 1
   tilesAffected:
