@@ -1,6 +1,4 @@
-using DG.Tweening;
 using System.Collections;
-using UnityEditor.UI;
 using UnityEngine;
 
 public class AttackHitbox : MonoBehaviour
