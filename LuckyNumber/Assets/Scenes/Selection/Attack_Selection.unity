@@ -827,6 +827,8 @@ MonoBehaviour:
   attackPool:
   - {fileID: 11400000, guid: 06572d7a41fa14f4faa7a81286631a8b, type: 2}
   - {fileID: 11400000, guid: b9862b63a0f33af4380bc60f5845d138, type: 2}
+  - {fileID: 11400000, guid: bc6df26638c8fb0409b6c8a38d5913b7, type: 2}
+  - {fileID: 11400000, guid: 012d82cd20985714dbad44fe0d2f9bab, type: 2}
   options: {fileID: 591400862}
 --- !u!1001 &1721880126
 PrefabInstance:

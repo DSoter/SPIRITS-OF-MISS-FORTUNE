@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class AmuletManager : MonoBehaviour
 {
-    private List<Amulet> equipedAmulets;
+    private List<Amulet> equipedAmulets = new List<Amulet>();
     [SerializeField] private Dictionary<string, GameObject> amuletDic;
     public bool nekoEquipped;
 
