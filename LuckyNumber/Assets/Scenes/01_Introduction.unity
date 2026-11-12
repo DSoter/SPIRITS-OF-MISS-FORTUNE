@@ -790,7 +790,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8fa16dcfbecce84f91d643b3bea5bdd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  targetLevel: 1
+  targetLevel: 2
 --- !u!61 &423980586
 BoxCollider2D:
   m_ObjectHideFlags: 0

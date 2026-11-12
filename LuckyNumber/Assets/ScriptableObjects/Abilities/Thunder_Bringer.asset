@@ -16,15 +16,15 @@ MonoBehaviour:
   attackHitbox: {fileID: 2452292434063309925, guid: 94a7525492874c94da66631f06cc7421, type: 3}
   baseDamage: 2
   tilesAffected:
-  - coordX: 4
+  - coordX: 3
     coordY: 0
     coordZ: 0
     damagePoint: 2
-  - coordX: 3
+  - coordX: 2
     coordY: 1
     coordZ: 0
     damagePoint: 2
-  - coordX: 3
+  - coordX: 2
     coordY: -1
     coordZ: 0
     damagePoint: 2
