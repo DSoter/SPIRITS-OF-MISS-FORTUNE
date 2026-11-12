@@ -62,7 +62,7 @@ public class CharacterAbilityManager : MonoBehaviour
     }
     private void Awake()
     {
-        InitializeDefaultCharacter();
+        //InitializeDefaultCharacter(); -> ACTIVAR CON CONVERSACIÓN CON DIOSA FORTUNA
         actualHealth = maxHealth;
         previewManager = FindAnyObjectByType<PreviewManager>();
     }
