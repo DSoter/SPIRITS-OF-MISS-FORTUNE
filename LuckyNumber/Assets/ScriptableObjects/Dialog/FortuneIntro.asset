@@ -29,19 +29,29 @@ MonoBehaviour:
     waitingSecs: 5
   - frase: 'I see... In that case, I have to warn you. '
     waitingSecs: 5
-  - frase: The place has been invaded by monsters willing to claim the treasure for their own.
+  - frase: 'The place has been invaded by monsters
+
+      willing to claim the treasure for their own.'
     waitingSecs: 6
-  - frase: 'I will help you, if you free my temple from the blasphemers. '
+  - frase: 'I will help you, if you free my temple
+
+      from the blasphemers. '
     waitingSecs: 6
-  - frase: 'Take this relic. With it on your hands, the whole temple will move at your own pace. '
+  - frase: 'Take this relic. With it on your hands, the
+
+      whole temple will move at your own pace. '
     waitingSecs: 6
-  - frase: 'If you need help, try recruiting some of my spirits on the altars below. '
+  - frase: 'If you need help, try recruiting some of
+
+      my spirits on the altars below. '
     waitingSecs: 5
-  - frase: 'They are heroes that I once helped in life. All of them have a LUCKY NUMBER. '
+  - frase: "They are heroes that I once helped in life. \nAll of them have a LUCKY NUMBER. "
     waitingSecs: 6
-  - frase: 'When the relic shows their number, they will be able to use the powers they once had.  '
+  - frase: 'When the relic shows their number, they
+
+      will be able to use the powers they once had.  '
     waitingSecs: 6
-  - frase: I will grant you my own blessing too. Use them pressing SPACE when the marks show up.
+  - frase: "I will grant you my own blessing too. \nUse them pressing SPACE when the marks show up."
     waitingSecs: 6
   - frase: Now, descend into the temple.
     waitingSecs: 4
