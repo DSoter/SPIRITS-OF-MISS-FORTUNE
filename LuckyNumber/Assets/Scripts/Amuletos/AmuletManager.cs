@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class AmuletManager : MonoBehaviour
 {
-    private List<Amulet> equipedAmulets = new List<Amulet>();
+    [SerializeField] List<Amulet> equipedAmulets = new List<Amulet>();
     [SerializeField] private Dictionary<string, GameObject> amuletDic;
     public bool nekoEquipped;
 
@@ -24,31 +24,36 @@ public class AmuletManager : MonoBehaviour
     }
     public void AddAmulet(string key)
     {
+        
         GameObject obj = amuletDic[key];
         Amulet amulet = obj.GetComponent<Amulet>();
+        Debug.Log(key);
         foreach( Amulet amuletEquiped in equipedAmulets)
         {
             if(amuletEquiped != null)
             {
                 if(amulet.Tipo == amuletEquiped.Tipo) { 
                     amuletEquiped.NumberOfStacks++;
-                    return;
-                
+                    Debug.Log($"Numero de stacks = {amuletEquiped.NumberOfStacks}");
+                    return;  
                 }
 
             }
         }
-        equipedAmulets.Add(amulet);
+        Debug.Log(amulet.Tipo);
+        
         if(amulet.Tipo == Amulet.amuletType.Neko) { 
             nekoEquipped = true;
         }
         Instantiate(obj, gameObject.transform);
-        obj.gameObject.GetComponent<Amulet>().NumberOfStacks = 1;
+        equipedAmulets.Add(obj.GetComponent<Amulet>());
+        obj.GetComponent<Amulet>().NumberOfStacks = 1;
     }
     public IEnumerator ChangeNumber(int number)
     {
         foreach(Amulet amulet in equipedAmulets)
         {
+            Debug.Log("Amuleto pasado el turno");
             amulet.ChangeTurn(number);
             yield return new WaitForSeconds(0.01f);
         }

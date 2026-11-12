@@ -23,7 +23,6 @@ public class Enemy : MonoBehaviour
     protected void NosDespertamos()
     {
         actualHealth = maxHealth;
-        Debug.Log($"Se instancia la vida a {actualHealth}");
     }
     public virtual void TakeDamage(int damage)
     {
@@ -244,9 +243,7 @@ public class Enemy : MonoBehaviour
         Vector3 playerPosition = enemiesManager.PlayerReference.transform.position;
         Vector3 lookingDirection;
         float x = playerPosition.x - transform.position.x;
-        Debug.Log(x);
         float y = playerPosition.y - transform.position.y;
-        Debug.Log(y);
         if (Mathf.Abs(x) == 0)
         {
             if (y == 1) { return Vector3.up; }
