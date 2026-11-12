@@ -23,8 +23,6 @@ public class DialogTrigger : MonoBehaviour
 
     public IEnumerator DialogCoroutine()
     {
-        // COMPLETAR: Block Player Movement
-
         dialogBox.transform.parent.gameObject.SetActive(true);
 
         int i = 0;
