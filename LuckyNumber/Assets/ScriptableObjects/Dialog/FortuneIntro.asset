@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0d01da2db1630a41a0307606642ab19, type: 3}
+  m_Name: FortuneIntro
+  m_EditorClassIdentifier: Assembly-CSharp::DialogInfo
+  dialogFrases:
+  - frase: Welcome, mortal.
+    waitingSecs: 4
+  - frase: It's been a while since I last saw a human.
+    waitingSecs: 4
+  - frase: Do you know who am I?
+    waitingSecs: 4
+  - frase: 'You are in presence of the godess of luck.
+
+      You might know me as Fortune.'
+    waitingSecs: 5
+  - frase: 'Are you here to claim the treasure in the
+
+      depths of this temple?'
+    waitingSecs: 5
+  - frase: 'I see... In that case, I have to warn you. '
+    waitingSecs: 5
+  - frase: The place has been invaded by monsters willing to claim the treasure for their own.
+    waitingSecs: 6
+  - frase: 'I will help you, if you free my temple from the blasphemers. '
+    waitingSecs: 6
+  - frase: 'Take this relic. With it on your hands, the whole temple will move at your own pace. '
+    waitingSecs: 6
+  - frase: 'If you need help, try recruiting some of my spirits on the altars below. '
+    waitingSecs: 5
+  - frase: 'They are heroes that I once helped in life. All of them have a LUCKY NUMBER. '
+    waitingSecs: 6
+  - frase: 'When the relic shows their number, they will be able to use the powers they once had.  '
+    waitingSecs: 6
+  - frase: I will grant you my own blessing too. Use them pressing SPACE when the marks show up.
+    waitingSecs: 6
+  - frase: Now, descend into the temple.
+    waitingSecs: 4
+  - frase: Good luck, mortal. Farwell.
+    waitingSecs: 4
