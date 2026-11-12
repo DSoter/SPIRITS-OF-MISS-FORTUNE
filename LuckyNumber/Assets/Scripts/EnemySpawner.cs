@@ -90,8 +90,6 @@ public class EnemySpawner : MonoBehaviour
     {
         int negativeSpawnRange = -spawnRange;
         Vector3 res = new Vector3(0, 0, 0);
-        Debug.Log(negativeSpawnRange);
-        Debug.Log(spawnRange);
         for (int x = -spawnRange; x <= spawnRange; x++)
         {
             for (int y = -spawnRange; y <= spawnRange; y++)

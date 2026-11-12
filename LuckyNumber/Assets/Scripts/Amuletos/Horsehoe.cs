@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Horsehoe : Amulet
 {
+    public new amuletType Tipo = amuletType.Ladybug;
     private MovingPlayer movingPlayer;
     public override void Activate()
     {

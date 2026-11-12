@@ -6,7 +6,7 @@ public class SunChaman : Enemy
     [SerializeField] float enemyMoveDuration;
     [SerializeField] EnemyAttack beamAttack;
     [SerializeField] EnemyAttack slashAttack;
-    [SerializeField] int beamRange;
+    [SerializeField] int beamRange = 3;
     private Vector3 shootDirection;
     private Vector3 attackingDirection;
 
@@ -47,7 +47,7 @@ public class SunChaman : Enemy
                 return 0;
             case ChamanState.Ready:
                 attackingDirection = TurnToPlayer();
-                shootDirection = DirectionToShoot(beamRange);
+                shootDirection = DirectionToShoot(3);
                 if (shootDirection!= Vector3.zero)
                 {
                     attackingDirection = shootDirection;
@@ -80,21 +80,24 @@ public class SunChaman : Enemy
 
         float x = playerPosition.x - transform.position.x;
         float y = playerPosition.y - transform.position.y;
+        Debug.Log($" El atack range es {attackRange} ");
+        Debug.Log($"Chaman esta distancia de {x} {y}");
+        
         if((x == 0 && Mathf.Abs(y) <= attackRange) || (y == 0 && Mathf.Abs(x) <= attackRange))
         {
-            if (y == -1)
+            if (y / Mathf.Abs(y) == -1)
             {
                 return Vector3.down;
             }
-            if (y == 1)
+            if (y / Mathf.Abs(y) == 1)
             {
                 return Vector3.up;
             }
-            if (x == -1)
+            if (x / Mathf.Abs(x) == -1)
             {
                 return Vector3.left;
             }
-            if (x == 1)
+            if (x / Mathf.Abs(x) == 1)
             {
                 return Vector3.right;
             }

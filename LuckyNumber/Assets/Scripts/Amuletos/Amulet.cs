@@ -5,7 +5,7 @@ public class Amulet : MonoBehaviour
     [SerializeField] bool isPasive; 
     [SerializeField] int frequencyOfActivation;
     [SerializeField] int turnOnActivate; // si es 0 no se activa en ningun turno en concreto
-    private int turnsWithoutActivation;
+    [SerializeField] private int turnsWithoutActivation;
     
     public enum amuletType
     {
@@ -14,8 +14,8 @@ public class Amulet : MonoBehaviour
     [SerializeField] amuletType tipo;
     public amuletType Tipo { get; }
 
-    private int numberOfStacks;
-    public int NumberOfStacks;
+    [SerializeField] private int numberOfStacks;
+    public int NumberOfStacks { get { return numberOfStacks; } set { numberOfStacks = value; } }
     private Transform playerReference;
     public void ChangeTurn(int turn)
     {
@@ -24,8 +24,10 @@ public class Amulet : MonoBehaviour
         {
             ActivateXTimes();
         }
+        Debug.Log($"Cambiamos el turno numero {turn}");
         if (frequencyOfActivation == 0) { return; }
         turnsWithoutActivation++;
+        Debug.Log($"Actualizado numero sin actualizacion {turnsWithoutActivation}");
         if (turnsWithoutActivation  >= frequencyOfActivation)
         {
             ActivateXTimes();
