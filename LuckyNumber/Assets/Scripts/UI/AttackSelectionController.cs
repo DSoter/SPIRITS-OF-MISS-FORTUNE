@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 public class AttackSelectionController : MonoBehaviour
@@ -10,9 +11,11 @@ public class AttackSelectionController : MonoBehaviour
 
     [SerializeField] private GameObject options;
 
+    [SerializeField] private int numberOfOptions = 3;
+
     private void Start()
     {
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < numberOfOptions; i++)
         {
             Debug.Log("Trying to create attack option " + i);
             AttackOptionInfo optionCard = Instantiate(attackCard).GetComponent<AttackOptionInfo>();
@@ -24,6 +27,11 @@ public class AttackSelectionController : MonoBehaviour
 
             optionCard.Initialize(ability, face); // Prepara la información de la card
             optionCard.transform.SetParent(options.transform, false);
+
+            if(i == numberOfOptions / 2)
+            {
+                EventSystem.current.SetSelectedGameObject(optionCard.gameObject); // Inicialmente focusea la card central
+            }
         }
     }
 
