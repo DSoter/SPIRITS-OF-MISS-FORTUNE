@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AmuletInfo
   amuletName: 4-Leaf Clover
   icon: {fileID: 21300000, guid: 8175393c707fc9740bc9a83345a51010, type: 3}
-  description: 'It''s said that each of its leafs represent Hope, Faith, Love and Luck. You now feel all of them on your side. '
+  description: 'It''s said that each of its leafs represent Hope, Faith, Love and Luck. Heal 4 hearts. '
   key: clover
