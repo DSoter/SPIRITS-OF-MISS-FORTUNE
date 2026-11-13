@@ -13,12 +13,16 @@ public class CharmSelectionController : MonoBehaviour
 
     private void Start()
     {
+        int low = 0;
+
+        if(GameManager.Instance.characterAbilityManager.ActualHealth == GameManager.Instance.characterAbilityManager.MaxHealth) { low = 1; } // Si la vida está al maximo, excluir Trebol
+
         for (int i = 0; i < numberOfOptions; i++)
         {
             Debug.Log("Trying to creat lucky charm option " + i);
             CharmOptionInfo optionCard = Instantiate(charmCard).GetComponent<CharmOptionInfo>();
 
-            int index = Random.Range(0, charmsPool.Count);
+            int index = Random.Range(low, charmsPool.Count);
             CharmInfo charm = charmsPool[index]; // Obtiene un amuleto aleatorio de la pool de amuletos
 
             optionCard.Initialize(charm); // Prepara la información de la card
