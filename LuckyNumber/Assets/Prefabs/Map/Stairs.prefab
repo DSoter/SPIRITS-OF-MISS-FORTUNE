@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 027c5e9a723389243ae3d2293de530f6, type: 3}
-  m_Color: {r: 0.6789529, g: 0.35283017, b: 1, a: 1}
+  m_Color: {r: 0.53477114, g: 0.3159629, b: 0.7509433, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -108,6 +108,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   targetLevel: 2
+  onStairsInteracted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!61 &166023267329075687
 BoxCollider2D:
   m_ObjectHideFlags: 0
