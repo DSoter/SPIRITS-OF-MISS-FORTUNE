@@ -18,7 +18,7 @@ public class KarmaCounter : MonoBehaviour
     }
     private void OnEnable()
     {
-        CharacterAbilityManager.onMoneyModified -= ManageMoney;
+        CharacterAbilityManager.onMoneyModified += ManageMoney;
     }
 
     private void OnDisable()
