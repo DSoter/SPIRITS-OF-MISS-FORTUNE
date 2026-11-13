@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharmInfo
   amuletName: Ladybug
   icon: {fileID: 21300000, guid: a92d0ceca32e82c4d8a2965e2c51644e, type: 3}
-  description: 'As she stops her flight on you hand, you feel you enengy renewed, just like hers. Gain 1 extra heart. '
+  description: "Gain 1 extra heart. \nAs she stops her flight on you hand, you feel you enengy renewed, just like hers.  "
   key: ladybug

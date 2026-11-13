@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 public class CharmSelectionController : MonoBehaviour
@@ -27,6 +28,11 @@ public class CharmSelectionController : MonoBehaviour
 
             optionCard.Initialize(charm); // Prepara la información de la card
             optionCard.transform.SetParent(options.transform, false);
+
+            if(i == numberOfOptions / 2)
+            {
+                EventSystem.current.SetSelectedGameObject(optionCard.gameObject);
+            }
         }
     }
 
