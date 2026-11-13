@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 8531520975331921426}
   - component: {fileID: 3106513612795019163}
   - component: {fileID: 4235321157029097459}
-  - component: {fileID: 6725221973777225430}
   - component: {fileID: 6052416782250698884}
   - component: {fileID: 969045688864395058}
   m_Layer: 0
@@ -110,21 +109,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
---- !u!114 &6725221973777225430
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8026091022699971987}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86064f13d848c474283e437481ef8417, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PoolingManager
-  playerAttackPreview: {fileID: 4799852171364947276, guid: a1731c81f29450f489878f861b584047, type: 3}
-  enemyAttackPreview: {fileID: 6912486275003004988, guid: 163617d609c83d443824f667f826d427, type: 3}
-  curseAttackPreview: {fileID: 4799852171364947276, guid: 1f2c74f89c1d6de4e8320c68407d756d, type: 3}
 --- !u!114 &6052416782250698884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138,7 +122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PreviewManager
   tilesPreviewed: []
-  poolingManager: {fileID: 6725221973777225430}
+  poolingManager: {fileID: 0}
 --- !u!114 &969045688864395058
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -30,9 +30,11 @@ public class EnemySpawner : MonoBehaviour
         {
             rangeForRandom += enemiesTypes[key].weigth;
         }
+        enemiesManager = FindAnyObjectByType<EnemiesManager>();  
         currentTokens = maxTokens;
         maxtiles = (int)Mathf.Pow(spawnRange * 2.0f + 1.0f, 2);
         PreCalculatePosibleTiles();
+        SpendAllTokens();
     }
 
     public void SpawnEnemy()

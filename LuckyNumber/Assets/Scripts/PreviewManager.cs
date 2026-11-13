@@ -109,6 +109,7 @@ public class PreviewManager : MonoBehaviour
     }
     public void PreviewTiles()
     {
+        if (poolingManager == null) { poolingManager = FindAnyObjectByType<PoolingManager>(); }
         foreach (var tile in tilesPreviewed) 
         { 
             if(tile.typeTile == TypeTile.PlayerAttack)

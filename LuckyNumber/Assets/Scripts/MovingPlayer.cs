@@ -11,6 +11,8 @@ public class MovingPlayer : MonoBehaviour
     private InputActions m_actions;
     private InputActions.PlayerActions m_player;
     private PreviewManager previewManager;
+    private EnemiesManager enemiesManager;
+
     private CharacterAbilityManager characterAbilityManager;
     //Moving and looking logic
     private Vector2 lookingDirection;
@@ -29,6 +31,8 @@ public class MovingPlayer : MonoBehaviour
         }
         previewManager = FindAnyObjectByType<PreviewManager>();
         characterAbilityManager = FindAnyObjectByType<CharacterAbilityManager>();
+        enemiesManager = FindAnyObjectByType<EnemiesManager>();
+        enemiesManager.PlayerReference = this;
         m_actions = new InputActions();
         m_player = m_actions.Player;
         m_player.MovePlayer.performed += OnMove;

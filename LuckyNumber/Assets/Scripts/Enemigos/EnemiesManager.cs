@@ -15,24 +15,24 @@ public class EnemiesManager : MonoBehaviour
     public List<Enemy> EnemiesReferences {  get { return enemiesReferences; } set { enemiesReferences = value; } }
     [SerializeField] Transform[] enemySpawners;
 
-    public MovingPlayer PlayerReference {  get { return playerReference; } }
+    public MovingPlayer PlayerReference {  get { return playerReference; } set { playerReference = value; } }
     private PreviewManager previewManager;
     
 
     private void Awake()
     {
         playerReference = FindAnyObjectByType<MovingPlayer>();
-        foreach(Transform enemySpawner in enemySpawners)
-        {
-            if (enemySpawner != null)
-            {
-                Debug.Log("Se ha visto un spawner");
-                EnemySpawner script = enemySpawner.gameObject.GetComponent<EnemySpawner>();
-                script.enemiesManager = this;
-                script.SpendAllTokens();
+        //foreach(Transform enemySpawner in enemySpawners)
+        //{
+        //    if (enemySpawner != null)
+        //    {
+        //        Debug.Log("Se ha visto un spawner");
+        //        EnemySpawner script = enemySpawner.gameObject.GetComponent<EnemySpawner>();
+        //        script.enemiesManager = this;
+        //        script.SpendAllTokens();
  
-            }
-        }
+        //    }
+        //}
         previewManager = FindAnyObjectByType<PreviewManager>();
     }
     public IEnumerator DoEnemiesActions()
