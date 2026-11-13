@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class Horsehoe : Amulet
 {
-    public new amuletType Tipo = amuletType.Ladybug;
+    public new amuletType Tipo = amuletType.Horsehoe;
+    [SerializeField] GameObject TimeAttack;
     private MovingPlayer movingPlayer;
     public override void Activate()
     {
@@ -10,7 +11,7 @@ public class Horsehoe : Amulet
         {
             movingPlayer = FindAnyObjectByType<MovingPlayer>();
         }
-        //crear un objeto horsehoe que en el turno siguiente pegue
+        Instantiate(TimeAttack, movingPlayer.transform);
         base.Activate();
     }
 }

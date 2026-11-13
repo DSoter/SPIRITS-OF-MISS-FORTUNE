@@ -9,7 +9,7 @@ public class Amulet : MonoBehaviour
     
     public enum amuletType
     {
-        Clover, Neko, Ladybug, Horsehoe
+        Clover, Neko, Ladybug, Horsehoe, Piano
     }
     [SerializeField] amuletType tipo;
     public amuletType Tipo => tipo;

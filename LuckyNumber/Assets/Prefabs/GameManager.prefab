@@ -123,6 +123,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PoolingManager
   playerAttackPreview: {fileID: 4799852171364947276, guid: a1731c81f29450f489878f861b584047, type: 3}
   enemyAttackPreview: {fileID: 6912486275003004988, guid: 163617d609c83d443824f667f826d427, type: 3}
+  curseAttackPreview: {fileID: 4799852171364947276, guid: 1f2c74f89c1d6de4e8320c68407d756d, type: 3}
 --- !u!114 &6052416782250698884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149,6 +150,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eddf14fda836e8e45b322c82e2c5d580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmuletManager
+  equipedAmulets: []
   amuletDic:
   - key: clover
     value: {fileID: 8867118887833139284, guid: e5a3fc766e83a0b4f93c522bf8b3e40f, type: 3}

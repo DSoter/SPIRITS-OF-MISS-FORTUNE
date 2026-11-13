@@ -13,7 +13,9 @@ public class MovingPlayer : MonoBehaviour
     private PreviewManager previewManager;
     //Moving and looking logic
     private Vector2 lookingDirection;
-    private Vector3 attackDirection;
+    private Vector3 attackDirection; 
+    public Vector3 AttackDirection { get { return attackDirection; } set {  attackDirection = value; } }
+
     public bool isMoving;
     [SerializeField] float moveTime;
 

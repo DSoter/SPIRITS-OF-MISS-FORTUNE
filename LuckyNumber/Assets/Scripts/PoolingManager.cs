@@ -6,9 +6,11 @@ public class PoolingManager : MonoBehaviour
     [Header("Objects to pool")]
     [SerializeField] GameObject playerAttackPreview;
     [SerializeField] GameObject enemyAttackPreview;
+    [SerializeField] GameObject curseAttackPreview;
 
     List<GameObject> poolPlayerAttackPreview = new List<GameObject>();
     List<GameObject> poolEnemyAttackPreview = new List<GameObject>();
+    List<GameObject> poolCurseAttackPreview = new List<GameObject>();
 
     private GameObject SpawnObjectFromPool(GameObject objPrefab, List<GameObject> pool, Vector3 location){
         {
@@ -36,6 +38,6 @@ public class PoolingManager : MonoBehaviour
     }
     public GameObject GetCurseAttackPreview(Vector3 location)
     {
-        return SpawnObjectFromPool(enemyAttackPreview, poolEnemyAttackPreview, location);
+        return SpawnObjectFromPool(curseAttackPreview, poolCurseAttackPreview, location);
     }
 }

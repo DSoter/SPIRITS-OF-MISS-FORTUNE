@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -9,6 +10,7 @@ public class LuckyNumberManager : MonoBehaviour
     [SerializeField] AmuletManager amuletManager;
     private MovingPlayer playerScriptReference;
     private int numberOfFaces;
+    public static event Action<int> onLuckyNumberModified;
     public int NumberOfFaces {  get { return numberOfFaces; } }
     private int actualFace;
 
@@ -25,6 +27,7 @@ public class LuckyNumberManager : MonoBehaviour
     }
 
     public IEnumerator UpdateNumber(Transform playerTransform, Vector3 attackDirection) {
+
         Vector3 playerPosition = playerTransform.position;
         if (playerScriptReference == null) {
             playerScriptReference = playerTransform.gameObject.GetComponent<MovingPlayer>();
@@ -41,6 +44,7 @@ public class LuckyNumberManager : MonoBehaviour
         //}
 
         yield return StartCoroutine(amuletManager.ChangeNumber(actualFace));
+        onLuckyNumberModified?.Invoke(actualFace);
         yield return StartCoroutine(characterAbilityManager.ExecuteAbilities(actualFace, playerPosition, attackDirection));
         yield return StartCoroutine(enemiesManager.DoEnemiesActions());
 

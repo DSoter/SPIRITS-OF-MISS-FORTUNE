@@ -18,7 +18,7 @@ public class PreviewManager : MonoBehaviour
     [SerializeField] List<TilePreview> tilesPreviewed = new List<TilePreview>();
     public enum TypeTile
     {
-        PlayerAttack, EnemyAttack, SpawnEnemy, EnemyMove
+        PlayerAttack, EnemyAttack, SpawnEnemy, EnemyMove, CurseAttack
     }
 
     public TypeTile tipoCasilla { get; set; }
@@ -122,6 +122,13 @@ public class PreviewManager : MonoBehaviour
             {
                 Vector3 position = new Vector3(tile.coordX, tile.coordY, tile.coordZ);
                 GameObject instantiatedTile = poolingManager.GetEnemyAttackPreview(position);
+                instantiatedTile.gameObject.GetComponentInChildren<TextMeshProUGUI>().text = tile.damagePoint.ToString();
+                previewTilesInstantited.Add(instantiatedTile);
+            }
+            if (tile.typeTile == TypeTile.CurseAttack)
+            {
+                Vector3 position = new Vector3(tile.coordX, tile.coordY, tile.coordZ);
+                GameObject instantiatedTile = poolingManager.GetCurseAttackPreview(position);
                 instantiatedTile.gameObject.GetComponentInChildren<TextMeshProUGUI>().text = tile.damagePoint.ToString();
                 previewTilesInstantited.Add(instantiatedTile);
             }
