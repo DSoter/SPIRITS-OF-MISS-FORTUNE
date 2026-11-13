@@ -3615,6 +3615,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2124196646}
+  - component: {fileID: 2124196647}
   m_Layer: 5
   m_Name: Karma
   m_TagString: Untagged
@@ -3643,6 +3644,19 @@ RectTransform:
   m_AnchoredPosition: {x: -832.4681, y: 372.16208}
   m_SizeDelta: {x: 61.04004, y: 61.039978}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2124196647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2124196645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d3d0604a6fdbf4dad1f0652b141f79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KarmaCounter
+  KarmaText: {fileID: 911065230}
 --- !u!1001 &2129546197
 PrefabInstance:
   m_ObjectHideFlags: 0

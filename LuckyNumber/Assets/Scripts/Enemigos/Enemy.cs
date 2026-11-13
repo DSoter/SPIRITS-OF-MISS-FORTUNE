@@ -8,7 +8,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] float durationDeathSeconds = 0.3f;
     [SerializeField] float durationAction = 0.3f;
     [SerializeField] GameObject emptyParent;
-    [SerializeField] int selectionWeigh;
+    [SerializeField] int karmaNumber;
 
 
     public EnemiesManager enemiesManager { get; set; }
@@ -29,6 +29,7 @@ public class Enemy : MonoBehaviour
         actualHealth -= damage;
         Debug.Log($"El enemigo ha recibido {damage} puntos de daño");
         if (actualHealth <= 0) {
+            FindAnyObjectByType<CharacterAbilityManager>().AddCoins(karmaNumber);
             StartCoroutine(AnimateAndDestroy());
         }
     }

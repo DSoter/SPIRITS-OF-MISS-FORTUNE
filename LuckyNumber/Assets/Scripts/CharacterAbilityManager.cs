@@ -22,10 +22,18 @@ public class CharacterAbilityManager : MonoBehaviour
         get { return actualHealth; }
     }
 
+    private int numberOfCoins;
+
+    public int NumberOfCoins
+    {
+        get { return numberOfCoins; }
+    }
+
     // Health Events
 
     public static event Action<int> onHealthModified;
     public static event Action<int> onMaxHealthModified;
+    public static event Action<int> onMoneyModified;
 
     private PreviewManager previewManager;
     private List<DamageAbility> damageAbilitiesArray = new List<DamageAbility>();
@@ -36,6 +44,11 @@ public class CharacterAbilityManager : MonoBehaviour
 
     [SerializeField] BaseDamageAbility defaultCharacterDefaultAbility;
     [SerializeField] BaseDamageAbility defaultCharacterStrongerAbility;
+    public void AddCoins(int coinsObtained)
+    {
+        numberOfCoins += coinsObtained;
+        onMoneyModified?.Invoke(coinsObtained);
+    }
     public int GetNumberOfFaces()
     {
         return numberOfFaces;
