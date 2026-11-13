@@ -10,6 +10,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] GameObject emptyParent;
     [SerializeField] int karmaNumber;
 
+    [SerializeField] private float tileSize = 1f;
+    [SerializeField] private float cornerInset = 0.01f; // Separación para que no salga de la casilla
 
     public EnemiesManager enemiesManager { get; set; }
 
@@ -435,47 +437,76 @@ public class Enemy : MonoBehaviour
         }
         return false;
     }
+
+
     protected bool isPathFree(Vector3 lookingDirection, float raycastLentgh)
     {
-        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position + lookingDirection * 0.99f, lookingDirection,raycastLentgh);
-        Debug.Log(lookingDirection);
-        foreach (RaycastHit2D hit in hits)
+        Vector3 perpendicular = new Vector3(-lookingDirection.y, lookingDirection.x, 0f);
+        float sideOffset = tileSize * 0.5f - cornerInset/2;
+
+        Vector3 edgeCenter = transform.position + lookingDirection * (1 - cornerInset);
+
+        Vector3[] origins =
         {
-            if (hit.collider != null)
-            {
-                //se ha detectado algo a 1 o menos
-                string tag = hit.collider.tag;
-                if (tag == "Wall" || tag == "Enemy" || tag == "Pickup")
-                {
-                    return false;
-                }
-                if (tag == "Player")
-                {
-                    return true;
-                }
-            }
+        edgeCenter,                                // centro
+        edgeCenter + perpendicular * sideOffset,   // esquina 1
+        edgeCenter - perpendicular * sideOffset    // esquina 2
+    };
+
+        foreach (Vector3 origin in origins)
+        {
+            Debug.DrawRay(origin, lookingDirection * raycastLentgh, Color.red, 0.5f);
+            if (!IsRayFree(origin, lookingDirection, raycastLentgh))
+                return false;   // si cualquiera de los tres choca, no está libre
         }
         return true;
     }
     protected bool isPathEnemyFree(Vector3 lookingDirection, float raycastLentgh)
     {
-        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position + lookingDirection * 0.9f, lookingDirection, raycastLentgh);
-        Debug.Log(lookingDirection);
+
+        Vector3 perpendicular = new Vector3(-lookingDirection.y, lookingDirection.x, 0f);
+        float sideOffset = tileSize * 0.5f - cornerInset / 2;
+
+        Vector3 edgeCenter = transform.position + lookingDirection * (1 - cornerInset);
+
+        Vector3[] origins =
+        {
+        edgeCenter,                                // centro
+        edgeCenter + perpendicular * sideOffset,   // esquina 1
+        edgeCenter - perpendicular * sideOffset    // esquina 2
+    };
+
+        foreach (Vector3 origin in origins)
+        {
+            Debug.DrawRay(origin, lookingDirection * raycastLentgh, Color.red, 0.5f);
+            if (!IsRayFreeCrows(origin, lookingDirection, raycastLentgh))
+                return false;   // si cualquiera de los tres choca, no está libre
+        }
+        return true;
+    }
+    private bool IsRayFree(Vector3 origin, Vector3 direction, float length)
+    {
+        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, length);
         foreach (RaycastHit2D hit in hits)
         {
-            if (hit.collider != null)
-            {
-                //se ha detectado algo a 1 o menos
-                string tag = hit.collider.tag;
-                if ( tag == "Enemy")
-                {
-                    return false;
-                }
-                if (tag == "Player")
-                {
-                    return true;
-                }
-            }
+            string tag = hit.collider.tag;
+            if (tag == "Wall" || tag == "Enemy" || tag == "Pickup")
+                return false;
+            if (tag == "Player")
+                return true;
+        }
+        return true;
+    }
+    private bool IsRayFreeCrows(Vector3 origin, Vector3 direction, float length)
+    {
+        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, length);
+        foreach (RaycastHit2D hit in hits)
+        {
+            string tag = hit.collider.tag;
+            if ( tag == "Enemy")
+                return false;
+            if (tag == "Player")
+                return true;
         }
         return true;
     }

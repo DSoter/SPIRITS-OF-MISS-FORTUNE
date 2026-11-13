@@ -11,6 +11,7 @@ public class MovingPlayer : MonoBehaviour
     private InputActions m_actions;
     private InputActions.PlayerActions m_player;
     private PreviewManager previewManager;
+    private CharacterAbilityManager characterAbilityManager;
     //Moving and looking logic
     private Vector2 lookingDirection;
     private Vector3 attackDirection; 
@@ -27,12 +28,14 @@ public class MovingPlayer : MonoBehaviour
             luckyNumberManager = FindAnyObjectByType<LuckyNumberManager>();
         }
         previewManager = FindAnyObjectByType<PreviewManager>();
+        characterAbilityManager = FindAnyObjectByType<CharacterAbilityManager>();
         m_actions = new InputActions();
         m_player = m_actions.Player;
         m_player.MovePlayer.performed += OnMove;
         m_player.MovePlayer.canceled += OnMove;
         m_player.Attack.performed += OnAttack;
         m_player.Attack.canceled += OnAttack;
+        SpawnShieldIfNeeded();
     }
     public void OnMove (InputAction.CallbackContext context){
         if (context.performed)
@@ -90,14 +93,27 @@ public class MovingPlayer : MonoBehaviour
     }
     private void MoveWithoutAttack(Transform transform, Vector3 attackDirection)
     {
+        if (luckyNumberManager == null)
+        {
+            luckyNumberManager = FindAnyObjectByType<LuckyNumberManager>();
+            previewManager = FindAnyObjectByType<PreviewManager>();
+        }
         previewManager.CleanLastPreview();
         StartCoroutine(luckyNumberManager.UpdateNumberWithoutAttack(transform, attackDirection));
     }
     private void DoLuckyNumberActions()
     {
+        if (luckyNumberManager == null)
+        {
+            luckyNumberManager = FindAnyObjectByType<LuckyNumberManager>();
+            previewManager = FindAnyObjectByType<PreviewManager>();
+        }
         StartCoroutine(luckyNumberManager.UpdateNumber(transform,attackDirection));
     }
-
+    private void SpawnShieldIfNeeded()
+    {
+        characterAbilityManager.RefreshShield();
+    }
     private void OnEnable()
     {
         m_player.Enable();

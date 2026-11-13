@@ -90,6 +90,7 @@ MonoBehaviour:
   timeBetweenAbilities: 0.4
   defaultCharacterDefaultAbility: {fileID: 11400000, guid: 06572d7a41fa14f4faa7a81286631a8b, type: 2}
   defaultCharacterStrongerAbility: {fileID: 11400000, guid: b9862b63a0f33af4380bc60f5845d138, type: 2}
+  shieldPrefab: {fileID: 9153939985165293414, guid: 75706835c4dc0fb42a4670befd6ae176, type: 3}
 --- !u!114 &4235321157029097459
 MonoBehaviour:
   m_ObjectHideFlags: 0

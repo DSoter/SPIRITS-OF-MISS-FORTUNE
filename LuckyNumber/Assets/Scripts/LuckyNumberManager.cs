@@ -27,6 +27,10 @@ public class LuckyNumberManager : MonoBehaviour
     }
 
     public IEnumerator UpdateNumber(Transform playerTransform, Vector3 attackDirection) {
+        if (numberDisplay == null)
+        {
+            numberDisplay = FindAnyObjectByType<LuckyNumberDisplay>();
+        }
 
         Vector3 playerPosition = playerTransform.position;
         if (playerScriptReference == null) {
@@ -59,6 +63,10 @@ public class LuckyNumberManager : MonoBehaviour
     }
     public IEnumerator UpdateNumberWithoutAttack(Transform playerTransform, Vector3 attackDirection)
     {
+        if (numberDisplay == null)
+        {
+            numberDisplay = FindAnyObjectByType<LuckyNumberDisplay>();
+        }
         Vector3 playerPosition = playerTransform.position;
         if (playerScriptReference == null)
         {

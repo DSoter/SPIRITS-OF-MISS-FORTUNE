@@ -185,7 +185,7 @@ MonoBehaviour:
   durationDeathSeconds: 0.3
   durationAction: 0.3
   emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
-  selectionWeigh: 0
+  karmaNumber: 1
   enemyAttackDuration: 0.1
   enemyMoveDuration: 0.1
   basicAttack: {fileID: 11400000, guid: b0a6276f24dde6946b7bfbb58e701df5, type: 2}

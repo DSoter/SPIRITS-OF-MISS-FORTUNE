@@ -36,6 +36,7 @@ public class CharacterAbilityManager : MonoBehaviour
     public static event Action<int> onMoneyModified;
 
     private PreviewManager previewManager;
+    private MovingPlayer movingPlayer;
     private List<DamageAbility> damageAbilitiesArray = new List<DamageAbility>();
 
     [SerializeField] GameObject emptyParent;
@@ -44,10 +45,47 @@ public class CharacterAbilityManager : MonoBehaviour
 
     [SerializeField] BaseDamageAbility defaultCharacterDefaultAbility;
     [SerializeField] BaseDamageAbility defaultCharacterStrongerAbility;
+
+    [SerializeField] GameObject shieldPrefab;
+    private GameObject shieldReference;
+    private int shieldEquiped;
+    public int ShieldEquiped { 
+        get {  return shieldEquiped; } 
+        set 
+        {
+            shieldEquiped = value;
+            if (value <= 0)
+            {
+                shieldReference = null;
+            }
+            else
+            {
+                if(shieldReference == null)
+                {
+                    if (movingPlayer == null)
+                    {
+                        movingPlayer = FindAnyObjectByType<MovingPlayer>();
+                    }
+                    shieldReference = Instantiate(shieldPrefab, movingPlayer.transform);
+                }
+            }
+        } 
+    }
     public void AddCoins(int coinsObtained)
     {
         numberOfCoins += coinsObtained;
         onMoneyModified?.Invoke(coinsObtained);
+    }
+    public void RefreshShield()
+    {
+        if (shieldEquiped > 0 && shieldReference == null)
+        {
+            if (movingPlayer == null)
+            {
+                movingPlayer = FindAnyObjectByType<MovingPlayer>();
+            }
+            shieldReference = Instantiate(shieldPrefab, movingPlayer.transform);
+        }
     }
     public int GetNumberOfFaces()
     {
@@ -190,13 +228,29 @@ public class CharacterAbilityManager : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if(shieldEquiped > 0) {
+            int auxShield = ShieldEquiped;
+            ShieldEquiped -= damage;
+            if(damage > auxShield)
+            {
+                damage -= auxShield;
+            }
+            else
+            {
+                damage = 0;
+            }
+        }
         actualHealth = Math.Max(actualHealth - damage, 0);
 
         onHealthModified?.Invoke(actualHealth);
 
         if (actualHealth <=0)
         {
-            Destroy(FindAnyObjectByType<MovingPlayer>().gameObject);
+            if (movingPlayer == null)
+            {
+                movingPlayer = FindAnyObjectByType<MovingPlayer>();
+            }
+            Destroy(movingPlayer.gameObject);
             //pantalla de game over
         }
     }
