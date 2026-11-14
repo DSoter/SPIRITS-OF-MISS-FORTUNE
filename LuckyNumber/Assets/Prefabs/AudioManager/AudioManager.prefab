@@ -236,11 +236,16 @@ MonoBehaviour:
       pitchVar: 0.2
   - key: player_attack
     value:
-      clip: {fileID: 8300000, guid: f7ba832b864d8cc439f06e7ee89bd78b, type: 3}
+      clip: {fileID: 8300000, guid: 5b2a52a85541d804c8d9c92e0c6773b3, type: 3}
       volume: 0.4
-      pitchVar: 0.2
+      pitchVar: 0.3
   - key: enemy_attack
     value:
       clip: {fileID: 8300000, guid: 210e5db4c599ff846b76a285bb980845, type: 3}
       volume: 0.4
-      pitchVar: 0.2
+      pitchVar: 0.3
+  - key: enemy_dead
+    value:
+      clip: {fileID: 8300000, guid: 2db86d8b56066ae42a98a5066eb09021, type: 3}
+      volume: 0.4
+      pitchVar: 0.3
