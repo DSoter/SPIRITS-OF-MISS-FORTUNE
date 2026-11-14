@@ -181,7 +181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9dfe28c7afb82b347881aa5249536029, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BigEnemy
-  maxHealth: 10
+  maxHealth: 30
   durationDeathSeconds: 0.3
   durationAction: 0.3
   emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
@@ -195,6 +195,7 @@ MonoBehaviour:
   outerOuterAttack: {fileID: 11400000, guid: d6ecaca28cd569d4f98d34bb4a0d6c83, type: 2}
   smashAttack: {fileID: 11400000, guid: 31a56fbad7a95e64e94fe29af077866d, type: 2}
   maxBerserkTurns: 2
+  stairs: {fileID: 0}
   state: 0
 --- !u!1001 &3518354364835683622
 PrefabInstance:

@@ -135,7 +135,7 @@ public class BigEnemy : Enemy
             if(stairs != null) { stairs.SetActive(true); }
         }
         base.TakeDamage(damage);
-        if (actualHealth <4)
+        if (actualHealth < 15)
         {
             berserkTurns = maxBerserkTurns;
         }

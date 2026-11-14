@@ -24,7 +24,7 @@ public class EnemySpawner : MonoBehaviour
     private int rangeForRandom=0;
     private List<Vector3> blankTiles = new List<Vector3>();
     private int maxtiles;
-    private void Awake()
+    private void Start()
     {
         foreach(var key in enemiesTypes.Keys)
         {

@@ -23,7 +23,9 @@ public class SceneController : MonoBehaviour
     }
 
     private IEnumerator OnExitCoroutine(int sceneId) 
-    { 
+    {
+
+        FindAnyObjectByType<PreviewManager>().CleanLastPreview();
         // COMPLETAR: BLOQUEAR MOVIMIENTO DEL JUGADOR
         transition.ToggleState();
         yield return new WaitForSeconds(1f);
