@@ -37,7 +37,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Blur_Offset: 0.001
+    - _Blur_Offset: 0.0005
     - _Lines_Frecuency: 200
     - _Lines_Speed: 0.005
     m_Colors:
