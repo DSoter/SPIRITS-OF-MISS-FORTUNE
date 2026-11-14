@@ -15,6 +15,8 @@ public class AttackSelectionController : MonoBehaviour
 
     private void Start()
     {
+        AudioManager.Instance.PlaySound("upgrade");
+
         for (int i = 0; i < numberOfOptions; i++)
         {
             Debug.Log("Trying to create attack option " + i);
@@ -28,7 +30,7 @@ public class AttackSelectionController : MonoBehaviour
             optionCard.Initialize(ability, face); // Prepara la información de la card
             optionCard.transform.SetParent(options.transform, false);
 
-            if(i == numberOfOptions / 2)
+            if (i == numberOfOptions / 2)
             {
                 EventSystem.current.SetSelectedGameObject(optionCard.gameObject); // Inicialmente focusea la card central
             }
@@ -39,6 +41,11 @@ public class AttackSelectionController : MonoBehaviour
     {
         SceneManager.UnloadSceneAsync("Attack_Selection");
         Time.timeScale = 1.0f;
+    }
+
+    public void PlaySkipSound()
+    {
+        AudioManager.Instance.PlaySound("skip");
     }
 
 }

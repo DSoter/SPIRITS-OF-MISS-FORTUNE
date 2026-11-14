@@ -22,6 +22,7 @@ public class MainMenuController : MonoBehaviour
 
         while(!Input.anyKeyDown ||_transition.IsInTransition) { yield return null; } // Esperar a que se pulse cualquier tecla
 
+        AudioManager.Instance.PlaySound("start"); // Activar efecto de sonido
         _transition.ToggleState(); // Se cierra la pantalla
 
         while (_transition.IsInTransition) { yield return null; } // Espera a que termine la animación

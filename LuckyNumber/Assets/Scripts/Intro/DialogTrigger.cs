@@ -40,6 +40,8 @@ public class DialogTrigger : MonoBehaviour
                     GameManager.Instance.characterAbilityManager.InitializeDefaultCharacter();
                     break;
             }
+
+            AudioManager.Instance.PlaySound("fortune");
             dialogBox.text = dialog.frase;
 
             yield return new WaitForSeconds(dialog.waitingSecs);

@@ -91,10 +91,12 @@ public class CharacterAbilityManager : MonoBehaviour
     {
         return numberOfFaces;
     }
+
+    [ContextMenu("Initialize Attacks")]
     public void InitializeDefaultCharacter()
     {
         numberOfFaces = 6;
-        int[] posibleFacesNormalAttack = { 3, 6 };
+        int[] posibleFacesNormalAttack = { 2, 4, 6 };
         //int[] posibleFacesStrongAttack = { 6 };
 
         DamageAbility punch = new(defaultCharacterDefaultAbility.abilityName,

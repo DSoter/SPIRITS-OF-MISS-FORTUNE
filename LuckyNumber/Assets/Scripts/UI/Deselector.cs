@@ -11,4 +11,5 @@ public class Deselector : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(null);
         }
     }
+
 }
