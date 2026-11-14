@@ -18,6 +18,12 @@ EditorBuildSettings:
     path: Assets/Scenes/02_First_level_A.unity
     guid: ca92517906c6fff449963e69f37c6fe1
   - enabled: 1
+    path: Assets/Scenes/03_second_level.unity
+    guid: da0107b7f170bc1418ab5fad3255d8b4
+  - enabled: 1
+    path: Assets/Scenes/04_ThirdLevel.unity
+    guid: f84b62fcc53514a4fa29bcc93f4851e6
+  - enabled: 1
     path: Assets/Scenes/Selection/Attack_Selection.unity
     guid: ee3b6fd435b417741a91a0d8a75fa7a1
   - enabled: 1
