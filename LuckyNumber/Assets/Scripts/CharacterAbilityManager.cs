@@ -5,6 +5,7 @@ using System.Linq;
 using Unity.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CharacterAbilityManager : MonoBehaviour
 {
@@ -263,8 +264,8 @@ public class CharacterAbilityManager : MonoBehaviour
             {
                 movingPlayer = FindAnyObjectByType<MovingPlayer>();
             }
-            Destroy(movingPlayer.gameObject);
-            //pantalla de game over
+            //Destroy(movingPlayer.gameObject);
+            SceneManager.LoadSceneAsync(8);
         }
     }
 

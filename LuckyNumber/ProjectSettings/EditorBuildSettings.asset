@@ -30,6 +30,12 @@ EditorBuildSettings:
     path: Assets/Scenes/E_FinalScene.unity
     guid: 7c618e1d9c47f3d49851036104fc25f9
   - enabled: 1
+    path: Assets/Scenes/V_Victory_Scene.unity
+    guid: 6c8c5e4df7a33d94186434a253c35787
+  - enabled: 1
+    path: Assets/Scenes/G_GameOver.unity
+    guid: 4ac09a2ebf92e8e49939441a122ef461
+  - enabled: 1
     path: Assets/Scenes/Selection/Attack_Selection.unity
     guid: ee3b6fd435b417741a91a0d8a75fa7a1
   - enabled: 1

@@ -2624,7 +2624,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8fa16dcfbecce84f91d643b3bea5bdd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stairs
-  targetLevel: 0
+  targetLevel: 7
   onStairsInteracted:
     m_PersistentCalls:
       m_Calls:
