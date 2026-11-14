@@ -109,7 +109,10 @@ public class PreviewManager : MonoBehaviour
     }
     public void PreviewTiles()
     {
-        if (poolingManager == null) { poolingManager = FindAnyObjectByType<PoolingManager>(); }
+        if (poolingManager == null) {
+            poolingManager = FindAnyObjectByType<PoolingManager>();
+        
+        }
         foreach (var tile in tilesPreviewed) 
         { 
             if(tile.typeTile == TypeTile.PlayerAttack)
@@ -137,9 +140,12 @@ public class PreviewManager : MonoBehaviour
     }
     public void CleanLastPreview()
     {
-        if (poolingManager == null) { poolingManager = FindAnyObjectByType<PoolingManager>(); }
+        if (poolingManager == null) { 
+            poolingManager = FindAnyObjectByType<PoolingManager>();
+        }
         foreach (var tile in previewTilesInstantited)
         {
+            if(tile ==null) continue;
             tile.SetActive(false);
         }
         previewTilesInstantited.Clear();
