@@ -83,7 +83,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1335982531
   m_SortingLayer: 1
-  m_SortingOrder: 3
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1461898406, guid: 613da9831190595418405dffdbb1fbed, type: 3}
   m_Color: {r: 1, g: 0.09803922, b: 0.09803922, a: 1}
@@ -186,6 +186,8 @@ MonoBehaviour:
   durationAction: 0.3
   emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
   karmaNumber: 1
+  tileSize: 1
+  cornerInset: 0.01
   enemyAttackDuration: 0.1
   enemyMoveDuration: 0.1
   basicAttack: {fileID: 11400000, guid: b0a6276f24dde6946b7bfbb58e701df5, type: 2}

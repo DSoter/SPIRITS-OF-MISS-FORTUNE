@@ -13,7 +13,7 @@ GameObject:
   m_Layer: 0
   m_Name: SunSpawn
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 5721338939258241955, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -48,7 +48,7 @@ MonoBehaviour:
   - key: sun
     value:
       enemyPrefab: {fileID: 7456473773859522304, guid: 0f077c1d9c1ff6845aec5433603d9582, type: 3}
-      weigth: 10
-  maxTokens: 10
+      weigth: 5
+  maxTokens: 5
   currentTokens: 0
   spawnRange: 1

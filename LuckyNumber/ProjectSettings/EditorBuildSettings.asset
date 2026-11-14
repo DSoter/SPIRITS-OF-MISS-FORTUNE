@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/Scenes/01_Introduction.unity
     guid: fbfd5e9958c996e40b1e3344c698e135
   - enabled: 1
-    path: Assets/Scenes/02_First_level.unity
+    path: Assets/Scenes/02_First_level_A.unity
     guid: ca92517906c6fff449963e69f37c6fe1
   - enabled: 1
     path: Assets/Scenes/Selection/Attack_Selection.unity
