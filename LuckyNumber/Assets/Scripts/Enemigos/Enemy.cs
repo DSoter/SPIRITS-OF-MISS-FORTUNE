@@ -15,6 +15,17 @@ public class Enemy : MonoBehaviour
 
     public EnemiesManager enemiesManager { get; set; }
 
+
+    private void Awake()
+    {
+        if(enemiesManager == null)
+        {
+            Debug.Log("No hay enemiesManager");
+            enemiesManager = FindAnyObjectByType<EnemiesManager>(); 
+            enemiesManager.EnemiesReferences.Add(this);
+        }
+        
+    }
     public float enemyActionDuration
     {
         get { return durationAction; }

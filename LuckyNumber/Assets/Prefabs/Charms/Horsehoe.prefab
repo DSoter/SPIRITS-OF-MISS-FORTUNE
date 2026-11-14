@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8529006992551798856}
-  - component: {fileID: -5356479648694209545}
+  - component: {fileID: -7128152865781724135}
   m_Layer: 0
   m_Name: Horsehoe
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-5356479648694209545
+--- !u!114 &-7128152865781724135
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,11 +41,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 8867118887833139284}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64df665a0012aa0458a10e84ce7e089d, type: 3}
+  m_Script: {fileID: 11500000, guid: b7e233374fb3d1945b1dfe907ab8ea1b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ManekiNeko
-  isPasive: 1
-  frequencyOfActivation: 30
+  m_EditorClassIdentifier: Assembly-CSharp::Horsehoe
+  isPasive: 0
+  frequencyOfActivation: 12
   turnOnActivate: 0
-  tipo: 2
-  NumberOfStacks: 0
+  turnsWithoutActivation: 0
+  tipo: 3
+  numberOfStacks: 0
+  Tipo: 3
+  TimeAttack: {fileID: 8463652728767193749, guid: fd2fa29c392ccc943bdf568474310a91, type: 3}

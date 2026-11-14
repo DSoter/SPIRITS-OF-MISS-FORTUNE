@@ -44,6 +44,11 @@ public class MovingPlayer : MonoBehaviour
     public void OnMove (InputAction.CallbackContext context){
         if (context.performed)
         {
+            if(enemiesManager != null)
+            {
+                enemiesManager = FindAnyObjectByType<EnemiesManager>();
+                enemiesManager.PlayerReference = this;
+            }
             if (isMoving) { return; }
 
             lookingDirection = context.ReadValue<Vector2>();
@@ -87,9 +92,15 @@ public class MovingPlayer : MonoBehaviour
     }
     private IEnumerator MovePlayerAndWait()
     {
+        if (previewManager == null)
+        {
+            luckyNumberManager = FindAnyObjectByType<LuckyNumberManager>();
+            previewManager = FindAnyObjectByType<PreviewManager>();
+        }
+        previewManager.CleanLastPreview();
         AudioManager.Instance.PlaySound("step");
 
-        previewManager.CleanLastPreview();
+        
         isMoving = true;
         Vector3 moveDirection = new Vector3(lookingDirection.x, lookingDirection.y, 0);
         attackDirection = moveDirection;
@@ -104,7 +115,7 @@ public class MovingPlayer : MonoBehaviour
             luckyNumberManager = FindAnyObjectByType<LuckyNumberManager>();
             previewManager = FindAnyObjectByType<PreviewManager>();
         }
-        previewManager.CleanLastPreview();
+        //previewManager.CleanLastPreview();
         StartCoroutine(luckyNumberManager.UpdateNumberWithoutAttack(transform, attackDirection));
     }
     private void DoLuckyNumberActions()

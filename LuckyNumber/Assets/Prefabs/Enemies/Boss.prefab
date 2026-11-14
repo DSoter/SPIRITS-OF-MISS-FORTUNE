@@ -181,7 +181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9dfe28c7afb82b347881aa5249536029, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BigEnemy
-  maxHealth: 30
+  maxHealth: 1
   durationDeathSeconds: 0.3
   durationAction: 0.3
   emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}

@@ -143,6 +143,8 @@ MonoBehaviour:
     value: {fileID: 8867118887833139284, guid: d0b3c241f34594d4ab3ad8a2afd53d09, type: 3}
   - key: ladybug
     value: {fileID: 8867118887833139284, guid: ddfc767d24bb16c4786d31c839787a31, type: 3}
-  - key: horsehoe
+  - key: horseshoe
     value: {fileID: 8867118887833139284, guid: 607eb4d9ec2fa0f45a3cf0ab5dcafb96, type: 3}
+  - key: nazar
+    value: {fileID: 8867118887833139284, guid: 3a0ca2726d346a241bc965fee1720c25, type: 3}
   nekoEquipped: 0

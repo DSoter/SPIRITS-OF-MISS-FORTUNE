@@ -37,8 +37,10 @@ public class EnemiesManager : MonoBehaviour
     }
     public IEnumerator DoEnemiesActions()
     {
+        Debug.Log("Dentro de enemies actions");
         foreach (Enemy enemy in enemiesReferences)
         {
+            if (playerReference == null) { playerReference = FindAnyObjectByType<MovingPlayer>(); }
             if (enemy != null)
             {
                 
