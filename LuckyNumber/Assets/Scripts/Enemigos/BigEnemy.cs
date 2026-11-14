@@ -10,6 +10,7 @@ public class BigEnemy : Enemy
     [SerializeField] EnemyAttack outerOuterAttack;
     [SerializeField] EnemyAttack smashAttack;
     [SerializeField] int maxBerserkTurns;
+    [SerializeField] GameObject stairs;
     private int berserkTurns;
     private Vector3 attackingDirection;
 
@@ -21,6 +22,8 @@ public class BigEnemy : Enemy
     {
         base.enemyActionDuration = enemyAttackDuration;
         base.NosDespertamos();
+        stairs = FindAnyObjectByType<Stairs>().gameObject;
+        if (stairs != null) { stairs.SetActive(false); }
     }
     public BossState state = BossState.Wait;
     public override float TakeTurn()
@@ -34,7 +37,7 @@ public class BigEnemy : Enemy
                 return 0;
             case BossState.Ready:
                 attackingDirection = TurnToPlayer();
-                if (base.IsNextToPlayer())
+                if (IsCloseRange())
                 {
                     base.PrepareAttack(attackingDirection, smashAttack.TileAffecteds);
                     state = BossState.SmashAttacking;
@@ -106,14 +109,31 @@ public class BigEnemy : Enemy
     private bool IsAtAttackRange()
     {
         Vector3 playerPosition = enemiesManager.PlayerReference.transform.position;
-        if (Mathf.Abs(playerPosition.x - transform.position.x) <= 3 && Mathf.Abs(playerPosition.y - transform.position.y) <= 3)
+        if (Mathf.Abs(playerPosition.x - transform.position.x) <= 4 && Mathf.Abs(playerPosition.y - transform.position.y) <= 4)
         {
+            return true;
+        }
+        return false;
+    }
+    private bool IsCloseRange()
+    {
+        Vector3 playerPosition = enemiesManager.PlayerReference.transform.position;
+        if (Mathf.Abs(playerPosition.x - transform.position.x) <= 2 && Mathf.Abs(playerPosition.y - transform.position.y) <= 2)
+        {
+            if(Mathf.Abs(playerPosition.x - transform.position.x) == 1.5 && Mathf.Abs(playerPosition.y - transform.position.y) == 1.5)
+            {
+                return false;
+            }
             return true;
         }
         return false;
     }
     public override void TakeDamage(int damage)
     {
+        if(damage >= actualHealth)
+        {
+            if(stairs != null) { stairs.SetActive(true); }
+        }
         base.TakeDamage(damage);
         if (actualHealth <4)
         {

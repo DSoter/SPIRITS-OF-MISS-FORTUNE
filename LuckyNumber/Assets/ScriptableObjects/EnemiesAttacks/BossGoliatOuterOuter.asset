@@ -14,79 +14,115 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
   tileAffecteds:
   - coordX: -2.5
+    coordY: -3.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: -2.5
+    coordY: 3.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: -1.5
+    coordY: 3.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: -1.5
+    coordY: -3.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: -0.5
+    coordY: -3.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: -0.5
+    coordY: 3.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 0.5
+    coordY: 3.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 0.5
+    coordY: -3.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 1.5
+    coordY: -3.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 1.5
+    coordY: 3.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 2.5
+    coordY: 3.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 2.5
+    coordY: -3.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 3.5
     coordY: -2.5
     coordZ: 0
     damagePoint: 1
-  - coordX: -2.5
-    coordY: -1.5
+  - coordX: 3.5
+    coordY: 3.5
     coordZ: 0
     damagePoint: 1
-  - coordX: -2.5
-    coordY: -0.5
+  - coordX: -3.5
+    coordY: -3.5
     coordZ: 0
     damagePoint: 1
-  - coordX: -2.5
-    coordY: 0.5
+  - coordX: -3.5
+    coordY: 3.5
     coordZ: 0
     damagePoint: 1
-  - coordX: -2.5
-    coordY: 1.5
-    coordZ: 0
-    damagePoint: 1
-  - coordX: -2.5
+  - coordX: -3.5
     coordY: 2.5
     coordZ: 0
     damagePoint: 1
-  - coordX: -2.5
-    coordY: 3.5
+  - coordX: -3.5
+    coordY: 1.5
     coordZ: 0
     damagePoint: 1
-  - coordX: -1.5
-    coordY: 3.5
+  - coordX: -3.5
+    coordY: 0.5
     coordZ: 0
     damagePoint: 1
-  - coordX: -1.5
-    coordY: -2.5
+  - coordX: -3.5
+    coordY: -0.5
     coordZ: 0
     damagePoint: 1
-  - coordX: -0.5
-    coordY: -2.5
+  - coordX: -3.5
+    coordY: -1.5
     coordZ: 0
     damagePoint: 1
-  - coordX: -0.5
-    coordY: 3.5
-    coordZ: 0
-    damagePoint: 1
-  - coordX: 0.5
-    coordY: 3.5
-    coordZ: 0
-    damagePoint: 1
-  - coordX: 0.5
-    coordY: -3
-    coordZ: 0
-    damagePoint: 1
-  - coordX: 1.5
-    coordY: -3
-    coordZ: 0
-    damagePoint: 1
-  - coordX: 1.5
-    coordY: 3.5
-    coordZ: 0
-    damagePoint: 1
-  - coordX: 2.5
-    coordY: 3.5
-    coordZ: 0
-    damagePoint: 1
-  - coordX: 2.5
-    coordY: -3
-    coordZ: 0
-    damagePoint: 1
-  - coordX: 3.5
+  - coordX: -3.5
     coordY: -2.5
     coordZ: 0
     damagePoint: 1
   - coordX: 3.5
-    coordY: 3.5
+    coordY: 2.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 3.5
+    coordY: 1.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 3.5
+    coordY: 0.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 3.5
+    coordY: -0.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 3.5
+    coordY: -1.5
+    coordZ: 0
+    damagePoint: 1
+  - coordX: 3.5
+    coordY: -3.5
     coordZ: 0
     damagePoint: 1
   attackHitbox: {fileID: 3857662673929460525, guid: 4c289553d3073374fb366e4e6d995a85, type: 3}
