@@ -137,6 +137,7 @@ public class PreviewManager : MonoBehaviour
     }
     public void CleanLastPreview()
     {
+        if (poolingManager == null) { poolingManager = FindAnyObjectByType<PoolingManager>(); }
         foreach (var tile in previewTilesInstantited)
         {
             tile.SetActive(false);

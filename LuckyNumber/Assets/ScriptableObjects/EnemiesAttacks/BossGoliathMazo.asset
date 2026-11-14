@@ -28,7 +28,7 @@ MonoBehaviour:
   - coordX: 2.5
     coordY: 0.5
     coordZ: 0
-    damagePoint: 0
+    damagePoint: 1
   - coordX: 3.5
     coordY: 0.5
     coordZ: 0

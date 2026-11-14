@@ -13,16 +13,20 @@ MonoBehaviour:
   m_Name: BossGoliattInnerCenter 1
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
   tileAffecteds:
-  - coordX: -0.5
+  - coordX: -1.5
     coordY: -0.5
     coordZ: 0
     damagePoint: 3
-  - coordX: -0.5
+  - coordX: -1.5
     coordY: 0.5
     coordZ: 0
     damagePoint: 3
-  - coordX: -0.5
+  - coordX: -1.5
     coordY: 1.5
+    coordZ: 0
+    damagePoint: 3
+  - coordX: -1.5
+    coordY: -1.5
     coordZ: 0
     damagePoint: 3
   - coordX: 0.5
@@ -30,7 +34,11 @@ MonoBehaviour:
     coordZ: 0
     damagePoint: 3
   - coordX: 0.5
-    coordY: -0.5
+    coordY: -1.5
+    coordZ: 0
+    damagePoint: 3
+  - coordX: 1.5
+    coordY: 1.5
     coordZ: 0
     damagePoint: 3
   - coordX: 1.5
@@ -42,6 +50,14 @@ MonoBehaviour:
     coordZ: 0
     damagePoint: 3
   - coordX: 1.5
+    coordY: -1.5
+    coordZ: 0
+    damagePoint: 3
+  - coordX: -0.5
+    coordY: -1.5
+    coordZ: 0
+    damagePoint: 3
+  - coordX: -0.5
     coordY: 1.5
     coordZ: 0
     damagePoint: 3
