@@ -87,6 +87,11 @@ public class CharacterAbilityManager : MonoBehaviour
             shieldReference = Instantiate(shieldPrefab, movingPlayer.transform);
         }
     }
+    public void ClearAttacks()
+    {
+        damageAbilitiesArray.Clear();
+        InitializeDefaultCharacter();
+    }
     public int GetNumberOfFaces()
     {
         return numberOfFaces;
@@ -96,6 +101,8 @@ public class CharacterAbilityManager : MonoBehaviour
     public void InitializeDefaultCharacter()
     {
         numberOfFaces = 6;
+        maxHealth = 3;
+        actualHealth = 3;
         int[] posibleFacesNormalAttack = { 2, 4, 6 };
         //int[] posibleFacesStrongAttack = { 6 };
 

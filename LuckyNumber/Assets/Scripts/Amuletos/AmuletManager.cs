@@ -64,6 +64,10 @@ public class AmuletManager : MonoBehaviour
         newAmulet.GetComponent<Amulet>().NumberOfStacks = 1;
         newAmulet.GetComponent<Amulet>().IsObtained();
     }
+    public void ClearAmulets()
+    {
+        equipedAmulets.Clear();
+    }
     public IEnumerator ChangeNumber(int number)
     {
         foreach(GameObject obj in equipedAmulets)

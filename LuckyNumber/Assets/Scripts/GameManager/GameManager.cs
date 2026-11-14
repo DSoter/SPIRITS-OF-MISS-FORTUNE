@@ -21,5 +21,10 @@ public class GameManager : Singleton<GameManager>
         previewManager = GetComponent<PreviewManager>();
         amuletManager = GetComponent<AmuletManager>();
     }
+    public void ResetProgress()
+    {
+        characterAbilityManager.ClearAttacks();
+        amuletManager.ClearAmulets();
+    }
 
 }
