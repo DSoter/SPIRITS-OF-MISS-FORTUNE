@@ -165,6 +165,8 @@ public class CharacterAbilityManager : MonoBehaviour
                 int[] Cara = ability.Face;
                 if (ability.Face.Contains(luckyNumber))
                 {
+                    AudioManager.Instance.PlaySound("player_attack");
+
                     int realDamage = ability.damage;
                     ExecuteDamageAbility(ability, playerPosition, lookingDirection, realDamage);
                     Debug.Log($"Habiliad {ability.AbilityName} lanzada");
@@ -230,6 +232,8 @@ public class CharacterAbilityManager : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        AudioManager.Instance.PlaySound("hurt");
+
         if(shieldEquiped > 0) {
             int auxShield = ShieldEquiped;
             ShieldEquiped -= damage;

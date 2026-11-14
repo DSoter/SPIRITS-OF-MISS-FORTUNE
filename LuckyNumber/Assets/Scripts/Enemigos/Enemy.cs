@@ -512,6 +512,8 @@ public class Enemy : MonoBehaviour
     }
     protected void Attack(Vector3 lookingDirection, EnemyAttack enemyAttack)
     {
+        AudioManager.Instance.PlaySound("enemy_attack");
+
         if(enemyAttack.attackAnimation == null)
         {
             AttackWithoutRotation(lookingDirection, enemyAttack);

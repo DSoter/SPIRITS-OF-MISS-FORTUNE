@@ -229,3 +229,18 @@ MonoBehaviour:
       clip: {fileID: 8300000, guid: cd01baf097ad46149ba2d6500ea9b6a6, type: 3}
       volume: 0.5
       pitchVar: 0
+  - key: hurt
+    value:
+      clip: {fileID: 8300000, guid: 374ca853a879573409cb7aaa0fd66a00, type: 3}
+      volume: 0.4
+      pitchVar: 0.2
+  - key: player_attack
+    value:
+      clip: {fileID: 8300000, guid: f7ba832b864d8cc439f06e7ee89bd78b, type: 3}
+      volume: 0.4
+      pitchVar: 0.2
+  - key: enemy_attack
+    value:
+      clip: {fileID: 8300000, guid: 210e5db4c599ff846b76a285bb980845, type: 3}
+      volume: 0.4
+      pitchVar: 0.2
