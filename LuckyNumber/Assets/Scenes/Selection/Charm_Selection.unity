@@ -969,8 +969,9 @@ MonoBehaviour:
   charmCard: {fileID: 5464721477636001847, guid: 12d761915c57ad54381d2af692a2c5e1, type: 3}
   charmsPool:
   - {fileID: 11400000, guid: dc9db74b31d8f144987b6157d657d79e, type: 2}
-  - {fileID: 11400000, guid: 25dae073075d28446bea4094615e87e1, type: 2}
+  - {fileID: 11400000, guid: 4d9a0df78dc4719418b49eec9269e7db, type: 2}
   - {fileID: 11400000, guid: f34a4e8b968effd4fa63b048956e75ec, type: 2}
+  - {fileID: 11400000, guid: d3e82f92ec96eb549929baa92761b20a, type: 2}
   options: {fileID: 591400862}
   numberOfOptions: 1
 --- !u!1001 &1721880126
