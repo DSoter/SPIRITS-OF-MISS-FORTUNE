@@ -20,7 +20,7 @@ public class Enemy : MonoBehaviour
         get { return durationAction; }
         set { durationAction = value; }
     }
-    private int actualHealth;
+    protected int actualHealth;
 
     protected void NosDespertamos()
     {

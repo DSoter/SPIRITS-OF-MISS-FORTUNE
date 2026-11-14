@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff4fba68f3c144045b61e5aca3a329c9, type: 3}
+  m_Name: BossGoliatOuterCenter 1
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
+  tileAffecteds:
+  - coordX: -1.5
+    coordY: -1.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: -1.5
+    coordY: -0.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: -1.5
+    coordY: 0.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: -1.5
+    coordY: 1.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: -1.5
+    coordY: 2.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: -0.5
+    coordY: -1.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: -0.5
+    coordY: 2.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: 0.5
+    coordY: -1.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: 0.5
+    coordY: 2.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: 1.5
+    coordY: 2.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: 1.5
+    coordY: -1.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: 2.5
+    coordY: -1.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: 2.5
+    coordY: -0.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: 2.5
+    coordY: 0.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: 2.5
+    coordY: 1.5
+    coordZ: 0
+    damagePoint: 2
+  - coordX: 2.5
+    coordY: 2.5
+    coordZ: 0
+    damagePoint: 2
+  attackHitbox: {fileID: 3857662673929460525, guid: 4c289553d3073374fb366e4e6d995a85, type: 3}
+  attackAnimation: {fileID: 0}
