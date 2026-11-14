@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 public class MainMenuController : MonoBehaviour
 {
     [SerializeField] TransitionController _transition;
+    [SerializeField] AudioClip theme;
 
     // Update is called once per frame
     void Start()
@@ -19,8 +20,9 @@ public class MainMenuController : MonoBehaviour
         _transition.ToggleState(); // Se revela la pantalla
 
         while (_transition.IsInTransition) { yield return null; } // Esperar a que termine la animación
+        AudioManager.Instance.PlayMusic(theme);
 
-        while(!Input.anyKeyDown ||_transition.IsInTransition) { yield return null; } // Esperar a que se pulse cualquier tecla
+        while (!Input.anyKeyDown ||_transition.IsInTransition) { yield return null; } // Esperar a que se pulse cualquier tecla
 
         AudioManager.Instance.PlaySound("start"); // Activar efecto de sonido
         _transition.ToggleState(); // Se cierra la pantalla

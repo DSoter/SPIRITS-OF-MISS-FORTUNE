@@ -10178,6 +10178,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
   _transition: {fileID: 703221402}
+  theme: {fileID: 8300000, guid: 1bb433039435b7e479b3ea780696bfbb, type: 3}
 --- !u!1 &2125540877
 GameObject:
   m_ObjectHideFlags: 0
@@ -10378,6 +10379,10 @@ PrefabInstance:
     - target: {fileID: 6455401726345454936, guid: bc715f66f29b8e94fa1a201a09275d04, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8005825342660667932, guid: bc715f66f29b8e94fa1a201a09275d04, type: 3}
+      propertyPath: m_Volume
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8344666281143260954, guid: bc715f66f29b8e94fa1a201a09275d04, type: 3}
       propertyPath: m_Name
