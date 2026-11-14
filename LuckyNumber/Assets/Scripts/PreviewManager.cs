@@ -146,7 +146,7 @@ public class PreviewManager : MonoBehaviour
         foreach (var tile in previewTilesInstantited)
         {
             if (tile == null) {
-                previewTilesInstantited.Remove(tile);
+                //previewTilesInstantited.Remove(tile);
                 continue;
             }
             tile.SetActive(false);

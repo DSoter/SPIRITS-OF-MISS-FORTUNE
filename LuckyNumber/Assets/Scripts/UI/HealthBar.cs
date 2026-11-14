@@ -14,9 +14,20 @@ public class HealthBar : MonoBehaviour
         currentHealth = GameManager.Instance.characterAbilityManager.ActualHealth;
         currentMaxHealth = GameManager.Instance.characterAbilityManager.MaxHealth;
 
+        Debug.Log($"Health Bar - Current Health: {currentHealth}");
+        Debug.Log($"Health Bar - Max Health: {currentMaxHealth}");
+
         for (int i = 0; i < currentHealth; i++) 
         {
             Heart heart = Instantiate(heartPrefab).GetComponent<Heart>();
+            heart.transform.SetParent(transform, false);
+            heartList.Add(heart);
+        }
+
+        for (int i = currentHealth; i < currentMaxHealth; i++)
+        {
+            Heart heart = Instantiate(heartPrefab).GetComponent<Heart>();
+            heart.Hurt();
             heart.transform.SetParent(transform, false);
             heartList.Add(heart);
         }

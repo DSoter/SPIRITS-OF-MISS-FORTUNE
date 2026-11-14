@@ -16,7 +16,7 @@ public class CharacterAbilityManager : MonoBehaviour
     {
         get { return maxHealth; }
     }
-    private int actualHealth;
+    [SerializeField] private int actualHealth;
 
     public int ActualHealth
     {
