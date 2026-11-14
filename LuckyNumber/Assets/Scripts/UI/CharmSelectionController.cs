@@ -14,8 +14,9 @@ public class CharmSelectionController : MonoBehaviour
 
     private void Start()
     {
-        int low = 0;
+        AudioManager.Instance.PlaySound("upgrade");
 
+        int low = 0;
         if(GameManager.Instance.characterAbilityManager.ActualHealth == GameManager.Instance.characterAbilityManager.MaxHealth) { low = 1; } // Si la vida está al maximo, excluir Trebol
 
         for (int i = 0; i < numberOfOptions; i++)
@@ -40,5 +41,9 @@ public class CharmSelectionController : MonoBehaviour
     {
         SceneManager.UnloadSceneAsync("Charm_Selection");
         Time.timeScale = 1.0f;
+    }
+    public void PlaySkipSound()
+    {
+        AudioManager.Instance.PlaySound("skip");
     }
 }

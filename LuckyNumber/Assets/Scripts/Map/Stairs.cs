@@ -10,7 +10,11 @@ public class Stairs : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        onStairsInteracted?.Invoke(targetLevel);
+        if (collision.CompareTag("Player"))
+        {
+            onStairsInteracted?.Invoke(targetLevel);
+            AudioManager.Instance.PlaySound("stairs");
+        }
     }
 
 }

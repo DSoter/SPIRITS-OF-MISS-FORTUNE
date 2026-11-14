@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class AttackOptionInfo : MonoBehaviour, IPointerMoveHandler
+public class AttackOptionInfo : MonoBehaviour, IPointerMoveHandler, ISelectHandler
 {
     private BaseDamageAbility ability;
     private int face;
@@ -28,14 +28,21 @@ public class AttackOptionInfo : MonoBehaviour, IPointerMoveHandler
 
     public void Choose()
     {
+        AudioManager.Instance.PlaySound("option_choose");
         GameManager.Instance.characterAbilityManager.AddAttack(ability, face);
         SceneManager.UnloadSceneAsync("Attack_Selection");
         Time.timeScale = 1.0f;
     }
+
+
 
     public void OnPointerMove(PointerEventData eventData)
     {
         EventSystem.current.SetSelectedGameObject(gameObject);
     }
 
+    public void OnSelect(BaseEventData eventData)
+    {
+        AudioManager.Instance.PlaySound("option_select");
+    }
 }

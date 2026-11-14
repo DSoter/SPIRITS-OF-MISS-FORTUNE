@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class CharmOptionInfo : MonoBehaviour, IPointerMoveHandler
+public class CharmOptionInfo : MonoBehaviour, IPointerMoveHandler, ISelectHandler
 {
     private CharmInfo charmInfo;
 
@@ -23,6 +23,7 @@ public class CharmOptionInfo : MonoBehaviour, IPointerMoveHandler
 
     public void Choose()
     {
+        AudioManager.Instance.PlaySound("option_choose");
         GameManager.Instance.amuletManager.AddAmulet(charmInfo.Key);
         SceneManager.UnloadSceneAsync("Charm_Selection");
         Time.timeScale = 1.0f;
@@ -32,5 +33,8 @@ public class CharmOptionInfo : MonoBehaviour, IPointerMoveHandler
     {
         EventSystem.current.SetSelectedGameObject(gameObject);
     }
-
+    public void OnSelect(BaseEventData eventData)
+    {
+        AudioManager.Instance.PlaySound("option_select");
+    }
 }

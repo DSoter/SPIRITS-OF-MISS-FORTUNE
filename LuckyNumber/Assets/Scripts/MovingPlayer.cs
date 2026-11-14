@@ -87,6 +87,8 @@ public class MovingPlayer : MonoBehaviour
     }
     private IEnumerator MovePlayerAndWait()
     {
+        AudioManager.Instance.PlaySound("step");
+
         previewManager.CleanLastPreview();
         isMoving = true;
         Vector3 moveDirection = new Vector3(lookingDirection.x, lookingDirection.y, 0);
