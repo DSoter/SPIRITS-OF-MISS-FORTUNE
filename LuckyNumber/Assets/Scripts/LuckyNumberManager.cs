@@ -31,10 +31,15 @@ public class LuckyNumberManager : MonoBehaviour
         {
             numberDisplay = FindAnyObjectByType<LuckyNumberDisplay>();
         }
+        
 
         Vector3 playerPosition = playerTransform.position;
         if (playerScriptReference == null) {
             playerScriptReference = playerTransform.gameObject.GetComponent<MovingPlayer>();
+        }
+        if (enemiesManager == null)
+        {
+            enemiesManager = FindAnyObjectByType<EnemiesManager>();
         }
         playerScriptReference.isMoving = true;
 
@@ -71,6 +76,10 @@ public class LuckyNumberManager : MonoBehaviour
         if (playerScriptReference == null)
         {
             playerScriptReference = playerTransform.gameObject.GetComponent<MovingPlayer>();
+        }
+        if (enemiesManager == null)
+        {
+            enemiesManager = FindAnyObjectByType<EnemiesManager>();
         }
         playerScriptReference.isMoving = true;
 

@@ -189,7 +189,7 @@ MonoBehaviour:
   tileSize: 1
   cornerInset: 0.01
   enemyAttackDuration: 0.1
-  enemyMoveDuration: 0.1
+  enemyMoveDuration: 0.05
   basicAttack: {fileID: 11400000, guid: b0a6276f24dde6946b7bfbb58e701df5, type: 2}
   state: 0
 --- !u!1001 &3518354364835683622

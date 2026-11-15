@@ -41,6 +41,11 @@ public class MovingPlayer : MonoBehaviour
         m_player.Attack.canceled += OnAttack;
         SpawnShieldIfNeeded();
     }
+    private void Start()
+    {
+        enemiesManager = FindAnyObjectByType<EnemiesManager>();
+        enemiesManager.PlayerReference = this;
+    }
     public void OnMove (InputAction.CallbackContext context){
         if (context.performed)
         {
@@ -114,6 +119,7 @@ public class MovingPlayer : MonoBehaviour
         {
             luckyNumberManager = FindAnyObjectByType<LuckyNumberManager>();
             previewManager = FindAnyObjectByType<PreviewManager>();
+            enemiesManager = FindAnyObjectByType<EnemiesManager>();
         }
         //previewManager.CleanLastPreview();
         StartCoroutine(luckyNumberManager.UpdateNumberWithoutAttack(transform, attackDirection));

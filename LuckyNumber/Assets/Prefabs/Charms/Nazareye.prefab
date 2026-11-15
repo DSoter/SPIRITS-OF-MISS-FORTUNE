@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NazarEye
   isPasive: 0
-  frequencyOfActivation: 12
+  frequencyOfActivation: 30
   turnOnActivate: 0
   turnsWithoutActivation: 0
   tipo: 4

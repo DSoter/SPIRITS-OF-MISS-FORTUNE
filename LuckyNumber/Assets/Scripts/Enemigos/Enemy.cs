@@ -298,6 +298,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
+                            if (!isPathFree(Vector3.up, 1))
+                            {
+                                return Vector3.zero;
+                            }
                             return Vector3.up;
                         }
                     }
@@ -306,10 +310,15 @@ public class Enemy : MonoBehaviour
                         lookingDirection = Vector3.up;
                         if (isPathFree(lookingDirection, Mathf.Abs(y)))
                         {
+
                             return lookingDirection;
                         }
                         else
                         {
+                            if (!isPathFree(Vector3.down, 1))
+                            {
+                                return Vector3.zero;
+                            }
                             return Vector3.down;
                         }
                     }
@@ -331,6 +340,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
+                            if (!isPathFree(Vector3.up, 1))
+                            {
+                                return Vector3.zero;
+                            }
                             return Vector3.up;
                         }
                     }
@@ -343,6 +356,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
+                            if (!isPathFree(Vector3.down, 1))
+                            {
+                                return Vector3.zero;
+                            }
                             return Vector3.down;
                         }
                     }
@@ -366,6 +383,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
+                            if (!isPathFree(Vector3.right, 1))
+                            {
+                                return Vector3.zero;
+                            }
                             return Vector3.right;
                         }
                     }
@@ -378,6 +399,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
+                            if (!isPathFree(Vector3.left, 1))
+                            {
+                                return Vector3.zero;
+                            }
                             return Vector3.left;
                         }
                     }
@@ -399,6 +424,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
+                            if (!isPathFree(Vector3.right, 1))
+                            {
+                                return Vector3.zero;
+                            }
                             return Vector3.right;
                         }
                     }
@@ -411,6 +440,10 @@ public class Enemy : MonoBehaviour
                         }
                         else
                         {
+                            if (!isPathFree(Vector3.left, 1))
+                            {
+                                return Vector3.zero;
+                            }
                             return Vector3.left;
                         }
                     }
