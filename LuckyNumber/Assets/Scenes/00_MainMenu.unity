@@ -10178,7 +10178,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
   _transition: {fileID: 703221402}
-  theme: {fileID: 8300000, guid: 1bb433039435b7e479b3ea780696bfbb, type: 3}
+  theme: {fileID: 8300000, guid: 33445d7f2774c604a93e0c169f5f4073, type: 3}
 --- !u!1 &2125540877
 GameObject:
   m_ObjectHideFlags: 0
