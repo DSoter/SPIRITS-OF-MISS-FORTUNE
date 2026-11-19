@@ -7,7 +7,6 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] TransitionController _transition;
     [SerializeField] AudioClip theme;
 
-    // Update is called once per frame
     void Start()
     {
         StartCoroutine(TitleCoroutine());

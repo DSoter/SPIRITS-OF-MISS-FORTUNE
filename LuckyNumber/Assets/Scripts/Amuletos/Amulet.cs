@@ -7,15 +7,18 @@ public class Amulet : MonoBehaviour
     [SerializeField] int turnOnActivate; // si es 0 no se activa en ningun turno en concreto
     [SerializeField] private int turnsWithoutActivation;
     
-    public enum amuletType
+    public enum AmuletType
     {
         Clover, Neko, Ladybug, Horsehoe, NazarEye, Piano
     }
-    [SerializeField] amuletType tipo;
-    public amuletType Tipo => tipo;
+    [SerializeField] protected AmuletType tipo;
+    public AmuletType Tipo => tipo;
 
     [SerializeField] private int numberOfStacks;
-    public int NumberOfStacks { get { return numberOfStacks; } set { numberOfStacks = value; } }
+    public int NumberOfStacks {
+        get { return numberOfStacks; } 
+        set { numberOfStacks = value; } 
+    }
     private Transform playerReference;
     public void ChangeTurn(int turn)
     {
@@ -43,6 +46,7 @@ public class Amulet : MonoBehaviour
     }
     public virtual void IsObtained()
     {
+
     }
     public virtual void IsLost(int numberOfStacks)
     {
@@ -56,7 +60,7 @@ public class Amulet : MonoBehaviour
         }
         Debug.Log($"Se ha activado un amuleto");
     }
-    public virtual int ActivateIntIntPasive(int coins)
+    public virtual int ActivatePasive(int coins)
     {
         return 0;
     }

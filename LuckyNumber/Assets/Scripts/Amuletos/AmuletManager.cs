@@ -6,15 +6,9 @@ public class AmuletManager : MonoBehaviour
 {
     [SerializeField] List<GameObject> equipedAmulets = new List<GameObject>();
     [SerializeField] private Dictionary<string, GameObject> amuletDic;
-    private List<string> listOfKeys = new List<string>();
+
     public bool nekoEquipped;
-    private void Awake()
-    {
-        foreach(string key in amuletDic.Keys)
-        {
-            listOfKeys.Add(key);
-        }
-    }
+
     public int TriggerNeko(int coins)
     {
         if (nekoEquipped)
@@ -22,9 +16,9 @@ public class AmuletManager : MonoBehaviour
             foreach(var obj in equipedAmulets)
             {
                 Amulet amulet = obj.GetComponent<Amulet>();
-                if(amulet.Tipo == Amulet.amuletType.Neko)
+                if(amulet.Tipo == Amulet.AmuletType.Neko)
                 {
-                    return amulet.ActivateIntIntPasive(coins);
+                    return amulet.ActivatePasive(coins);
                 }
             }
         }
@@ -32,14 +26,10 @@ public class AmuletManager : MonoBehaviour
     }
     public void AddAmulet(string key)
     {
-        //if (listOfKeys.Contains(key))
-        //{
-        //    listOfKeys.Remove(key);
-
-        //}
         GameObject obj = amuletDic[key];
         Amulet amulet = obj.GetComponent<Amulet>();
         Debug.Log(key);
+
         foreach( GameObject objeto in equipedAmulets)
         {
             Amulet amuletEquiped = objeto.GetComponent<Amulet>();
@@ -56,7 +46,7 @@ public class AmuletManager : MonoBehaviour
         }
         Debug.Log(amulet.Tipo);
         
-        if(amulet.Tipo == Amulet.amuletType.Neko) { 
+        if(amulet.Tipo == Amulet.AmuletType.Neko) { 
             nekoEquipped = true;
         }
         GameObject newAmulet = Instantiate(obj, gameObject.transform);

@@ -2,8 +2,13 @@ using UnityEngine;
 
 public class LadyBug : Amulet
 {
-    public amuletType Tipo = amuletType.Ladybug;
     private CharacterAbilityManager abilityManager;
+
+    private void Awake()
+    {
+        tipo = AmuletType.Ladybug;
+    }
+
     public override void IsObtained()
     {
         base.IsObtained();

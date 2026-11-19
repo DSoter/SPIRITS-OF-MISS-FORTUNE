@@ -10307,16 +10307,6 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741826
-  - first: {x: 35, y: 10, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 0
-      m_TileSpriteIndex: 0
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741826
   - first: {x: 10, y: 11, z: 0}
     second:
       serializedVersion: 2
@@ -11467,16 +11457,6 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741826
-  - first: {x: 51, y: 38, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 0
-      m_TileSpriteIndex: 1
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741826
   - first: {x: 70, y: 38, z: 0}
     second:
       serializedVersion: 2
@@ -11870,21 +11850,21 @@ Tilemap:
   m_AnimatedTiles: {}
   m_TileAssetArray:
   - serializedVersion: 2
-    m_RefCount: 203
+    m_RefCount: 201
     m_Data: {fileID: 11400000, guid: 79bc714694d2931469543402fc4e4314, type: 2}
   m_TileSpriteArray:
   - serializedVersion: 2
-    m_RefCount: 55
+    m_RefCount: 54
     m_Data: {fileID: -8275502208090371910, guid: 7405dbaa8eced164aa94a1b6478a0b94, type: 3}
   - serializedVersion: 2
-    m_RefCount: 122
+    m_RefCount: 121
     m_Data: {fileID: -1122679407, guid: 7405dbaa8eced164aa94a1b6478a0b94, type: 3}
   - serializedVersion: 2
     m_RefCount: 26
     m_Data: {fileID: -2007321628, guid: 7405dbaa8eced164aa94a1b6478a0b94, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
-    m_RefCount: 203
+    m_RefCount: 201
     m_Data:
       e00: 1
       e01: 0
@@ -11904,7 +11884,7 @@ Tilemap:
       e33: 1
   m_TileColorArray:
   - serializedVersion: 2
-    m_RefCount: 203
+    m_RefCount: 201
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1

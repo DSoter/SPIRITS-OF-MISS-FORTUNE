@@ -2,9 +2,14 @@ using UnityEngine;
 
 public class Piano : Amulet
 {
-    public new amuletType Tipo = amuletType.Piano;
     [SerializeField] GameObject TimeAttack;
     private MovingPlayer movingPlayer;
+
+    private void Awake()
+    {
+        tipo = AmuletType.Piano;
+    }
+
     public override void Activate()
     {
         if (movingPlayer == null)

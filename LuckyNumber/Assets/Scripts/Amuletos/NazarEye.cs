@@ -1,10 +1,12 @@
-using UnityEngine;
-using static Amulet;
-
 public class NazarEye : Amulet
 {
     private CharacterAbilityManager abilityManager;
-    public new amuletType Tipo = amuletType.NazarEye;
+
+    private void Awake()
+    {
+        tipo = AmuletType.NazarEye;
+    }
+
     public override void Activate()
     {
         base.IsObtained();

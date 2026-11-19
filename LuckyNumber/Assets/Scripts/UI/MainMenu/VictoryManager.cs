@@ -27,18 +27,9 @@ public class VictoryManager : MonoBehaviour
 
         while (_transition.IsInTransition) { yield return null; } // Espera a que termine la animación
 
-        RestartProgress();
+        GameManager.Instance.ResetProgress();
         yield return new WaitForSeconds(1.0f); // Esperar medio segundo de margen
 
         SceneManager.LoadSceneAsync(2);
-    }
-
-    private void RestartProgress()
-    {
-        GameManager gameManager = FindAnyObjectByType<GameManager>();
-        if (gameManager != null)
-        {
-            gameManager.ResetProgress();
-        }
     }
 }
