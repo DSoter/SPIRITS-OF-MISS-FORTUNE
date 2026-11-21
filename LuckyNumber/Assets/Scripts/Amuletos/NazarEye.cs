@@ -14,7 +14,6 @@ public class NazarEye : Amulet
         {
             abilityManager = FindAnyObjectByType<CharacterAbilityManager>();
         }
-        abilityManager.ShieldEquiped = 0;
         abilityManager.ShieldEquiped = NumberOfStacks;
     }
 }

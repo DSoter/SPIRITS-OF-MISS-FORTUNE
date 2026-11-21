@@ -143,6 +143,7 @@ public class PreviewManager : MonoBehaviour
         if (poolingManager == null) { 
             poolingManager = FindAnyObjectByType<PoolingManager>();
         }
+
         foreach (var tile in previewTilesInstantited)
         {
             if (tile == null) {
