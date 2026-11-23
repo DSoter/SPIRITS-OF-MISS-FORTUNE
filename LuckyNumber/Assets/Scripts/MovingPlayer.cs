@@ -1,8 +1,6 @@
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class MovingPlayer : MonoBehaviour 
@@ -62,7 +60,7 @@ public class MovingPlayer : MonoBehaviour
         }
         if (!isMoving)
         {
-            tryBufferedAction();
+            TryBufferedAction();
         }
     }
     public void OnMove (InputAction.CallbackContext context){
@@ -76,18 +74,14 @@ public class MovingPlayer : MonoBehaviour
             lookingDirection = context.ReadValue<Vector2>();
 
             if (lookingDirection.x != 0 && lookingDirection.y != 0) { return; } // Si se intenta mover en diagonal, ignorar
-            
-           
+
+            moveButtonIsPushed = true;
+
             if (isMoving) {
                 inputBuffer.Add(new ActionItem(ActionItem.InputAction.Move, Time.time, lookingDirection));
                 return; 
             }
 
-            //lookingDirection = context.ReadValue<Vector2>();
-            
-
-            moveButtonIsPushed = true;
-            //TryToMove();
         }
         if (context.canceled) {
             moveButtonIsPushed= false;
@@ -95,7 +89,7 @@ public class MovingPlayer : MonoBehaviour
 
     }
 
-    private void tryBufferedAction()
+    private void TryBufferedAction()
     {
         if (inputBuffer.Count > 0)
         {
