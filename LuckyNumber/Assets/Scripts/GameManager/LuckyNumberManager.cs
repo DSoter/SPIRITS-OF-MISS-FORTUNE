@@ -52,7 +52,6 @@ public class LuckyNumberManager : MonoBehaviour
         //    actualFace = 1;
         //}
 
-        yield return StartCoroutine(amuletManager.ChangeNumber(actualFace));
         onLuckyNumberModified?.Invoke(actualFace);
         yield return StartCoroutine(characterAbilityManager.ExecuteAbilities(actualFace, playerPosition, attackDirection));
         yield return StartCoroutine(enemiesManager.DoEnemiesActions());
@@ -82,8 +81,6 @@ public class LuckyNumberManager : MonoBehaviour
             enemiesManager = FindAnyObjectByType<EnemiesManager>();
         }
         playerScriptReference.isMoving = true;
-
-        yield return StartCoroutine(amuletManager.ChangeNumber(actualFace));
 
         yield return (StartCoroutine(enemiesManager.DoEnemiesActions()));
 

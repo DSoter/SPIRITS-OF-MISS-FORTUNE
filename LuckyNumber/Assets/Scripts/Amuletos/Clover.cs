@@ -2,13 +2,18 @@ using UnityEngine;
 
 public class Clover : Amulet
 {
-    private void Awake()
+    public override string Info => $"{Data.Name}: \n" +
+        $"Heals 4 hearts each time you pick one up.";
+
+    public Clover(AmuletData data) : base(data)
     {
-        tipo = AmuletType.Clover;
+
     }
-    public override void IsObtained()
+
+    public override void Earn()
     {
-        base.IsObtained();
+        base.Earn();
+
         GameManager.Instance.characterAbilityManager.Heal(4);
     }
 }

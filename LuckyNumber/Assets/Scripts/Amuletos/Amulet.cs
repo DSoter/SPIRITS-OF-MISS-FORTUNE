@@ -1,67 +1,34 @@
-using UnityEngine;
-
-public class Amulet : MonoBehaviour
+public abstract class Amulet
 {
-    [SerializeField] bool isPasive; 
-    [SerializeField] int frequencyOfActivation;
-    [SerializeField] int turnOnActivate; // si es 0 no se activa en ningun turno en concreto
-    [SerializeField] private int turnsWithoutActivation;
-    
-    public enum AmuletType
+    public AmuletData Data
     {
-        Clover, Neko, Ladybug, Horsehoe, NazarEye, Piano
+        get;
+        private set;
     }
-    [SerializeField] protected AmuletType tipo;
-    public AmuletType Tipo => tipo;
 
-    [SerializeField] private int numberOfStacks;
-    public int NumberOfStacks {
-        get { return numberOfStacks; } 
-        set { numberOfStacks = value; } 
-    }
-    private Transform playerReference;
-    public void ChangeTurn(int turn)
+    private int stacks = 0;                                 
+    public int Stacks { get { return stacks; } }            
+
+    public abstract string Info { get; }                    
+
+    public Amulet(AmuletData data)
     {
-        if (isPasive) { return; }
-        if (turnOnActivate == turn)
-        {
-            ActivateXTimes();
-        }
-        Debug.Log($"Cambiamos el turno numero {turn}");
-        if (frequencyOfActivation == 0) { return; }
-        turnsWithoutActivation++;
-        Debug.Log($"Actualizado numero sin actualizacion {turnsWithoutActivation}");
-        if (turnsWithoutActivation  >= frequencyOfActivation)
-        {
-            ActivateXTimes();
-            turnsWithoutActivation = 0;
-        }
+        Data = data;
+        Earn();
     }
-    private void ActivateXTimes()
+
+    public virtual void Earn()
     {
-        for (int i = 0; i < numberOfStacks; i++)
-        {
-            Activate();
-        }
+        stacks++;
     }
-    public virtual void IsObtained()
+
+    public virtual void Lose()
+    {
+        stacks--;
+    }
+
+    public virtual void Unequip()
     {
 
-    }
-    public virtual void IsLost(int numberOfStacks)
-    {
-
-    }
-    public virtual void Activate()
-    {
-        if(playerReference == null)
-        {
-            playerReference = FindAnyObjectByType<MovingPlayer>().transform;
-        }
-        Debug.Log($"Se ha activado un amuleto");
-    }
-    public virtual int ActivatePasive(int coins)
-    {
-        return 0;
     }
 }

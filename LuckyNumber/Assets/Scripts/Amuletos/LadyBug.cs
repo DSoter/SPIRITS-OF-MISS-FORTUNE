@@ -2,25 +2,26 @@ using UnityEngine;
 
 public class LadyBug : Amulet
 {
-    private CharacterAbilityManager abilityManager;
+    public override string Info => $"{Data.Name}: \n" +
+        $"{Stacks} extra hearts gained.";
 
-    private void Awake()
+    public LadyBug(AmuletData data) : base(data)
     {
-        tipo = AmuletType.Ladybug;
+
     }
 
-    public override void IsObtained()
+    public override void Earn()
     {
-        base.IsObtained();
-        if (abilityManager == null)
-        {
-            abilityManager = FindAnyObjectByType<CharacterAbilityManager>();
-        }
-        abilityManager.AddMaxHealth(1);
+        base.Earn();
+
+        GameManager.Instance.characterAbilityManager.AddMaxHealth(1);
     }
-    public override void IsLost(int numberOfStacks)
+
+    public override void Lose()
     {
-        base.IsObtained();
-        abilityManager.AddMaxHealth(-numberOfStacks);
+        base.Lose();
+
+        GameManager.Instance.characterAbilityManager.DecreaseMaxHealth(1);
     }
+
 }
