@@ -24,7 +24,7 @@ public class GameManager : Singleton<GameManager>
     public void ResetProgress()
     {
         characterAbilityManager.ClearAttacks();
-        amuletManager.ClearAmulets();
+        amuletManager.ClearAll();
     }
 
 }

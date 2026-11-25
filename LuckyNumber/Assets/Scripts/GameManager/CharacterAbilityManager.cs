@@ -291,7 +291,16 @@ public class CharacterAbilityManager : MonoBehaviour
     public void AddMaxHealth(int amount) 
     {
         maxHealth += amount;
-        actualHealth++;
+        actualHealth += amount;
+
+        Debug.Log($"New Max Health: {maxHealth}");
+
+        onMaxHealthModified?.Invoke(maxHealth);
+    }
+
+    public void DecreaseMaxHealth(int amount)
+    {
+        maxHealth -= amount;
 
         onMaxHealthModified?.Invoke(maxHealth);
     }

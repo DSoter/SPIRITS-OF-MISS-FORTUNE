@@ -7,7 +7,7 @@ public class CharmSelectionController : MonoBehaviour
 {
     [SerializeField] private GameObject charmCard;
 
-    [SerializeField] private List<CharmInfo> charmsPool;
+    [SerializeField] private List<AmuletData> amuletsPool;
 
     [SerializeField] private GameObject options;
     [SerializeField] int numberOfOptions = 1;
@@ -24,13 +24,13 @@ public class CharmSelectionController : MonoBehaviour
             Debug.Log("Trying to creat lucky charm option " + i);
             CharmOptionInfo optionCard = Instantiate(charmCard).GetComponent<CharmOptionInfo>();
 
-            int index = Random.Range(low, charmsPool.Count);
-            CharmInfo charm = charmsPool[index]; // Obtiene un amuleto aleatorio de la pool de amuletos
+            int index = Random.Range(low, amuletsPool.Count);
+            AmuletData charm = amuletsPool[index]; // Obtiene un amuleto aleatorio de la pool de amuletos
 
             optionCard.Initialize(charm); // Prepara la información de la card
             optionCard.transform.SetParent(options.transform, false);
 
-            if(i == numberOfOptions / 2)
+            if(i == numberOfOptions / 2)    // Inicialmente selecciona la card central
             {
                 EventSystem.current.SetSelectedGameObject(optionCard.gameObject);
             }

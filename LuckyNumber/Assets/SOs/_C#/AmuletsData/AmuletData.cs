@@ -1,7 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "AmuletInfo", menuName = "Scriptable Objects/AmuletInfo")]
-public class CharmInfo : ScriptableObject
+public abstract class AmuletData : ScriptableObject
 {
     [SerializeField] private string amuletName;
     public string Name
@@ -23,10 +22,6 @@ public class CharmInfo : ScriptableObject
         get { return description; }
     }
 
+    public abstract Amulet CreateInstance();
 
-    [SerializeField] private string key;
-    public string Key
-    {
-        get { return key; }
-    }
 }

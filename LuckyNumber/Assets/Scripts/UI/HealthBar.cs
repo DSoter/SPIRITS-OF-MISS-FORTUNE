@@ -32,8 +32,8 @@ public class HealthBar : MonoBehaviour
             heartList.Add(heart);
         }
 
-        CharacterAbilityManager.onHealthModified += ManageHealth;
-        CharacterAbilityManager.onMaxHealthModified += ManageAddMaxHealth;
+        //CharacterAbilityManager.onHealthModified += ManageHealth;
+        //CharacterAbilityManager.onMaxHealthModified += ManageMaxHealth;
     }
 
     public void ManageHealth(int newHealth)
@@ -73,28 +73,54 @@ public class HealthBar : MonoBehaviour
         currentHealth += amount;
     }
 
-    public void ManageAddMaxHealth(int newMaxHealth)
+    public void ManageMaxHealth(int newMaxHealth)
     {
-        Heart newHeart = Instantiate(heartPrefab).GetComponent<Heart>();
-        newHeart.transform.SetParent(transform, false);
-        newHeart.transform.SetSiblingIndex(0);
 
-        heartList.Insert(0, newHeart);
+        if (newMaxHealth > currentMaxHealth)                                        // When gaining max health
+        {
+            for(int i = 0 ; i < newMaxHealth - currentMaxHealth ; i++)
+            {
+                Heart newHeart = Instantiate(heartPrefab).GetComponent<Heart>();
+                newHeart.transform.SetParent(transform, false);
+                newHeart.transform.SetSiblingIndex(0);
 
-        currentHealth++;
+                heartList.Insert(0, newHeart);
+
+                currentHealth++;
+            }
+
+        }
+
+        if(newMaxHealth < currentMaxHealth)                                         // When losing max health
+        {
+            for (int i = currentMaxHealth - 1 ; i > newMaxHealth - 1 ; i--)
+            {
+                Heart lostHeart = heartList[i];
+
+                heartList.Remove(lostHeart);
+                Destroy(lostHeart.gameObject);
+            }
+
+            if(newMaxHealth < currentHealth)              // Lose health if the new number of hearts is lower than the actual health
+            {
+                currentHealth = newMaxHealth;
+            }
+        }
+
+        currentMaxHealth = newMaxHealth;    // Update the internal value
     }
 
     // ======================================================================
 
     private void OnEnable()
     {
-        CharacterAbilityManager.onHealthModified -= ManageHealth;
-        CharacterAbilityManager.onMaxHealthModified -= ManageAddMaxHealth;
+        CharacterAbilityManager.onHealthModified += ManageHealth;
+        CharacterAbilityManager.onMaxHealthModified += ManageMaxHealth;
     }
 
     private void OnDisable()
     {
         CharacterAbilityManager.onHealthModified -= ManageHealth;
-        CharacterAbilityManager.onMaxHealthModified -= ManageAddMaxHealth;
+        CharacterAbilityManager.onMaxHealthModified -= ManageMaxHealth;
     }
 }

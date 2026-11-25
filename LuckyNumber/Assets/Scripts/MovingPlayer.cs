@@ -75,7 +75,7 @@ public class MovingPlayer : MonoBehaviour
 
             if (lookingDirection.x != 0 && lookingDirection.y != 0) { return; } // Si se intenta mover en diagonal, ignorar
 
-            moveButtonIsPushed = true;
+            moveButtonIsPushed = true;  
 
             if (isMoving) {
                 inputBuffer.Add(new ActionItem(ActionItem.InputAction.Move, Time.time, lookingDirection));

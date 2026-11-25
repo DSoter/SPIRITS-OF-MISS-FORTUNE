@@ -1,71 +1,43 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class AmuletManager : MonoBehaviour
 {
-    [SerializeField] List<GameObject> equipedAmulets = new List<GameObject>();
-    [SerializeField] private Dictionary<string, GameObject> amuletDic;
+    Dictionary<AmuletData, Amulet> equippedAmulets = new();
 
-    public bool nekoEquipped;
-
-    public int TriggerNeko(int coins)
+    public void AddAmulet(AmuletData amulet)
     {
-        if (nekoEquipped)
+        if (equippedAmulets.ContainsKey(amulet))                    // If the Amulet is on the dictionary, just increment its number of stacks.
         {
-            foreach(var obj in equipedAmulets)
+            equippedAmulets[amulet].Earn();
+        }
+        else                                                        // If the Amulet isn't on the dictionary yet (new), create a new entry.
+        {
+            equippedAmulets.Add(amulet, amulet.CreateInstance());
+        }
+    }
+
+    public void RemoveAmulet(AmuletData amulet) 
+    {
+        if (equippedAmulets.ContainsKey(amulet))                    // If the amulet you want to remove is on the dictionary, decrement its stacks on one.
+        {
+            equippedAmulets[amulet].Lose();
+
+            if (equippedAmulets[amulet].Stacks <= 0)                // Also, if the stacks reach zero, delete that amulet from the dictionary.
             {
-                Amulet amulet = obj.GetComponent<Amulet>();
-                if(amulet.Tipo == Amulet.AmuletType.Neko)
-                {
-                    return amulet.ActivatePasive(coins);
-                }
+                Amulet removedAmulet = equippedAmulets[amulet];
+                removedAmulet.Unequip();
+
+                equippedAmulets.Remove(amulet);
             }
         }
-        return coins;
-    }
-    public void AddAmulet(string key)
-    {
-        GameObject obj = amuletDic[key];
-        Amulet amulet = obj.GetComponent<Amulet>();
-        Debug.Log(key);
-
-        foreach( GameObject objeto in equipedAmulets)
+        else
         {
-            Amulet amuletEquiped = objeto.GetComponent<Amulet>();
-            if(amuletEquiped != null)
-            {
-                if(amulet.Tipo == amuletEquiped.Tipo) { 
-                    amuletEquiped.NumberOfStacks++;
-                    amuletEquiped.IsObtained();
-                    Debug.Log($"Numero de stacks = {amuletEquiped.NumberOfStacks}");
-                    return;  
-                }
-
-            }
+            Debug.Log("The amulet you tried to remove doesn't exist on the Dictionary");
         }
-        Debug.Log(amulet.Tipo);
-        
-        if(amulet.Tipo == Amulet.AmuletType.Neko) { 
-            nekoEquipped = true;
-        }
-        GameObject newAmulet = Instantiate(obj, gameObject.transform);
-        equipedAmulets.Add(newAmulet);
-        newAmulet.GetComponent<Amulet>().NumberOfStacks = 1;
-        newAmulet.GetComponent<Amulet>().IsObtained();
     }
-    public void ClearAmulets()
+    public void ClearAll()
     {
-        equipedAmulets.Clear();
-    }
-    public IEnumerator ChangeNumber(int number)
-    {
-        foreach(GameObject obj in equipedAmulets)
-        {
-            Amulet amulet = obj.GetComponent<Amulet>();
-            Debug.Log("Amuleto pasado el turno");
-            amulet.ChangeTurn(number);
-            yield return new WaitForSeconds(0.01f);
-        }
+        equippedAmulets.Clear();
     }
 }

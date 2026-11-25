@@ -9,10 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e1e42ba9c8cb414fadf6fa10b5b93f1, type: 3}
-  m_Name: Ladybug
-  m_EditorClassIdentifier: Assembly-CSharp::CharmInfo
+  m_Script: {fileID: 11500000, guid: 0956cdc55ca9ed44d9bcf338ee3da4c4, type: 3}
+  m_Name: LadybugData
+  m_EditorClassIdentifier: Assembly-CSharp::LadybugData
   amuletName: Ladybug
   icon: {fileID: 21300000, guid: a92d0ceca32e82c4d8a2965e2c51644e, type: 3}
-  description: "Gain 1 extra heart. \nAs she stops her flight on you hand, you feel you enengy renewed, just like hers.  "
-  key: ladybug
+  description: 
