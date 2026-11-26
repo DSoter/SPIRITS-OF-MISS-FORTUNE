@@ -29,7 +29,7 @@ public class Modifier
                 return number + amount;
 
             case ModifierType.Mult:
-                Debug.Log($"Modifier return {number*amount}");
+                Debug.Log($"Modifier return {number*amount} karma");
                 return number * amount;
 
             default:
