@@ -182,10 +182,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SunChaman
   maxHealth: 3
-  durationDeathSeconds: 0.3
+  durationDeathSeconds: 0
   durationAction: 0.3
   emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
   karmaNumber: 5
+  tileSize: 1
+  cornerInset: 0.01
   enemyAttackDuration: 0.3
   enemyMoveDuration: 0.1
   beamAttack: {fileID: 11400000, guid: f147a286f33532d43bc658561ce3f828, type: 2}

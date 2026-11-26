@@ -3,32 +3,30 @@ using UnityEngine;
 
 public class KarmaCounter : MonoBehaviour
 {
-    private int currentCoins;
-    [SerializeField] private TextMeshProUGUI KarmaText;
+    private int currentKarma;
+
+    [SerializeField] private TextMeshProUGUI karmaTMP;
     
-    private void Awake()
+    private void Start()
     {
-        currentCoins = FindAnyObjectByType<CharacterAbilityManager>().NumberOfCoins;
-        KarmaText.text = currentCoins.ToString();
+        currentKarma = GameManager.Instance.characterAbilityManager.Karma;
+        karmaTMP.text = currentKarma.ToString();
     }
-    public int CurrentCoins
+
+    private void ManageModifiedKarma(int karma)
     {
-        get { return currentCoins; }
-        set { currentCoins = value; }//poner aqui lo del maneki neko si eso
+        currentKarma = karma;
+        karmaTMP.text = currentKarma.ToString();
+
     }
+
     private void OnEnable()
     {
-        CharacterAbilityManager.onMoneyModified += ManageMoney;
+        CharacterAbilityManager.onKarmaModified += ManageModifiedKarma;
     }
 
     private void OnDisable()
     {
-        CharacterAbilityManager.onMoneyModified -= ManageMoney;
-    }
-    private void ManageMoney(int numberOfCoins)
-    {
-        currentCoins += numberOfCoins;
-        KarmaText.text = currentCoins.ToString();
-
+        CharacterAbilityManager.onKarmaModified -= ManageModifiedKarma;
     }
 }

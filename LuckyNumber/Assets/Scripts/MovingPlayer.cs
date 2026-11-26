@@ -99,14 +99,14 @@ public class MovingPlayer : MonoBehaviour
                 if (ai.CheckIfValid())
                 {
                     //Means the action is still within the allowed time, so we do the action and then break from processing more of the buffer
-                    doAction(ai);
+                    DoAction(ai);
                     break;  //We probably only want to do 1 action at a time, so we just break here and don't process the rest of the inputBuffer
                 }
             }
         }
     }
 
-    private void doAction(ActionItem ai)
+    private void DoAction(ActionItem ai)
     {
         if(ai.Action == ActionItem.InputAction.Move)
         {

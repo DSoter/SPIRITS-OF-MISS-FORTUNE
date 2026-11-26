@@ -23,30 +23,33 @@ public class CharacterAbilityManager : MonoBehaviour
         get { return actualHealth; }
     }
 
-    private int numberOfCoins;
+    private int karma;
 
-    public int NumberOfCoins
+    public int Karma
     {
-        get { return numberOfCoins; }
+        get { return karma; }
     }
 
     // Health Events
 
     public static event Action<int> onHealthModified;
     public static event Action<int> onMaxHealthModified;
-    public static event Action<int> onMoneyModified;
+    public static event Action<int> onKarmaModified;
 
+    // Script References
     private PreviewManager previewManager;
     private MovingPlayer movingPlayer;
     private List<DamageAbility> damageAbilitiesArray = new List<DamageAbility>();
 
     [SerializeField] GameObject emptyParent;
 
-    [SerializeField] float timeBetweenAbilities;
+    // Timings
+    [SerializeField] float secondsBetweenAbilities;
 
+    // Default Attacks
     [SerializeField] BaseDamageAbility defaultCharacterDefaultAbility;
-    [SerializeField] BaseDamageAbility defaultCharacterStrongerAbility;
 
+    // Shield Management
     [SerializeField] GameObject shieldPrefab;
     private GameObject shieldReference;
     private int shieldEquiped;
@@ -72,11 +75,7 @@ public class CharacterAbilityManager : MonoBehaviour
             }
         } 
     }
-    public void AddCoins(int coinsObtained)
-    {
-        numberOfCoins += coinsObtained;
-        onMoneyModified?.Invoke(coinsObtained);
-    }
+
     public void RefreshShield()
     {
         if (shieldEquiped > 0 && shieldReference == null)
@@ -88,6 +87,14 @@ public class CharacterAbilityManager : MonoBehaviour
             shieldReference = Instantiate(shieldPrefab, movingPlayer.transform);
         }
     }
+    public void AddKarma(int karmaAmount)
+    {
+        // AÑADIR LOGICA DE MANEKI NEKO
+
+        karma += karmaAmount;
+        onKarmaModified?.Invoke(karma);
+    }
+
     public void ClearAttacks()
     {
         damageAbilitiesArray.Clear();
@@ -105,23 +112,15 @@ public class CharacterAbilityManager : MonoBehaviour
         maxHealth = 3;
         actualHealth = 3;
         int[] posibleFacesNormalAttack = { 2, 4, 6 };
-        //int[] posibleFacesStrongAttack = { 6 };
 
         DamageAbility punch = new(defaultCharacterDefaultAbility.abilityName,
             posibleFacesNormalAttack, defaultCharacterDefaultAbility.attackHitbox,
             defaultCharacterDefaultAbility.baseDamage, defaultCharacterDefaultAbility.tilesAffected, defaultCharacterDefaultAbility.attackAnimation, defaultCharacterDefaultAbility.attackDuration);
 
         damageAbilitiesArray.Add(punch);
-
-        //DamageAbility saltSplash = new(defaultCharacterStrongerAbility.abilityName,
-        //    posibleFacesStrongAttack, defaultCharacterStrongerAbility.attackHitbox,
-        //    defaultCharacterStrongerAbility.baseDamage, defaultCharacterStrongerAbility.tilesAffected, defaultCharacterStrongerAbility.attackAnimation, defaultCharacterStrongerAbility.attackDuration);
-
-        //damageAbilitiesArray.Add(saltSplash);
     }
     private void Awake()
     {
-        //InitializeDefaultCharacter(); //-> ACTIVAR CON CONVERSACIÓN CON DIOSA FORTUNA
         actualHealth = maxHealth;
         previewManager = FindAnyObjectByType<PreviewManager>();
     }
@@ -178,7 +177,7 @@ public class CharacterAbilityManager : MonoBehaviour
                     int realDamage = ability.damage;
                     ExecuteDamageAbility(ability, playerPosition, lookingDirection, realDamage);
                     Debug.Log($"Habiliad {ability.AbilityName} lanzada");
-                    yield return new WaitForSeconds(timeBetweenAbilities);
+                    yield return new WaitForSeconds(secondsBetweenAbilities);
                 }
             }
         }
@@ -207,7 +206,7 @@ public class CharacterAbilityManager : MonoBehaviour
             Vector3 attackPosition = new Vector3(x + playerPosition.x, y + playerPosition.y, 0);
             GameObject attack = Instantiate(ability.attackHitbox, attackPosition, Quaternion.identity, parent);
             attack.GetComponent<AttackHitbox>().Damage = tile.damagePoint;
-            attack.GetComponent<AttackHitbox>().LifeDuration = timeBetweenAbilities;
+            attack.GetComponent<AttackHitbox>().LifeDuration = secondsBetweenAbilities;
         }
 
     }
@@ -220,7 +219,7 @@ public class CharacterAbilityManager : MonoBehaviour
             Vector3 nuevaPosicion = new Vector3(playerPosition.x + tile.coordX, playerPosition.y + tile.coordY, playerPosition.z);
             GameObject attack = Instantiate(ability.attackHitbox, nuevaPosicion, Quaternion.identity, parent);
             attack.GetComponent<AttackHitbox>().Damage = tile.damagePoint;
-            attack.GetComponent<AttackHitbox>().LifeDuration = timeBetweenAbilities;
+            attack.GetComponent<AttackHitbox>().LifeDuration = secondsBetweenAbilities;
         }
         Instantiate(ability.attackAnimation, Vector3.right, Quaternion.identity, parent);
         Vector3 rotationVector = new Vector3(0, 0, attackDirection.y * (90) + (90 + attackDirection.x * (-90)) * Mathf.Abs(attackDirection.x));
