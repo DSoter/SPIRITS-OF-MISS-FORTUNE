@@ -5,7 +5,7 @@ public class LadyBug : Amulet
     public override string Info => $"{Data.Name}: \n" +
         $"{Stacks} extra hearts gained.";
 
-    public LadyBug(AmuletData data) : base(data)
+    public LadyBug(LadybugData data) : base(data)
     {
 
     }

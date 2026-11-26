@@ -10,19 +10,22 @@ using UnityEngine.SceneManagement;
 public class CharacterAbilityManager : MonoBehaviour
 {
     [SerializeField] int numberOfFaces;
-    [SerializeField] int maxHealth;
 
+    // Max Health
+    [SerializeField] int maxHealth;
     public int MaxHealth
     {
         get { return maxHealth; }
     }
-    [SerializeField] private int actualHealth;
 
+    // Health
+    [SerializeField] private int actualHealth;
     public int ActualHealth
     {
         get { return actualHealth; }
     }
 
+    // Karma (money)
     private int karma;
 
     public int Karma
@@ -30,8 +33,10 @@ public class CharacterAbilityManager : MonoBehaviour
         get { return karma; }
     }
 
-    // Health Events
+    private List<Modifier> karmaAddModifiers = new();
+    private List<Modifier> karmaMultModifiers = new();
 
+    // Health Events
     public static event Action<int> onHealthModified;
     public static event Action<int> onMaxHealthModified;
     public static event Action<int> onKarmaModified;
@@ -89,9 +94,30 @@ public class CharacterAbilityManager : MonoBehaviour
     }
     public void AddKarma(int karmaAmount)
     {
-        // AÑADIR LOGICA DE MANEKI NEKO
+        float aux = karmaAmount;
 
-        karma += karmaAmount;
+        foreach(Modifier mod in karmaAddModifiers)                                              // Apply first all the aditive modificators
+        {
+            aux = mod.Apply(aux);
+        }
+
+        foreach(Modifier mod in karmaMultModifiers)                                             // Apply then all the multiplicative modificators
+        {
+            aux = mod.Apply(aux);
+        }
+
+
+        Debug.Log($"CharacterManager adds: {(int) MathF.Ceiling(aux)} karma");
+
+        if (aux <= 1)                                                                            // If the added karma results on less than one, add one instead of cero.
+        {
+            karma += 1;
+        }
+        else
+        {
+            karma += (int) MathF.Ceiling(aux);
+        }
+
         onKarmaModified?.Invoke(karma);
     }
 
@@ -302,5 +328,34 @@ public class CharacterAbilityManager : MonoBehaviour
         maxHealth -= amount;
 
         onMaxHealthModified?.Invoke(maxHealth);
+    }
+
+    // MANAGEMENT OF THE KARMA GAINING MODIFIERS
+    public Modifier AddKarmaModifier(ModifierType type, float amount)
+    {
+        Modifier mod = new Modifier(type, amount);
+
+        if(type == ModifierType.Add)
+        {
+            karmaAddModifiers.Add(mod);
+        }
+        else if(type == ModifierType.Mult)
+        {
+            karmaMultModifiers.Add(mod);
+        }
+
+        return mod;
+    }
+
+    public void RemoveKarmaModifier(Modifier modifier)
+    {
+        if (modifier.Type == ModifierType.Add)
+        {
+            karmaAddModifiers.Remove(modifier);
+        }
+        else if (modifier.Type == ModifierType.Mult)
+        {
+            karmaMultModifiers.Remove(modifier);
+        }
     }
 }
