@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85486e872b63e524399c40530cbc4e2e, type: 3}
+  m_Name: NazarEyeData
+  m_EditorClassIdentifier: Assembly-CSharp::NazarEyeData
+  amuletName: Nazar Eye
+  icon: {fileID: 21300000, guid: 33711c3d4c50bdb44991362ff08da6b5, type: 3}
+  description: 
+  damageMitigationPerStack: 1
+  enemyDeathsBetweenActivation: 7

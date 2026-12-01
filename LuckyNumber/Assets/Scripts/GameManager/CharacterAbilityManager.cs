@@ -36,10 +36,11 @@ public class CharacterAbilityManager : MonoBehaviour
     private List<Modifier> karmaAddModifiers = new();
     private List<Modifier> karmaMultModifiers = new();
 
-    // Health Events
+    // Events
     public static event Action<int> onHealthModified;
     public static event Action<int> onMaxHealthModified;
     public static event Action<int> onKarmaModified;
+    public static event Action onShieldBreak;
 
     // Script References
     private PreviewManager previewManager;
@@ -65,7 +66,11 @@ public class CharacterAbilityManager : MonoBehaviour
             shieldEquiped = value;
             if (value <= 0)
             {
-                shieldReference = null;
+                if(shieldReference != null)
+                {
+                    onShieldBreak?.Invoke();
+                    Destroy(shieldReference);
+                }
             }
             else
             {
@@ -267,17 +272,10 @@ public class CharacterAbilityManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySound("hurt");
 
-        if(shieldEquiped > 0) {
-            int auxShield = ShieldEquiped;
-            ShieldEquiped -= damage;
-            if(damage > auxShield)
-            {
-                damage -= auxShield;
-            }
-            else
-            {
-                damage = 0;
-            }
+        if(ShieldEquiped > 0)
+        {
+            damage = Math.Max(0, damage - ShieldEquiped);       // Mitigate damage
+            ShieldEquiped = 0;                                  // Lose shield
         }
         actualHealth = Math.Max(actualHealth - damage, 0);
 
@@ -289,7 +287,6 @@ public class CharacterAbilityManager : MonoBehaviour
             {
                 movingPlayer = FindAnyObjectByType<MovingPlayer>();
             }
-            //Destroy(movingPlayer.gameObject);
             SceneManager.LoadSceneAsync(8);
         }
     }

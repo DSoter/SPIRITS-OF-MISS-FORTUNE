@@ -971,6 +971,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bcb98e12a323adb4a96abfd61390d906, type: 2}
   - {fileID: 11400000, guid: 8e3d848267c30dc4a9b2bd10f6602568, type: 2}
   - {fileID: 11400000, guid: 2a30d9e6d65ee2b49a6a052676723c29, type: 2}
+  - {fileID: 11400000, guid: 1aebed8d6901b2643b4a9f9d4e511bc1, type: 2}
   options: {fileID: 591400862}
   numberOfOptions: 3
 --- !u!1001 &1721880126

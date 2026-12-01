@@ -51,6 +51,8 @@ public class Enemy : MonoBehaviour
     private IEnumerator AnimateAndDestroy()
     {
         yield return new WaitForSeconds(durationDeathSeconds);
+        GameManager.Instance.enemiesManager.CountEnemyDeath();
+
         Destroy(gameObject);
     }
     public virtual float TakeTurn()
