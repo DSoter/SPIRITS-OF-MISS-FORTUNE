@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -27,6 +26,7 @@ public class CharmOptionInfo : MonoBehaviour, IPointerMoveHandler, ISelectHandle
     {
         AudioManager.Instance.PlaySound("option_choose");
         GameManager.Instance.amuletManager.AddAmulet(amuletData);
+
         SceneManager.UnloadSceneAsync("Charm_Selection");
         Time.timeScale = 1.0f;
     }

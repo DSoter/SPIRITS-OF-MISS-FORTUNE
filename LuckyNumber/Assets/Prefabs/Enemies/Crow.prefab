@@ -182,7 +182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Crow
   maxHealth: 1
-  durationDeathSeconds: 0.3
+  durationDeathSeconds: 0
   durationAction: 0.3
   emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
   karmaNumber: 1

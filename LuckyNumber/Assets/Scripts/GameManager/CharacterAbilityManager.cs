@@ -10,43 +10,52 @@ using UnityEngine.SceneManagement;
 public class CharacterAbilityManager : MonoBehaviour
 {
     [SerializeField] int numberOfFaces;
-    [SerializeField] int maxHealth;
 
+    // Max Health
+    [SerializeField] int maxHealth;
     public int MaxHealth
     {
         get { return maxHealth; }
     }
-    [SerializeField] private int actualHealth;
 
+    // Health
+    [SerializeField] private int actualHealth;
     public int ActualHealth
     {
         get { return actualHealth; }
     }
 
-    private int numberOfCoins;
+    // Karma (money)
+    private int karma;
 
-    public int NumberOfCoins
+    public int Karma
     {
-        get { return numberOfCoins; }
+        get { return karma; }
     }
 
-    // Health Events
+    private List<Modifier> karmaAddModifiers = new();
+    private List<Modifier> karmaMultModifiers = new();
 
+    // Events
     public static event Action<int> onHealthModified;
     public static event Action<int> onMaxHealthModified;
-    public static event Action<int> onMoneyModified;
+    public static event Action<int> onKarmaModified;
+    public static event Action onShieldBreak;
 
+    // Script References
     private PreviewManager previewManager;
     private MovingPlayer movingPlayer;
     private List<DamageAbility> damageAbilitiesArray = new List<DamageAbility>();
 
     [SerializeField] GameObject emptyParent;
 
-    [SerializeField] float timeBetweenAbilities;
+    // Timings
+    [SerializeField] float secondsBetweenAbilities;
 
+    // Default Attacks
     [SerializeField] BaseDamageAbility defaultCharacterDefaultAbility;
-    [SerializeField] BaseDamageAbility defaultCharacterStrongerAbility;
 
+    // Shield Management
     [SerializeField] GameObject shieldPrefab;
     private GameObject shieldReference;
     private int shieldEquiped;
@@ -57,7 +66,11 @@ public class CharacterAbilityManager : MonoBehaviour
             shieldEquiped = value;
             if (value <= 0)
             {
-                shieldReference = null;
+                if(shieldReference != null)
+                {
+                    onShieldBreak?.Invoke();
+                    Destroy(shieldReference);
+                }
             }
             else
             {
@@ -72,11 +85,7 @@ public class CharacterAbilityManager : MonoBehaviour
             }
         } 
     }
-    public void AddCoins(int coinsObtained)
-    {
-        numberOfCoins += coinsObtained;
-        onMoneyModified?.Invoke(coinsObtained);
-    }
+
     public void RefreshShield()
     {
         if (shieldEquiped > 0 && shieldReference == null)
@@ -88,6 +97,35 @@ public class CharacterAbilityManager : MonoBehaviour
             shieldReference = Instantiate(shieldPrefab, movingPlayer.transform);
         }
     }
+    public void AddKarma(int karmaAmount)
+    {
+        float aux = karmaAmount;
+
+        foreach(Modifier mod in karmaAddModifiers)                                              // Apply first all the aditive modificators
+        {
+            aux = mod.Apply(aux);
+        }
+
+        foreach(Modifier mod in karmaMultModifiers)                                             // Apply then all the multiplicative modificators
+        {
+            aux = mod.Apply(aux);
+        }
+
+
+        Debug.Log($"CharacterManager adds: {(int) MathF.Ceiling(aux)} karma");
+
+        if (aux <= 1)                                                                            // If the added karma results on less than one, add one instead of cero.
+        {
+            karma += 1;
+        }
+        else
+        {
+            karma += (int) MathF.Ceiling(aux);
+        }
+
+        onKarmaModified?.Invoke(karma);
+    }
+
     public void ClearAttacks()
     {
         damageAbilitiesArray.Clear();
@@ -105,23 +143,15 @@ public class CharacterAbilityManager : MonoBehaviour
         maxHealth = 3;
         actualHealth = 3;
         int[] posibleFacesNormalAttack = { 2, 4, 6 };
-        //int[] posibleFacesStrongAttack = { 6 };
 
         DamageAbility punch = new(defaultCharacterDefaultAbility.abilityName,
             posibleFacesNormalAttack, defaultCharacterDefaultAbility.attackHitbox,
             defaultCharacterDefaultAbility.baseDamage, defaultCharacterDefaultAbility.tilesAffected, defaultCharacterDefaultAbility.attackAnimation, defaultCharacterDefaultAbility.attackDuration);
 
         damageAbilitiesArray.Add(punch);
-
-        //DamageAbility saltSplash = new(defaultCharacterStrongerAbility.abilityName,
-        //    posibleFacesStrongAttack, defaultCharacterStrongerAbility.attackHitbox,
-        //    defaultCharacterStrongerAbility.baseDamage, defaultCharacterStrongerAbility.tilesAffected, defaultCharacterStrongerAbility.attackAnimation, defaultCharacterStrongerAbility.attackDuration);
-
-        //damageAbilitiesArray.Add(saltSplash);
     }
     private void Awake()
     {
-        //InitializeDefaultCharacter(); //-> ACTIVAR CON CONVERSACIÓN CON DIOSA FORTUNA
         actualHealth = maxHealth;
         previewManager = FindAnyObjectByType<PreviewManager>();
     }
@@ -178,7 +208,7 @@ public class CharacterAbilityManager : MonoBehaviour
                     int realDamage = ability.damage;
                     ExecuteDamageAbility(ability, playerPosition, lookingDirection, realDamage);
                     Debug.Log($"Habiliad {ability.AbilityName} lanzada");
-                    yield return new WaitForSeconds(timeBetweenAbilities);
+                    yield return new WaitForSeconds(secondsBetweenAbilities);
                 }
             }
         }
@@ -207,7 +237,7 @@ public class CharacterAbilityManager : MonoBehaviour
             Vector3 attackPosition = new Vector3(x + playerPosition.x, y + playerPosition.y, 0);
             GameObject attack = Instantiate(ability.attackHitbox, attackPosition, Quaternion.identity, parent);
             attack.GetComponent<AttackHitbox>().Damage = tile.damagePoint;
-            attack.GetComponent<AttackHitbox>().LifeDuration = timeBetweenAbilities;
+            attack.GetComponent<AttackHitbox>().LifeDuration = secondsBetweenAbilities;
         }
 
     }
@@ -220,7 +250,7 @@ public class CharacterAbilityManager : MonoBehaviour
             Vector3 nuevaPosicion = new Vector3(playerPosition.x + tile.coordX, playerPosition.y + tile.coordY, playerPosition.z);
             GameObject attack = Instantiate(ability.attackHitbox, nuevaPosicion, Quaternion.identity, parent);
             attack.GetComponent<AttackHitbox>().Damage = tile.damagePoint;
-            attack.GetComponent<AttackHitbox>().LifeDuration = timeBetweenAbilities;
+            attack.GetComponent<AttackHitbox>().LifeDuration = secondsBetweenAbilities;
         }
         Instantiate(ability.attackAnimation, Vector3.right, Quaternion.identity, parent);
         Vector3 rotationVector = new Vector3(0, 0, attackDirection.y * (90) + (90 + attackDirection.x * (-90)) * Mathf.Abs(attackDirection.x));
@@ -242,17 +272,10 @@ public class CharacterAbilityManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySound("hurt");
 
-        if(shieldEquiped > 0) {
-            int auxShield = ShieldEquiped;
-            ShieldEquiped -= damage;
-            if(damage > auxShield)
-            {
-                damage -= auxShield;
-            }
-            else
-            {
-                damage = 0;
-            }
+        if(ShieldEquiped > 0)
+        {
+            damage = Math.Max(0, damage - ShieldEquiped);       // Mitigate damage
+            ShieldEquiped = 0;                                  // Lose shield
         }
         actualHealth = Math.Max(actualHealth - damage, 0);
 
@@ -264,7 +287,6 @@ public class CharacterAbilityManager : MonoBehaviour
             {
                 movingPlayer = FindAnyObjectByType<MovingPlayer>();
             }
-            //Destroy(movingPlayer.gameObject);
             SceneManager.LoadSceneAsync(8);
         }
     }
@@ -303,5 +325,34 @@ public class CharacterAbilityManager : MonoBehaviour
         maxHealth -= amount;
 
         onMaxHealthModified?.Invoke(maxHealth);
+    }
+
+    // MANAGEMENT OF THE KARMA GAINING MODIFIERS
+    public Modifier AddKarmaModifier(ModifierType type, float amount)
+    {
+        Modifier mod = new Modifier(type, amount);
+
+        if(type == ModifierType.Add)
+        {
+            karmaAddModifiers.Add(mod);
+        }
+        else if(type == ModifierType.Mult)
+        {
+            karmaMultModifiers.Add(mod);
+        }
+
+        return mod;
+    }
+
+    public void RemoveKarmaModifier(Modifier modifier)
+    {
+        if (modifier.Type == ModifierType.Add)
+        {
+            karmaAddModifiers.Remove(modifier);
+        }
+        else if (modifier.Type == ModifierType.Mult)
+        {
+            karmaMultModifiers.Remove(modifier);
+        }
     }
 }

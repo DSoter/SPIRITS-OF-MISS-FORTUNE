@@ -3,10 +3,10 @@ public abstract class Amulet
     public AmuletData Data
     {
         get;
-        private set;
+        protected set;
     }
 
-    private int stacks = 0;                                 
+    protected int stacks = 0;                                 
     public int Stacks { get { return stacks; } }            
 
     public abstract string Info { get; }                    

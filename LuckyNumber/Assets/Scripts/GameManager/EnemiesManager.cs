@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Security.Cryptography;
@@ -17,22 +18,13 @@ public class EnemiesManager : MonoBehaviour
 
     public MovingPlayer PlayerReference {  get { return playerReference; } set { playerReference = value; } }
     private PreviewManager previewManager;
-    
+
+    // Events
+    public event Action OnEnemyDeath;
 
     private void Awake()
     {
         playerReference = FindAnyObjectByType<MovingPlayer>();
-        //foreach(Transform enemySpawner in enemySpawners)
-        //{
-        //    if (enemySpawner != null)
-        //    {
-        //        Debug.Log("Se ha visto un spawner");
-        //        EnemySpawner script = enemySpawner.gameObject.GetComponent<EnemySpawner>();
-        //        script.enemiesManager = this;
-        //        script.SpendAllTokens();
- 
-        //    }
-        //}
         previewManager = FindAnyObjectByType<PreviewManager>();
     }
     public IEnumerator DoEnemiesActions()
@@ -56,5 +48,10 @@ public class EnemiesManager : MonoBehaviour
     public void RegisterEnemyAttackTile(BaseDamageAbility.TileAffected tile)
     {
         previewManager.RegisterTile(tile, PreviewManager.TypeTile.EnemyAttack);
+    }
+
+    public void CountEnemyDeath()
+    {
+        OnEnemyDeath?.Invoke();
     }
 }

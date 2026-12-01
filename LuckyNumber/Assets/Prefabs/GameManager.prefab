@@ -85,10 +85,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterAbilityManager
   numberOfFaces: 6
   maxHealth: 3
+  actualHealth: 0
   emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
-  timeBetweenAbilities: 0.4
+  secondsBetweenAbilities: 0.3
   defaultCharacterDefaultAbility: {fileID: 11400000, guid: 06572d7a41fa14f4faa7a81286631a8b, type: 2}
-  defaultCharacterStrongerAbility: {fileID: 11400000, guid: b9862b63a0f33af4380bc60f5845d138, type: 2}
   shieldPrefab: {fileID: 9153939985165293414, guid: 75706835c4dc0fb42a4670befd6ae176, type: 3}
 --- !u!114 &4235321157029097459
 MonoBehaviour:
@@ -135,16 +135,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eddf14fda836e8e45b322c82e2c5d580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmuletManager
-  equipedAmulets: []
-  amuletDic:
-  - key: clover
-    value: {fileID: 8867118887833139284, guid: e5a3fc766e83a0b4f93c522bf8b3e40f, type: 3}
-  - key: neko
-    value: {fileID: 8867118887833139284, guid: d0b3c241f34594d4ab3ad8a2afd53d09, type: 3}
-  - key: ladybug
-    value: {fileID: 8867118887833139284, guid: ddfc767d24bb16c4786d31c839787a31, type: 3}
-  - key: horseshoe
-    value: {fileID: 8867118887833139284, guid: 607eb4d9ec2fa0f45a3cf0ab5dcafb96, type: 3}
-  - key: nazar
-    value: {fileID: 8867118887833139284, guid: 3a0ca2726d346a241bc965fee1720c25, type: 3}
-  nekoEquipped: 0
