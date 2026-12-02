@@ -86,6 +86,12 @@ public class CharacterAbilityManager : MonoBehaviour
         } 
     }
 
+    private void Awake()
+    {
+        actualHealth = maxHealth;
+        previewManager = FindAnyObjectByType<PreviewManager>();
+    }
+
     public void RefreshShield()
     {
         if (shieldEquiped > 0 && shieldReference == null)
@@ -150,11 +156,6 @@ public class CharacterAbilityManager : MonoBehaviour
             defaultCharacterDefaultAbility.baseDamage, defaultCharacterDefaultAbility.tilesAffected, defaultCharacterDefaultAbility.attackAnimation, defaultCharacterDefaultAbility.attackDuration);
 
         damageAbilitiesArray.Add(punch);
-    }
-    private void Awake()
-    {
-        actualHealth = maxHealth;
-        previewManager = FindAnyObjectByType<PreviewManager>();
     }
     public void CalculatePreviewDamageAbilities(int luckyNumber, Vector3 playerPosition, Vector3 lookingDirection)
     {
