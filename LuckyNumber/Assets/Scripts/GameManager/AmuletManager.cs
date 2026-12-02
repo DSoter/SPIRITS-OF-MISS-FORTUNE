@@ -38,6 +38,10 @@ public class AmuletManager : MonoBehaviour
     }
     public void ClearAll()
     {
-        equippedAmulets.Clear();
+        foreach (Amulet amulet in equippedAmulets.Values)
+        {
+            amulet.Unequip();
+            equippedAmulets.Remove(amulet.Data);
+        }
     }
 }

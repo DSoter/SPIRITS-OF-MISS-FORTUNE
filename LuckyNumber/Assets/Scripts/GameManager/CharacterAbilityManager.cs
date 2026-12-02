@@ -130,6 +130,7 @@ public class CharacterAbilityManager : MonoBehaviour
     {
         damageAbilitiesArray.Clear();
         InitializeDefaultCharacter();
+        ShieldEquiped = 0;
     }
     public int GetNumberOfFaces()
     {
