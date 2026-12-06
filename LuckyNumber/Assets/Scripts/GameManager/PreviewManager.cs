@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -22,6 +23,9 @@ public class PreviewManager : MonoBehaviour
     }
 
     public TypeTile tipoCasilla { get; set; }
+
+    private bool canPreview;
+    public bool CanPreview { get { return canPreview; } set { canPreview = value; } }
 
     [SerializeField] PoolingManager poolingManager;
     private List<GameObject> previewTilesInstantited = new List<GameObject>();
@@ -107,7 +111,19 @@ public class PreviewManager : MonoBehaviour
         }
         return false;
     }
-    public void PreviewTiles()
+
+    public IEnumerator TimerPreviewTiles()
+    {
+        canPreview = true;
+        yield return new WaitForSeconds(0.1f);
+        if (canPreview)
+        {
+            PreviewTiles();
+        }
+        Debug.Log("Pasa despues de if previe tiles");
+    }
+
+    private void PreviewTiles()
     {
         if (poolingManager == null) {
             poolingManager = FindAnyObjectByType<PoolingManager>();
@@ -138,6 +154,8 @@ public class PreviewManager : MonoBehaviour
             }
         }
     }
+
+
     public void CleanLastPreview()
     {
         if (poolingManager == null) { 
