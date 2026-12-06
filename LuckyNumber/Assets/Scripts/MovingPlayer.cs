@@ -155,6 +155,7 @@ public class MovingPlayer : MonoBehaviour
             luckyNumberManager = FindAnyObjectByType<LuckyNumberManager>();
             previewManager = FindAnyObjectByType<PreviewManager>();
         }
+        previewManager.CanPreview = false;
         previewManager.CleanLastPreview();
         AudioManager.Instance.PlaySound("step");
 

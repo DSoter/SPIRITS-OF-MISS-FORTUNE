@@ -190,7 +190,7 @@ public class CharacterAbilityManager : MonoBehaviour
                 }
             }
         }
-        previewManager.PreviewTiles();
+        StartCoroutine(previewManager.TimerPreviewTiles());
     }
     public IEnumerator ExecuteAbilities(int luckyNumber, Vector3 playerPosition, Vector3 lookingDirection)
     {
