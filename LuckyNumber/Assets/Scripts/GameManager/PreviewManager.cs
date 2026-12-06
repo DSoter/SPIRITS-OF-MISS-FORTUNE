@@ -6,6 +6,8 @@ using UnityEngine;
 
 public class PreviewManager : MonoBehaviour
 {
+    [SerializeField] float PreviewDelaySeconds = 0.1f;
+
     [Serializable]
     public struct TilePreview
     {
@@ -115,7 +117,7 @@ public class PreviewManager : MonoBehaviour
     public IEnumerator TimerPreviewTiles()
     {
         canPreview = true;
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(PreviewDelaySeconds);
         if (canPreview)
         {
             PreviewTiles();
