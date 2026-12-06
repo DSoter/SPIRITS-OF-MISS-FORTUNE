@@ -646,50 +646,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 257365480163869312, guid: b51b8e927abd5a24d9526f5159dd585d, type: 3}
   m_PrefabInstance: {fileID: 644922001}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &766547108
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 766547109}
-  - component: {fileID: 766547110}
-  m_Layer: 0
-  m_Name: SceneController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &766547109
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 766547108}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.56035, y: 3.62308, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &766547110
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 766547108}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e3cfc7ee9f5b8c4da527f5534cf1f77, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IntroController
 --- !u!1 &822779417
 GameObject:
   m_ObjectHideFlags: 0
@@ -784,8 +740,8 @@ MonoBehaviour:
   dialogBox: {fileID: 547470600}
   dialogInfo: {fileID: 11400000, guid: 3d0637d77c8436d41a2db5699cfc4b35, type: 2}
   blockStairs: {fileID: 1866745320}
-  HUD_Relic: {fileID: 0}
-  HUD_Counter: {fileID: 0}
+  HUD_Relic: {fileID: 982689141}
+  HUD_Counter: {fileID: 982689140}
 --- !u!1 &860294106
 GameObject:
   m_ObjectHideFlags: 0
@@ -1116,6 +1072,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 503ae549f401f814db4d65956bd35fa0, type: 3}
+--- !u!114 &982689140 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5120109336269418338, guid: 503ae549f401f814db4d65956bd35fa0, type: 3}
+  m_PrefabInstance: {fileID: 982689139}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &982689141 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5041935161766401536, guid: 503ae549f401f814db4d65956bd35fa0, type: 3}
+  m_PrefabInstance: {fileID: 982689139}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &1118170252
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3518,7 +3496,6 @@ SceneRoots:
   - {fileID: 982689139}
   - {fileID: 860294108}
   - {fileID: 1881179513}
-  - {fileID: 766547109}
   - {fileID: 822779419}
   - {fileID: 9159335594741727730}
   - {fileID: 1866745321}
