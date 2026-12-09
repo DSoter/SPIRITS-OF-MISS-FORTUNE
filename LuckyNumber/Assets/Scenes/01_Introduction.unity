@@ -920,7 +920,7 @@ PrefabInstance:
       objectReference: {fileID: 212591405}
     - target: {fileID: 3990408225567476422, guid: c2fdac99fd5f7444db7a814aec91f93c, type: 3}
       propertyPath: orthographic size
-      value: 6.5
+      value: 5.861111
       objectReference: {fileID: 0}
     - target: {fileID: 4544267670341652397, guid: c2fdac99fd5f7444db7a814aec91f93c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -983,6 +983,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 266707309}
+    - target: {fileID: 5534609173135390347, guid: 503ae549f401f814db4d65956bd35fa0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5980918185814006445, guid: 503ae549f401f814db4d65956bd35fa0, type: 3}
       propertyPath: m_Name
       value: HUD
