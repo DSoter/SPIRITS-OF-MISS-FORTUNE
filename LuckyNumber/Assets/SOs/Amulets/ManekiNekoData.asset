@@ -15,5 +15,7 @@ MonoBehaviour:
   amuletName: Maneki Neko
   icon: {fileID: 21300000, guid: 8e62f48622aa0d54398985ed15d00ca0, type: 3}
   miniIcon: {fileID: 21300000, guid: d2ba40a6ba925ac408ed597845f0bfb5, type: 3}
-  description: 
+  description: 'Gain 50% extra karma.
+
+    A cat that waves its paw atracting wealth and fortune.'
   extraKarmaPercentaje: 50
