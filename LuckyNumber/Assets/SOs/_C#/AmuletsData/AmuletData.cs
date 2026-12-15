@@ -14,6 +14,11 @@ public abstract class AmuletData : ScriptableObject
     {
         get { return icon; }
     }
+    [SerializeField] private Sprite miniIcon;
+    public Sprite MiniIcon
+    {
+        get { return miniIcon; }
+    }
 
 
     [SerializeField] [TextArea] private string description;

@@ -5,8 +5,7 @@ public class NazarEye : Amulet
     private int enemyDeathsCount = 0;
     private bool isShieldActive = false;
     private NazarEyeData eyeData;
-    public override string Info => $"{Data.Name}: \n" +
-        $"Defeat {eyeData.EnemyDeathsBetweenActivation} enemies to create a shield that mitigates {Stacks * eyeData.DamageMitigationPerStack} point of damage. \n" +
+    public override string Info => $"Defeat {eyeData.EnemyDeathsBetweenActivation} enemies to create a shield that mitigates {Stacks * eyeData.DamageMitigationPerStack} point of damage. \n" +
         $"{eyeData.EnemyDeathsBetweenActivation - enemyDeathsCount} enemies left.";
 
     public NazarEye(NazarEyeData data) : base(data)
@@ -29,7 +28,7 @@ public class NazarEye : Amulet
         CharacterAbilityManager.onShieldBreak -= OnShieldBreak;
     }
 
-    private void ManageEnemyDeathCount() 
+    private void ManageEnemyDeathCount()
     {
         if (!isShieldActive)
         {
@@ -45,6 +44,8 @@ public class NazarEye : Amulet
             isShieldActive = true;
             enemyDeathsCount = 0;
         }
+
+        UpdateInfo();
     }
 
     private void OnShieldBreak() 

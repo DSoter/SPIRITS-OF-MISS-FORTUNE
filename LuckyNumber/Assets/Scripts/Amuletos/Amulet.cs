@@ -1,3 +1,5 @@
+using System;
+
 public abstract class Amulet
 {
     public AmuletData Data
@@ -9,7 +11,11 @@ public abstract class Amulet
     protected int stacks = 0;                                 
     public int Stacks { get { return stacks; } }            
 
-    public abstract string Info { get; }                    
+    public abstract string Info { get; }
+
+    public event Action StacksChanged;
+    public event Action Unequipped;
+
 
     public Amulet(AmuletData data)
     {
@@ -20,15 +26,22 @@ public abstract class Amulet
     public virtual void Earn()
     {
         stacks++;
+        StacksChanged?.Invoke();
     }
 
     public virtual void Lose()
     {
         stacks--;
+        StacksChanged?.Invoke();
     }
 
     public virtual void Unequip()
     {
+        Unequipped?.Invoke();
+    }
 
+    protected void UpdateInfo()
+    {
+        StacksChanged?.Invoke();
     }
 }

@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ManekiNekoData
   amuletName: Maneki Neko
   icon: {fileID: 21300000, guid: 8e62f48622aa0d54398985ed15d00ca0, type: 3}
+  miniIcon: {fileID: 21300000, guid: d2ba40a6ba925ac408ed597845f0bfb5, type: 3}
   description: 
   extraKarmaPercentaje: 50
