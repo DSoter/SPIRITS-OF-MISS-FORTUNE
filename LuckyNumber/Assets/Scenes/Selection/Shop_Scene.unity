@@ -1029,7 +1029,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1aebed8d6901b2643b4a9f9d4e511bc1, type: 2}
   options: {fileID: 591400862}
   numberOfOptions: 3
-  itemsPrice: 1
+  itemsPrice: 50
 --- !u!1001 &1721880126
 PrefabInstance:
   m_ObjectHideFlags: 0
