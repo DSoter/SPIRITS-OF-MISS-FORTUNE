@@ -13,6 +13,15 @@ public class MiniAmulet : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     private Amulet amulet;
 
+    private void Awake()
+    {
+        var infoBoxCanvas = infoBox.GetComponent<Canvas>();
+
+        infoBoxCanvas.overrideSorting = true;
+        infoBoxCanvas.sortingLayerName = "UI";
+        infoBoxCanvas.sortingOrder = 20;
+    }
+
     public void Initialize(Amulet amulet)
     {
         this.amulet = amulet;
