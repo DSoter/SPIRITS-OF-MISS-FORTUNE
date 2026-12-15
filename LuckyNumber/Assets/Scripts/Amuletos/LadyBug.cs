@@ -2,8 +2,7 @@ using UnityEngine;
 
 public class LadyBug : Amulet
 {
-    public override string Info => $"{Data.Name}: \n" +
-        $"{Stacks} extra hearts gained.";
+    public override string Info => $"{Stacks} extra hearts gained.";
 
     public LadyBug(LadybugData data) : base(data)
     {

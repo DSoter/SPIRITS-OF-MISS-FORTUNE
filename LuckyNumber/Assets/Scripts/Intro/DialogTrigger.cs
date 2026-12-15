@@ -37,7 +37,6 @@ public class DialogTrigger : MonoBehaviour
                     HUD_Counter.alpha = 1; // Hacer visible numero de contador
                     break;
                 case 12:
-                //case 1:
                     GameManager.Instance.characterAbilityManager.InitializeDefaultCharacter();
                     break;
             }

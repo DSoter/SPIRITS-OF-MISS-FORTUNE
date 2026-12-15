@@ -4,8 +4,7 @@ public class ManekiNeko : Amulet
     private Modifier myModifier;
     private ManekiNekoData nekoData;
 
-    public override string Info => $"{Data.Name}: \n" +
-        $"Gain {Stacks * nekoData.ExtraKarmaPercentaje}% extra karma.";
+    public override string Info => $"Gain {Stacks * nekoData.ExtraKarmaPercentaje}% extra karma.";
 
     public ManekiNeko(ManekiNekoData data) : base(data)
     {

@@ -1,9 +1,12 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class AmuletManager : MonoBehaviour
 {
     Dictionary<AmuletData, Amulet> equippedAmulets = new();
+    public List<Amulet> GetAmulets() => new List<Amulet>(equippedAmulets.Values);
+    public event Action<Amulet> AmuletAdded;   // Solo se lanza con amuletos que no estaban equipados
 
     public void AddAmulet(AmuletData amulet)
     {
@@ -13,7 +16,10 @@ public class AmuletManager : MonoBehaviour
         }
         else                                                        // If the Amulet isn't on the dictionary yet (new), create a new entry.
         {
-            equippedAmulets.Add(amulet, amulet.CreateInstance());
+            Amulet newAmulet = amulet.CreateInstance();
+            equippedAmulets.Add(amulet, newAmulet);
+
+            AmuletAdded?.Invoke(newAmulet);
         }
     }
 
@@ -26,9 +32,8 @@ public class AmuletManager : MonoBehaviour
             if (equippedAmulets[amulet].Stacks <= 0)                // Also, if the stacks reach zero, delete that amulet from the dictionary.
             {
                 Amulet removedAmulet = equippedAmulets[amulet];
-                removedAmulet.Unequip();
-
                 equippedAmulets.Remove(amulet);
+                removedAmulet.Unequip();
             }
         }
         else
@@ -41,7 +46,8 @@ public class AmuletManager : MonoBehaviour
         foreach (Amulet amulet in equippedAmulets.Values)
         {
             amulet.Unequip();
-            equippedAmulets.Remove(amulet.Data);
         }
+
+        equippedAmulets.Clear();
     }
 }

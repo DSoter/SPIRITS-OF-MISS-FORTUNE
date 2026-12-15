@@ -14,4 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LadybugData
   amuletName: Ladybug
   icon: {fileID: 21300000, guid: a92d0ceca32e82c4d8a2965e2c51644e, type: 3}
-  description: 
+  miniIcon: {fileID: -127472528, guid: 93bdc0577a946a1439e70666d304f98b, type: 3}
+  description: 'Gain 1 heart.
+
+    As she stops her flight on your hand, you feel your energy renewed, just like hers. '
+  heartsAmount: 1
