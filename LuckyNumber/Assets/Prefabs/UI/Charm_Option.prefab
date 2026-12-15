@@ -219,8 +219,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra  '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 54c773107451e444baff353f9069b48c, type: 2}
-  m_sharedMaterial: {fileID: 1260715531048141648, guid: 54c773107451e444baff353f9069b48c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a800e15cfb81c904cbcd3cd99e30b5b0, type: 2}
+  m_sharedMaterial: {fileID: -8378366573654979580, guid: a800e15cfb81c904cbcd3cd99e30b5b0, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

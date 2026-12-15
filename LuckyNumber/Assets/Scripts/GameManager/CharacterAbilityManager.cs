@@ -132,11 +132,18 @@ public class CharacterAbilityManager : MonoBehaviour
         onKarmaModified?.Invoke(karma);
     }
 
-    public void ClearAttacks()
+    public void RemoveKarma(int amount)
+    {
+        karma -= amount;
+        onKarmaModified.Invoke(amount);
+    }
+
+    public void Reset()
     {
         damageAbilitiesArray.Clear();
         InitializeDefaultCharacter();
         ShieldEquiped = 0;
+        karma = 0;
     }
     public int GetNumberOfFaces()
     {
