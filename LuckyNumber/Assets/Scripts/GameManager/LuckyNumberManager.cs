@@ -12,11 +12,13 @@ public class LuckyNumberManager : MonoBehaviour
     private int numberOfFaces;
     public static event Action<int> onLuckyNumberModified;
     public int NumberOfFaces {  get { return numberOfFaces; } }
+    private const int InitialFace = 1;
     private int actualFace;
+    public int ActualFace { get { return actualFace; } }
 
     private void Awake()
     {
-        actualFace = 1;
+        ResetCounter();
         if (numberDisplay == null)
         {
             numberDisplay = FindAnyObjectByType<LuckyNumberDisplay>();
@@ -24,6 +26,11 @@ public class LuckyNumberManager : MonoBehaviour
         numberDisplay.ChangeDisplayedNumber(actualFace);
         characterAbilityManager = FindAnyObjectByType<CharacterAbilityManager>();
         numberOfFaces = characterAbilityManager.GetNumberOfFaces();
+    }
+
+    public void ResetCounter()
+    {
+        actualFace = InitialFace;
     }
 
     public IEnumerator UpdateNumber(Transform playerTransform, Vector3 attackDirection) {
