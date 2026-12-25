@@ -15,6 +15,11 @@ public class DialogTrigger : MonoBehaviour
     [SerializeField] private Image HUD_Relic;
     [SerializeField] private TextMeshProUGUI HUD_Counter;
 
+    private void Awake()
+    {
+        HUD_Relic.raycastTarget = false; // El contador oculto no debe reaccionar al raton
+    }
+
     public void StartDialog() 
     {
         Debug.Log("Starting Dialog");
@@ -34,6 +39,7 @@ public class DialogTrigger : MonoBehaviour
             {
                 case 8:
                     HUD_Relic.color = new Color(1,1,1,1); // Hacer visible icono de contador
+                    HUD_Relic.raycastTarget = true;
                     HUD_Counter.alpha = 1; // Hacer visible numero de contador
                     break;
                 case 12:

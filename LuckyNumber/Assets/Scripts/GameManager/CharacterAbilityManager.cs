@@ -41,6 +41,7 @@ public class CharacterAbilityManager : MonoBehaviour
     public static event Action<int> onMaxHealthModified;
     public static event Action<int> onKarmaModified;
     public static event Action onShieldBreak;
+    public event Action AttacksModified;
 
     // Script References
     private PreviewManager previewManager;
@@ -54,6 +55,14 @@ public class CharacterAbilityManager : MonoBehaviour
 
     // Default Attacks
     [SerializeField] BaseDamageAbility defaultCharacterDefaultAbility;
+
+    // Attack Limit
+    [Tooltip("Maximum number of attacks assigned to the same number.")]
+    [SerializeField, Min(1)] private int maxAttacksPerFace = 4;
+    public int MaxAttacksPerFace
+    {
+        get { return maxAttacksPerFace; }
+    }
 
     // Shield Management
     [SerializeField] GameObject shieldPrefab;
@@ -171,12 +180,25 @@ public class CharacterAbilityManager : MonoBehaviour
         actualHealth = 3;
         int[] posibleFacesNormalAttack = { 2, 4, 6 };
 
-        DamageAbility punch = new(defaultCharacterDefaultAbility.abilityName,
-            posibleFacesNormalAttack, defaultCharacterDefaultAbility.attackHitbox,
-            defaultCharacterDefaultAbility.baseDamage, defaultCharacterDefaultAbility.tilesAffected, defaultCharacterDefaultAbility.attackAnimation, defaultCharacterDefaultAbility.attackDuration);
-
-        damageAbilitiesArray.Add(punch);
+        damageAbilitiesArray.Add(new DamageAbility(defaultCharacterDefaultAbility, posibleFacesNormalAttack));
+        AttacksModified?.Invoke();
     }
+
+    public IEnumerable<DamageAbility> GetAttacksForFace(int face)
+    {
+        return damageAbilitiesArray.Where(ability => ability.Face.Contains(face));
+    }
+
+    public bool HasRoomForAttack(int face)
+    {
+        return GetAttacksForFace(face).Count() < maxAttacksPerFace;
+    }
+
+    public List<int> GetFacesWithRoom()
+    {
+        return Enumerable.Range(1, numberOfFaces).Where(HasRoomForAttack).ToList();
+    }
+
     public void CalculatePreviewDamageAbilities(int luckyNumber, Vector3 playerPosition, Vector3 lookingDirection)
     {
         luckyNumber++;
@@ -281,13 +303,16 @@ public class CharacterAbilityManager : MonoBehaviour
     }
     public void AddAttack(BaseDamageAbility ability, int face)
     {
+        if (!HasRoomForAttack(face))
+        {
+            Debug.LogWarning($"{ability.abilityName} was not added: the number {face} already has {maxAttacksPerFace} attacks");
+            return;
+        }
+
         int[] faces = { face };
 
-        DamageAbility newAtk = new(ability.abilityName,
-            faces, ability.attackHitbox,
-            ability.baseDamage, ability.tilesAffected, ability.attackAnimation, ability.attackDuration);
-
-        damageAbilitiesArray.Add(newAtk);
+        damageAbilitiesArray.Add(new DamageAbility(ability, faces));
+        AttacksModified?.Invoke();
     }
 
     public void TakeDamage(int damage)

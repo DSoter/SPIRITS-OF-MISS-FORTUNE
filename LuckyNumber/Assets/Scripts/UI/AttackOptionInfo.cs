@@ -1,11 +1,15 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class AttackOptionInfo : MonoBehaviour, IPointerMoveHandler, ISelectHandler
+public class AttackOptionInfo : MonoBehaviour, IPointerMoveHandler, ISelectHandler, IDeselectHandler
 {
+    public event Action<BaseDamageAbility, int> Selected;
+    public event Action Deselected;
+
     private BaseDamageAbility ability;
     private int face;
 
@@ -44,5 +48,11 @@ public class AttackOptionInfo : MonoBehaviour, IPointerMoveHandler, ISelectHandl
     public void OnSelect(BaseEventData eventData)
     {
         AudioManager.Instance.PlaySound("option_select");
+        Selected?.Invoke(ability, face);
+    }
+
+    public void OnDeselect(BaseEventData eventData)
+    {
+        Deselected?.Invoke();
     }
 }

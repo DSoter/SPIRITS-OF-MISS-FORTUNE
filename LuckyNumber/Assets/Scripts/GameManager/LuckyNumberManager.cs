@@ -10,11 +10,20 @@ public class LuckyNumberManager : MonoBehaviour
     [SerializeField] AmuletManager amuletManager;
     private MovingPlayer playerScriptReference;
     private int numberOfFaces;
-    public static event Action<int> onLuckyNumberModified;
+    public static event Action<int> onLuckyNumberModified;   // An attack is executed with this number
+    public event Action<int> ActualFaceChanged;              // The relic moves on to this number
     public int NumberOfFaces {  get { return numberOfFaces; } }
     private const int InitialFace = 1;
     private int actualFace;
-    public int ActualFace { get { return actualFace; } }
+    public int ActualFace
+    {
+        get { return actualFace; }
+        private set
+        {
+            actualFace = value;
+            ActualFaceChanged?.Invoke(actualFace);
+        }
+    }
 
     private void Awake()
     {
@@ -30,7 +39,7 @@ public class LuckyNumberManager : MonoBehaviour
 
     public void ResetCounter()
     {
-        actualFace = InitialFace;
+        ActualFace = InitialFace;
     }
 
     public IEnumerator UpdateNumber(Transform playerTransform, Vector3 attackDirection) {
@@ -66,7 +75,7 @@ public class LuckyNumberManager : MonoBehaviour
 
 
         characterAbilityManager.CalculatePreviewDamageAbilities(actualFace, playerPosition, attackDirection);
-        actualFace = actualFace % numberOfFaces + 1; // Pasa al siguiente turno
+        ActualFace = actualFace % numberOfFaces + 1; // Pasa al siguiente turno
 
         numberDisplay.ChangeDisplayedNumber(actualFace);
 
@@ -93,7 +102,7 @@ public class LuckyNumberManager : MonoBehaviour
 
         characterAbilityManager.CalculatePreviewDamageAbilities(actualFace, playerPosition, attackDirection);
 
-        actualFace = actualFace % numberOfFaces + 1;
+        ActualFace = actualFace % numberOfFaces + 1;
 
         numberDisplay.ChangeDisplayedNumber(actualFace);
 
