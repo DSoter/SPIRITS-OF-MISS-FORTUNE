@@ -83,8 +83,13 @@ public class CharacterAbilityManager : MonoBehaviour
                     shieldReference = Instantiate(shieldPrefab, movingPlayer.transform);
                 }
             }
-        } 
+        }
     }
+
+    // Testing
+    [Header("Testing")]
+    [Tooltip("Karma the player will have after using the context menu option \"Testing/Set Karma\".")]
+    [SerializeField, Min(0)] private int testingKarma = 100;
 
     private void Awake()
     {
@@ -136,6 +141,14 @@ public class CharacterAbilityManager : MonoBehaviour
     {
         karma -= amount;
         onKarmaModified.Invoke(amount);
+    }
+
+    [ContextMenu("Testing/Set Karma")]
+    void SetTestingKarma()
+    {
+        karma = testingKarma;                                                                   // Set the exact amount, ignoring the karma modifiers
+
+        onKarmaModified?.Invoke(karma);
     }
 
     public void Reset()
