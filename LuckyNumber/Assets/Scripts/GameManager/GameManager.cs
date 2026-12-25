@@ -25,6 +25,7 @@ public class GameManager : Singleton<GameManager>
     {
         characterAbilityManager.Reset();
         amuletManager.ClearAll();
+        luckyNumberManager.ResetCounter();
     }
 
 }
