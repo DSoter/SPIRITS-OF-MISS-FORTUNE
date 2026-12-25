@@ -140,7 +140,7 @@ public class CharacterAbilityManager : MonoBehaviour
     public void RemoveKarma(int amount)
     {
         karma -= amount;
-        onKarmaModified.Invoke(amount);
+        onKarmaModified?.Invoke(karma);
     }
 
     [ContextMenu("Testing/Set Karma")]
