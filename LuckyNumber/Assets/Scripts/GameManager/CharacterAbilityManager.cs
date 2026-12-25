@@ -56,6 +56,14 @@ public class CharacterAbilityManager : MonoBehaviour
     // Default Attacks
     [SerializeField] BaseDamageAbility defaultCharacterDefaultAbility;
 
+    // Attack Limit
+    [Tooltip("Maximum number of attacks assigned to the same number.")]
+    [SerializeField, Min(1)] private int maxAttacksPerFace = 4;
+    public int MaxAttacksPerFace
+    {
+        get { return maxAttacksPerFace; }
+    }
+
     // Shield Management
     [SerializeField] GameObject shieldPrefab;
     private GameObject shieldReference;
@@ -181,6 +189,16 @@ public class CharacterAbilityManager : MonoBehaviour
         return damageAbilitiesArray.Where(ability => ability.Face.Contains(face));
     }
 
+    public bool HasRoomForAttack(int face)
+    {
+        return GetAttacksForFace(face).Count() < maxAttacksPerFace;
+    }
+
+    public List<int> GetFacesWithRoom()
+    {
+        return Enumerable.Range(1, numberOfFaces).Where(HasRoomForAttack).ToList();
+    }
+
     public void CalculatePreviewDamageAbilities(int luckyNumber, Vector3 playerPosition, Vector3 lookingDirection)
     {
         luckyNumber++;
@@ -285,6 +303,12 @@ public class CharacterAbilityManager : MonoBehaviour
     }
     public void AddAttack(BaseDamageAbility ability, int face)
     {
+        if (!HasRoomForAttack(face))
+        {
+            Debug.LogWarning($"{ability.abilityName} was not added: the number {face} already has {maxAttacksPerFace} attacks");
+            return;
+        }
+
         int[] faces = { face };
 
         damageAbilitiesArray.Add(new DamageAbility(ability, faces));

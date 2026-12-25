@@ -1,76 +1,98 @@
+using System;
 using System.Collections.Generic;
-using DG.Tweening;
 using UnityEngine;
-using UnityEngine.UI;
 
-// Bar that unfolds while its hover areas are pointed at and shows the attacks of each number
+// Row of slots with the damage map of each number. The slots unfold from the position of this object
 public class AttackBar : MonoBehaviour
 {
+    public event Action<AttackBarSlot> SlotHoverChanged;
+
     [SerializeField] private AttackBarSlot slotPrefab;
-    [SerializeField] private RectTransform window;       // Masked area whose width unfolds
-    [SerializeField] private RectTransform content;      // Parent of the slots
-    [SerializeField] private HoverTrigger[] hoverAreas;
-    [SerializeField, Min(0f)] private float unfoldDuration = 0.2f;
+    [SerializeField] private bool highlightsCurrentFace = true;
+    [SerializeField] private AttackBarMotion motion;
 
     private readonly List<AttackBarSlot> slots = new();
 
     private CharacterAbilityManager abilityManager;
     private LuckyNumberManager numberManager;
+    private bool isOpen;
 
-    private void OnEnable()
+    // Area, relative to this object, that the unfolded bar takes up
+    public Rect UnfoldedArea => new(
+        motion.Start,
+        slotPrefab.Bottom,
+        slots.Count * motion.Spacing,
+        slotPrefab.Top - slotPrefab.Bottom);
+
+    private void Awake()
     {
         abilityManager = GameManager.Instance.characterAbilityManager;
         numberManager = GameManager.Instance.luckyNumberManager;
 
+        for (int face = 1; face <= abilityManager.GetNumberOfFaces(); face++)
+        {
+            AttackBarSlot slot = Instantiate(slotPrefab, transform);
+            slot.transform.SetAsFirstSibling();             // Each slot comes out from behind the previous one
+            slot.Initialize(face, motion);
+            slot.HoverChanged += OnSlotHoverChanged;
+            slots.Add(slot);
+        }
+    }
+
+    private void OnEnable()
+    {
         abilityManager.AttacksModified += ShowAttacks;
         numberManager.ActualFaceChanged += HighlightFace;
 
-        foreach (HoverTrigger area in hoverAreas)
-            area.HoverChanged += UpdateVisibility;
+        ShowAttacks();
+        HighlightFace(numberManager.ActualFace);
     }
 
     private void OnDisable()
     {
         abilityManager.AttacksModified -= ShowAttacks;
         numberManager.ActualFaceChanged -= HighlightFace;
-
-        foreach (HoverTrigger area in hoverAreas)
-            area.HoverChanged -= UpdateVisibility;
     }
 
-    private void Start()
+    public void Unfold()
     {
-        for (int face = 1; face <= abilityManager.GetNumberOfFaces(); face++)
-        {
-            AttackBarSlot slot = Instantiate(slotPrefab, content);
-            slot.Initialize(face);
-            slots.Add(slot);
-        }
+        if (isOpen) return;
 
-        ShowAttacks();
-        HighlightFace(numberManager.ActualFace);
+        isOpen = true;
+        slots.ForEach(slot => slot.Unfold());
+    }
+
+    public void Fold()
+    {
+        if (!isOpen) return;
+
+        isOpen = false;
+        slots.ForEach(slot => slot.Fold());
+    }
+
+    // Shows, highlighted, the result of adding the attack to the number
+    public void ShowPreview(BaseDamageAbility ability, int face)
+    {
+        ClearPreview();
+        slots.Find(slot => slot.Face == face).ShowPreview(ability);
+    }
+
+    public void ClearPreview()
+    {
+        slots.ForEach(slot => slot.ClearPreview());
     }
 
     private void ShowAttacks()
     {
-        foreach (AttackBarSlot slot in slots)
-            slot.ShowAttacks(abilityManager.GetAttacksForFace(slot.Face));
+        slots.ForEach(slot => slot.ShowAttacks(abilityManager.GetAttacksForFace(slot.Face)));
     }
 
     private void HighlightFace(int face)
     {
-        foreach (AttackBarSlot slot in slots)
-            slot.SetCurrent(slot.Face == face);
+        if (!highlightsCurrentFace) return;
+
+        slots.ForEach(slot => slot.SetCurrent(slot.Face == face));
     }
 
-    private void UpdateVisibility()
-    {
-        bool isOpen = System.Array.Exists(hoverAreas, area => area.IsHovered);
-        float width = isOpen ? LayoutUtility.GetPreferredWidth(content) : 0f;
-
-        window.DOKill();
-        window.DOSizeDelta(new Vector2(width, window.sizeDelta.y), unfoldDuration)
-            .SetUpdate(true)            // The altar and the shop stop the time scale
-            .SetLink(gameObject);
-    }
+    private void OnSlotHoverChanged(AttackBarSlot slot) => SlotHoverChanged?.Invoke(slot);
 }

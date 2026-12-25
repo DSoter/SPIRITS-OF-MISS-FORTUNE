@@ -2,26 +2,19 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// One attack inside a slot of the attack bar
+// One attack inside the details of a number
 public class AttackBarCell : MonoBehaviour
 {
-    [SerializeField] private Image frame;
     [SerializeField] private Image icon;
     [SerializeField] private TextMeshProUGUI damage;
     [SerializeField] private TextMeshProUGUI count;
 
-    public void Initialize(DamageAbility ability, int copies)
+    public void Show(DamageAbility attack, int copies)
     {
-        icon.sprite = ability.Icon;
-        icon.enabled = ability.Icon != null;
-        damage.text = $"{ability.damage}";
-
+        icon.sprite = attack.Icon;
+        icon.enabled = attack.Icon != null;
+        damage.text = $"{attack.damage}";
         count.text = $"x{copies}";
         count.gameObject.SetActive(copies > 1);
-    }
-
-    public void SetFrameColor(Color color)
-    {
-        frame.color = color;
     }
 }
