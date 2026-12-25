@@ -9,13 +9,15 @@ public class DamageAbility : Ability
     public BaseDamageAbility.TileAffected[] tilesAffected { get; set; }
     public GameObject attackAnimation { get; set; } //si esto es none no rotará, si se añade algo si rotará
     public float attackDuration {  get; set; }
-    public DamageAbility(string abilityName, int[] faces, GameObject attackHitbox, int damage, BaseDamageAbility.TileAffected[] tilesAffected, GameObject attackAnimation, float attackDuration) : base(abilityName, faces, Ability.Type.Damage)
+    public Sprite Icon { get; }
+    public DamageAbility(BaseDamageAbility data, int[] faces) : base(data.abilityName, faces, Ability.Type.Damage)
     {
-        this.damage = damage;
-        this.attackHitbox = attackHitbox;
-        this.tilesAffected = tilesAffected;// (1.0, 0.0, 0.0) seria en la casilla que mira, -1, 0, 0 en la de detras, 
-        this.attackAnimation = attackAnimation;
-        this.attackDuration = attackDuration;
+        this.damage = data.baseDamage;
+        this.attackHitbox = data.attackHitbox;
+        this.tilesAffected = data.tilesAffected;// (1.0, 0.0, 0.0) seria en la casilla que mira, -1, 0, 0 en la de detras, 
+        this.attackAnimation = data.attackAnimation;
+        this.attackDuration = data.attackDuration;
+        this.Icon = data.Icon;
         //1.0, -1, 0; 1, 0 , 0; 1, 1, 1, da tres casillas generando una linea que ocupa diagonal del jugador, casilla enfrente, diagonal del jugador.
     }
 

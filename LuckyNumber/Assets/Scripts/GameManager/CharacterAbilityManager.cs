@@ -41,6 +41,7 @@ public class CharacterAbilityManager : MonoBehaviour
     public static event Action<int> onMaxHealthModified;
     public static event Action<int> onKarmaModified;
     public static event Action onShieldBreak;
+    public event Action AttacksModified;
 
     // Script References
     private PreviewManager previewManager;
@@ -171,12 +172,15 @@ public class CharacterAbilityManager : MonoBehaviour
         actualHealth = 3;
         int[] posibleFacesNormalAttack = { 2, 4, 6 };
 
-        DamageAbility punch = new(defaultCharacterDefaultAbility.abilityName,
-            posibleFacesNormalAttack, defaultCharacterDefaultAbility.attackHitbox,
-            defaultCharacterDefaultAbility.baseDamage, defaultCharacterDefaultAbility.tilesAffected, defaultCharacterDefaultAbility.attackAnimation, defaultCharacterDefaultAbility.attackDuration);
-
-        damageAbilitiesArray.Add(punch);
+        damageAbilitiesArray.Add(new DamageAbility(defaultCharacterDefaultAbility, posibleFacesNormalAttack));
+        AttacksModified?.Invoke();
     }
+
+    public IEnumerable<DamageAbility> GetAttacksForFace(int face)
+    {
+        return damageAbilitiesArray.Where(ability => ability.Face.Contains(face));
+    }
+
     public void CalculatePreviewDamageAbilities(int luckyNumber, Vector3 playerPosition, Vector3 lookingDirection)
     {
         luckyNumber++;
@@ -283,11 +287,8 @@ public class CharacterAbilityManager : MonoBehaviour
     {
         int[] faces = { face };
 
-        DamageAbility newAtk = new(ability.abilityName,
-            faces, ability.attackHitbox,
-            ability.baseDamage, ability.tilesAffected, ability.attackAnimation, ability.attackDuration);
-
-        damageAbilitiesArray.Add(newAtk);
+        damageAbilitiesArray.Add(new DamageAbility(ability, faces));
+        AttacksModified?.Invoke();
     }
 
     public void TakeDamage(int damage)
