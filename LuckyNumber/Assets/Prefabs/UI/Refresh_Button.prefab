@@ -150,6 +150,7 @@ GameObject:
   - component: {fileID: 677052926689102245}
   - component: {fileID: 7284039758391704779}
   - component: {fileID: 8792454599803293787}
+  - component: {fileID: 8656065222119011505}
   m_Layer: 5
   m_Name: Refresh_Button
   m_TagString: Untagged
@@ -274,13 +275,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RefreshButton
   button: {fileID: 7284039758391704779}
+  karmaPrice: {fileID: 8656065222119011505}
+  initialPrice: 15
+  priceIncrease: 15
+--- !u!114 &8656065222119011505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2740806124022586125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3c6d2bf01038a74ea66349346f3f5f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KarmaPrice
+  button: {fileID: 7284039758391704779}
   priceText: {fileID: 3626086944664552728}
   contents:
   - {fileID: 9151412033650709053}
-  - {fileID: 4060121548919538686}
   - {fileID: 3626086944664552728}
-  initialPrice: 15
-  priceIncrease: 15
+  - {fileID: 4060121548919538686}
 --- !u!1 &3154322180218466179
 GameObject:
   m_ObjectHideFlags: 0
