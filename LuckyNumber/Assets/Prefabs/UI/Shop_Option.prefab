@@ -599,6 +599,7 @@ GameObject:
   - component: {fileID: 2810698938057706199}
   - component: {fileID: 300800691589072536}
   - component: {fileID: 7995553152622956825}
+  - component: {fileID: 2725067216050848283}
   m_Layer: 5
   m_Name: Shop_Option
   m_TagString: Untagged
@@ -693,7 +694,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_DisabledColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -785,7 +786,29 @@ MonoBehaviour:
   _optionName: {fileID: 9218573875472562926}
   _optionDescription: {fileID: 1048096019515509774}
   _icon: {fileID: 8197811839515054388}
-  _priceText: {fileID: 9135611102485227982}
+  _karmaPrice: {fileID: 2725067216050848283}
+--- !u!114 &2725067216050848283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5464721477636001847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3c6d2bf01038a74ea66349346f3f5f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KarmaPrice
+  button: {fileID: 178546317727177349}
+  priceText: {fileID: 9135611102485227982}
+  contents:
+  - {fileID: 5305606851434115528}
+  - {fileID: 9218573875472562926}
+  - {fileID: 6419958876790963207}
+  - {fileID: 8197811839515054388}
+  - {fileID: 1048096019515509774}
+  - {fileID: 8371200398673196364}
+  - {fileID: 9135611102485227982}
 --- !u!1 &6960064958540315455
 GameObject:
   m_ObjectHideFlags: 0

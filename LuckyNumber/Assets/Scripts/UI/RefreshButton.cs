@@ -1,5 +1,4 @@
 using System;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,9 +6,7 @@ using UnityEngine.UI;
 public class RefreshButton : MonoBehaviour
 {
     [SerializeField] private Button button;
-    [SerializeField] private TextMeshProUGUI priceText;
-    [Tooltip("Graphics inside the button, darkened with it while it can't be paid.")]
-    [SerializeField] private Graphic[] contents;
+    [SerializeField] private KarmaPrice karmaPrice;
 
     [Header("Price")]
     [SerializeField, Min(0)] private int initialPrice = 15;
@@ -18,54 +15,28 @@ public class RefreshButton : MonoBehaviour
 
     public event Action Refreshed;
 
-    private int price;
-
-    private void Awake()
-    {
-        price = initialPrice;
-    }
-
     private void OnEnable()
     {
         button.onClick.AddListener(Use);
-        CharacterAbilityManager.onKarmaModified += UpdateView;
     }
 
     private void OnDisable()
     {
         button.onClick.RemoveListener(Use);
-        CharacterAbilityManager.onKarmaModified -= UpdateView;
     }
 
     private void Start()
     {
-        UpdateView(GameManager.Instance.characterAbilityManager.Karma);
+        karmaPrice.SetPrice(initialPrice);
     }
 
     private void Use()
     {
-        CharacterAbilityManager character = GameManager.Instance.characterAbilityManager;
-        if (character.Karma < price) return;
+        if (!karmaPrice.TryPay()) return;
 
-        int paidPrice = price;
-        price += priceIncrease;                 // Before paying, because the payment updates the view
-        character.RemoveKarma(paidPrice);
+        karmaPrice.SetPrice(karmaPrice.Price + priceIncrease);
 
         AudioManager.Instance.PlaySound("option_choose");
         Refreshed?.Invoke();
-    }
-
-    private void UpdateView(int karma)
-    {
-        bool isAffordable = karma >= price;
-
-        priceText.text = price.ToString();
-        button.interactable = isAffordable;
-
-        Color tint = isAffordable ? button.colors.normalColor : button.colors.disabledColor;
-        foreach (Graphic graphic in contents)
-        {
-            graphic.CrossFadeColor(tint, 0f, true, true);
-        }
     }
 }
