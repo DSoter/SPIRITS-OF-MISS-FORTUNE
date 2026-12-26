@@ -742,6 +742,7 @@ MonoBehaviour:
   blockStairs: {fileID: 1866745320}
   HUD_Relic: {fileID: 982689141}
   HUD_Counter: {fileID: 982689140}
+  attackBarOpener: {fileID: 982689142}
 --- !u!1 &860294106
 GameObject:
   m_ObjectHideFlags: 0
@@ -1186,6 +1187,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &982689142 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8947874386485221550, guid: 503ae549f401f814db4d65956bd35fa0, type: 3}
+  m_PrefabInstance: {fileID: 982689139}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aef50a04c75f0eb4a943dad3790096fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackBarHover
 --- !u!1001 &1118170252
 PrefabInstance:
   m_ObjectHideFlags: 0
