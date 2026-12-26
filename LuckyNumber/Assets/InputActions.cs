@@ -264,7 +264,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
             ""id"": ""688c263f-9e87-46d7-8525-8bbc1cc4fc36"",
             ""actions"": [
                 {
-                    ""name"": ""New action"",
+                    ""name"": ""ToggleAttackBar"",
                     ""type"": ""Button"",
                     ""id"": ""a5c814dd-1942-45ad-89a6-378b49111513"",
                     ""expectedControlType"": """",
@@ -278,11 +278,11 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""4302e6b6-5d35-45df-8a9e-ab01b7a59ac9"",
-                    ""path"": """",
+                    ""path"": ""<Keyboard>/f"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""New action"",
+                    ""action"": ""ToggleAttackBar"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -297,7 +297,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         m_Player_Attack = m_Player.FindAction("Attack", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
-        m_UI_Newaction = m_UI.FindAction("New action", throwIfNotFound: true);
+        m_UI_ToggleAttackBar = m_UI.FindAction("ToggleAttackBar", throwIfNotFound: true);
     }
 
     ~@InputActions()
@@ -486,7 +486,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
     // UI
     private readonly InputActionMap m_UI;
     private List<IUIActions> m_UIActionsCallbackInterfaces = new List<IUIActions>();
-    private readonly InputAction m_UI_Newaction;
+    private readonly InputAction m_UI_ToggleAttackBar;
     /// <summary>
     /// Provides access to input actions defined in input action map "UI".
     /// </summary>
@@ -499,9 +499,9 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// </summary>
         public UIActions(@InputActions wrapper) { m_Wrapper = wrapper; }
         /// <summary>
-        /// Provides access to the underlying input action "UI/Newaction".
+        /// Provides access to the underlying input action "UI/ToggleAttackBar".
         /// </summary>
-        public InputAction @Newaction => m_Wrapper.m_UI_Newaction;
+        public InputAction @ToggleAttackBar => m_Wrapper.m_UI_ToggleAttackBar;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -528,9 +528,9 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_UIActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_UIActionsCallbackInterfaces.Add(instance);
-            @Newaction.started += instance.OnNewaction;
-            @Newaction.performed += instance.OnNewaction;
-            @Newaction.canceled += instance.OnNewaction;
+            @ToggleAttackBar.started += instance.OnToggleAttackBar;
+            @ToggleAttackBar.performed += instance.OnToggleAttackBar;
+            @ToggleAttackBar.canceled += instance.OnToggleAttackBar;
         }
 
         /// <summary>
@@ -542,9 +542,9 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UIActions" />
         private void UnregisterCallbacks(IUIActions instance)
         {
-            @Newaction.started -= instance.OnNewaction;
-            @Newaction.performed -= instance.OnNewaction;
-            @Newaction.canceled -= instance.OnNewaction;
+            @ToggleAttackBar.started -= instance.OnToggleAttackBar;
+            @ToggleAttackBar.performed -= instance.OnToggleAttackBar;
+            @ToggleAttackBar.canceled -= instance.OnToggleAttackBar;
         }
 
         /// <summary>
@@ -608,11 +608,11 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
     public interface IUIActions
     {
         /// <summary>
-        /// Method invoked when associated input action "New action" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "ToggleAttackBar" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnNewaction(InputAction.CallbackContext context);
+        void OnToggleAttackBar(InputAction.CallbackContext context);
     }
 }
