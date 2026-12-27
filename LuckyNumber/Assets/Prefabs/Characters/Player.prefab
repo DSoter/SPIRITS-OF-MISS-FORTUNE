@@ -253,6 +253,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlayer
   isMoving: 0
   moveTime: 0.3
+  turnTime: 0.3
   luckyNumberManager: {fileID: 0}
 --- !u!58 &665522503335165464
 CircleCollider2D:

@@ -40,6 +40,8 @@ public class MovingPlayer : MonoBehaviour
     private bool actionAllowed;  //set to true whenever we want to process actions from the input buffer, set to false when an action has to wait in the buffer
 
     [SerializeField] float moveTime;
+    [Tooltip("Seconds the rest of the turn waits after the player turns on the same tile.")]
+    [SerializeField, Min(0f)] private float turnTime = 0.3f;
 
     //LuckyNumberManager
     [SerializeField] LuckyNumberManager luckyNumberManager;
@@ -164,7 +166,7 @@ public class MovingPlayer : MonoBehaviour
         }
         else if (canTurn && (Vector3)lookingDirection != AttackDirection)
         {
-            Turn(lookingDirection);
+            StartCoroutine(TurnPlayerAndWait());
         }
     }
     private bool IsBlocked(Vector3 direction)
@@ -172,26 +174,31 @@ public class MovingPlayer : MonoBehaviour
         RaycastHit2D hit = Physics2D.Raycast(transform.position + direction * 0.9f, direction, 0.2f);
         return hit.collider != null && (hit.collider.CompareTag("Wall") || hit.collider.CompareTag("Enemy"));
     }
-    private void Turn(Vector3 direction)
-    {
-        FindMissingManagers();
-        ClearPreview();
-        AttackDirection = direction;
-        StartCoroutine(luckyNumberManager.UpdateNumberWithoutAttack(transform, AttackDirection));
-    }
     private IEnumerator MovePlayerAndWait()
+    {
+        FaceLookingDirection();
+        AudioManager.Instance.PlaySound("step");
+        transform.DOMove(transform.position + AttackDirection, moveTime);
+        yield return WaitAndSpendTurn(moveTime);
+    }
+    private IEnumerator TurnPlayerAndWait()
+    {
+        FaceLookingDirection();
+        yield return WaitAndSpendTurn(turnTime);
+    }
+    private void FaceLookingDirection()
     {
         isMoving = true;
         FindMissingManagers();
         ClearPreview();
-        AudioManager.Instance.PlaySound("step");
-
         AttackDirection = lookingDirection;
-        transform.DOMove(transform.position + AttackDirection, moveTime);
-        yield return new WaitForSeconds(moveTime);
+    }
+    private IEnumerator WaitAndSpendTurn(float delay)
+    {
+        yield return new WaitForSeconds(delay);
 
         FindMissingManagers();
-        StartCoroutine(luckyNumberManager.UpdateNumberWithoutAttack(transform, AttackDirection));
+        yield return luckyNumberManager.UpdateNumberWithoutAttack(transform, AttackDirection);
     }
     private void ClearPreview()
     {
