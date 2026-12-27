@@ -10,6 +10,9 @@ public class GameManager : Singleton<GameManager>
 
     [HideInInspector] public AmuletManager amuletManager;
 
+    // While it is true the player can neither act nor take damage
+    public bool IsInTransition { get; private set; }
+
     public override void Awake()
     {
         base.Awake();
@@ -21,6 +24,18 @@ public class GameManager : Singleton<GameManager>
         previewManager = GetComponent<PreviewManager>();
         amuletManager = GetComponent<AmuletManager>();
     }
+
+    // It lasts until a level is fully revealed, so it also covers the change of scene
+    public void BeginTransition()
+    {
+        IsInTransition = true;
+    }
+
+    public void EndTransition()
+    {
+        IsInTransition = false;
+    }
+
     public void ResetProgress()
     {
         characterAbilityManager.Reset();

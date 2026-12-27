@@ -8,6 +8,7 @@ public class SceneController : MonoBehaviour
 
     void Start()
     {
+        GameManager.Instance.BeginTransition();
         GameManager.Instance.previewManager.CleanLastPreview(); // Limpiar los previews de la escena anterior
         StartCoroutine(OnStartCoroutine());
     }
@@ -15,17 +16,19 @@ public class SceneController : MonoBehaviour
     private IEnumerator OnStartCoroutine()
     {
         yield return new WaitForSeconds(1f);
-        transition.ToggleState();
+        yield return transition.ToggleStateAndWait();
+
+        GameManager.Instance.EndTransition();
     }
 
     public void ExitScene(int sceneId)
     {
+        GameManager.Instance.BeginTransition();
         StartCoroutine(OnExitCoroutine(sceneId));
     }
 
     private IEnumerator OnExitCoroutine(int sceneId) 
     {
-        // COMPLETAR: BLOQUEAR MOVIMIENTO DEL JUGADOR
         transition.ToggleState();
         yield return new WaitForSeconds(1f);
 

@@ -306,6 +306,8 @@ public class CharacterAbilityManager : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (GameManager.Instance.IsInTransition) { return; }
+
         AudioManager.Instance.PlaySound("hurt");
 
         if(ShieldEquiped > 0)
@@ -323,6 +325,7 @@ public class CharacterAbilityManager : MonoBehaviour
             {
                 movingPlayer = FindAnyObjectByType<MovingPlayer>();
             }
+            GameManager.Instance.BeginTransition();
             SceneManager.LoadSceneAsync(8);
         }
     }
