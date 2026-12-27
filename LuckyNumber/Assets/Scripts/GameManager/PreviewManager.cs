@@ -103,17 +103,6 @@ public class PreviewManager : MonoBehaviour
         }
     }
 
-    public bool WillAttack() { 
-        foreach (var tile in tilesPreviewed)
-        {
-            if(tile.typeTile == TypeTile.PlayerAttack)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
     public IEnumerator TimerPreviewTiles()
     {
         canPreview = true;
