@@ -32,6 +32,8 @@ public class EnemiesManager : MonoBehaviour
         Debug.Log("Dentro de enemies actions");
         foreach (Enemy enemy in enemiesReferences)
         {
+            if (GameManager.Instance.IsInTransition) { yield break; }   // The rest of the turn is lost with the level
+
             if (playerReference == null) { playerReference = FindAnyObjectByType<MovingPlayer>(); }
             if (enemy != null)
             {

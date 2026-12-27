@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,6 +22,14 @@ public class TransitionController : MonoBehaviour
     public void ToggleState()
     {
         _animator.SetTrigger("Toggle");
+    }
+
+    public IEnumerator ToggleStateAndWait()
+    {
+        ToggleState();
+        yield return null;      // The animator starts the transition on its next update
+
+        while (IsInTransition) { yield return null; }
     }
 
 }

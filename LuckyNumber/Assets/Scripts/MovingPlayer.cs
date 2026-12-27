@@ -67,6 +67,8 @@ public class MovingPlayer : MonoBehaviour
     }
     private void Update()
     {
+        if (GameManager.Instance.IsInTransition) { return; }
+
         if (!isMoving && m_player.Attack.WasPerformedThisFrame())
         {
             TryToAttackOrWait();
