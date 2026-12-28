@@ -178,7 +178,7 @@
             "id": "688c263f-9e87-46d7-8525-8bbc1cc4fc36",
             "actions": [
                 {
-                    "name": "New action",
+                    "name": "ToggleAttackBar",
                     "type": "Button",
                     "id": "a5c814dd-1942-45ad-89a6-378b49111513",
                     "expectedControlType": "",
@@ -192,11 +192,11 @@
                 {
                     "name": "",
                     "id": "4302e6b6-5d35-45df-8a9e-ab01b7a59ac9",
-                    "path": "",
+                    "path": "<Keyboard>/f",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "New action",
+                    "action": "ToggleAttackBar",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

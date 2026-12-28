@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class ShopOptionInfo : MonoBehaviour, IPointerMoveHandler, ISelectHandler
@@ -12,8 +11,7 @@ public class ShopOptionInfo : MonoBehaviour, IPointerMoveHandler, ISelectHandler
     [SerializeField] private TextMeshProUGUI _optionName;
     [SerializeField] private TextMeshProUGUI _optionDescription;
     [SerializeField] private Image _icon;
-    [SerializeField] private TextMeshProUGUI _priceText;
-    private int _price;
+    [SerializeField] private KarmaPrice _karmaPrice;
 
     public void Initialize(AmuletData amuletData, int price)
     {
@@ -23,28 +21,22 @@ public class ShopOptionInfo : MonoBehaviour, IPointerMoveHandler, ISelectHandler
         _optionDescription.text = amuletData.Description;
         _icon.sprite = amuletData.Icon;
 
-        _price = price;
-        _priceText.text = $"{price}";
+        _karmaPrice.SetPrice(price);
     }
 
     public void Choose()
     {
-        if(GameManager.Instance.characterAbilityManager.Karma >= _price)            // If player has enough money
-        {
-            GameManager.Instance.characterAbilityManager.RemoveKarma(_price);       // Remove the price from the total karma
+        if (!_karmaPrice.TryPay()) return;
 
-            AudioManager.Instance.PlaySound("option_choose");
-            GameManager.Instance.amuletManager.AddAmulet(amuletData);               // Add the new amulet to the manager
-            Destroy(gameObject);
-        }
-        else
-        {
-            // COMPLETE: Play Error Sound
-        }
+        AudioManager.Instance.PlaySound("option_choose");
+        GameManager.Instance.amuletManager.AddAmulet(amuletData);               // Add the new amulet to the manager
+        Destroy(gameObject);
     }
 
     public void OnPointerMove(PointerEventData eventData)
     {
+        if (!_karmaPrice.IsAffordable) return;                                  // A disabled card can't be selected
+
         EventSystem.current.SetSelectedGameObject(gameObject);
     }
     public void OnSelect(BaseEventData eventData)

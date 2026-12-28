@@ -59,6 +59,7 @@ public class EnemiesManager : MonoBehaviour
 
         foreach (Enemy enemy in turnOrder)
         {
+            if (GameManager.Instance.IsInTransition) { yield break; }   // The rest of the turn is lost with the level
             if (enemy == null) { continue; }
 
             enemy.HasAttacked = false;
@@ -83,6 +84,7 @@ public class EnemiesManager : MonoBehaviour
         }
 
         if (attackEnd > Time.time) { yield return new WaitForSeconds(attackEnd - Time.time); }
+        if (GameManager.Instance.IsInTransition) { yield break; }   // An attack may have started the transition
 
         // Fase 2: todos los movimientos a la vez
         MovementAllowed = true;

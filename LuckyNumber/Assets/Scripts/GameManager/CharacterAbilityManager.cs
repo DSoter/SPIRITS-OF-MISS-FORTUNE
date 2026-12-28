@@ -236,25 +236,14 @@ public class CharacterAbilityManager : MonoBehaviour
     }
     public IEnumerator ExecuteAbilities(int luckyNumber, Vector3 playerPosition, Vector3 lookingDirection)
     {
-        foreach (var ability in damageAbilitiesArray)
+        // Iterate over a copy: an attack can be added while these are being executed
+        foreach (DamageAbility ability in GetAttacksForFace(luckyNumber).ToList())
         {
-            if (ability == null)
-            {
-                Debug.Log("Es nulo");
-            }
-            else
-            {
-                int[] Cara = ability.Face;
-                if (ability.Face.Contains(luckyNumber))
-                {
-                    AudioManager.Instance.PlaySound("player_attack");
+            AudioManager.Instance.PlaySound("player_attack");
 
-                    int realDamage = ability.damage;
-                    ExecuteDamageAbility(ability, playerPosition, lookingDirection, realDamage);
-                    Debug.Log($"Habiliad {ability.AbilityName} lanzada");
-                    yield return new WaitForSeconds(secondsBetweenAbilities);
-                }
-            }
+            ExecuteDamageAbility(ability, playerPosition, lookingDirection, ability.damage);
+            Debug.Log($"Habiliad {ability.AbilityName} lanzada");
+            yield return new WaitForSeconds(secondsBetweenAbilities);
         }
     }
 
@@ -317,6 +306,8 @@ public class CharacterAbilityManager : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (GameManager.Instance.IsInTransition) { return; }
+
         AudioManager.Instance.PlaySound("hurt");
 
         if(ShieldEquiped > 0)
@@ -334,6 +325,7 @@ public class CharacterAbilityManager : MonoBehaviour
             {
                 movingPlayer = FindAnyObjectByType<MovingPlayer>();
             }
+            GameManager.Instance.BeginTransition();
             SceneManager.LoadSceneAsync(8);
         }
     }

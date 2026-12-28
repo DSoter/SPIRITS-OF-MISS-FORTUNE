@@ -14,10 +14,11 @@ public class DialogTrigger : MonoBehaviour
     [SerializeField] private GameObject blockStairs;
     [SerializeField] private Image HUD_Relic;
     [SerializeField] private TextMeshProUGUI HUD_Counter;
+    [SerializeField] private AttackBarOpener attackBarOpener;
 
     private void Awake()
     {
-        HUD_Relic.raycastTarget = false; // El contador oculto no debe reaccionar al raton
+        attackBarOpener.enabled = false; // La barra de ataques no se puede abrir mientras el contador esta oculto
     }
 
     public void StartDialog() 
@@ -39,7 +40,7 @@ public class DialogTrigger : MonoBehaviour
             {
                 case 8:
                     HUD_Relic.color = new Color(1,1,1,1); // Hacer visible icono de contador
-                    HUD_Relic.raycastTarget = true;
+                    attackBarOpener.enabled = true;
                     HUD_Counter.alpha = 1; // Hacer visible numero de contador
                     break;
                 case 12:

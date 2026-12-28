@@ -1,7 +1,10 @@
 using DG.Tweening;
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 public class MovingPlayer : MonoBehaviour 
 {
@@ -15,16 +18,30 @@ public class MovingPlayer : MonoBehaviour
     private CharacterAbilityManager characterAbilityManager;
     //Moving and looking logic
     private Vector2 lookingDirection;
-    private Vector3 attackDirection; 
-    public Vector3 AttackDirection { get { return attackDirection; } set {  attackDirection = value; } }
+    private Vector3 attackDirection = Vector3.down;     // The sprite faces the camera
+    public Vector3 AttackDirection
+    {
+        get { return attackDirection; }
+        private set
+        {
+            if (value == attackDirection) { return; }
+
+            attackDirection = value;
+            AttackDirectionChanged?.Invoke(attackDirection);
+        }
+    }
+    public event Action<Vector3> AttackDirectionChanged;
 
     public bool isMoving;
     private bool moveButtonIsPushed;
+    private bool isNewPress;    // Only a new press can turn the player, so holding a key never spends turns
 
     private List<ActionItem> inputBuffer = new List<ActionItem>();  //The input buffer
     private bool actionAllowed;  //set to true whenever we want to process actions from the input buffer, set to false when an action has to wait in the buffer
 
     [SerializeField] float moveTime;
+    [Tooltip("Seconds the rest of the turn waits after the player turns on the same tile.")]
+    [SerializeField, Min(0f)] private float turnTime = 0.3f;
 
     //LuckyNumberManager
     [SerializeField] LuckyNumberManager luckyNumberManager;
@@ -41,8 +58,6 @@ public class MovingPlayer : MonoBehaviour
         m_player = m_actions.Player;
         m_player.MovePlayer.performed += OnMove;
         m_player.MovePlayer.canceled += OnMove;
-        m_player.Attack.performed += OnAttack;
-        m_player.Attack.canceled += OnAttack;
         SpawnShieldIfNeeded();
     }
     private void Start()
@@ -52,6 +67,12 @@ public class MovingPlayer : MonoBehaviour
     }
     private void Update()
     {
+        if (GameManager.Instance.IsInTransition) { return; }
+
+        if (!isMoving && m_player.Attack.WasPerformedThisFrame())
+        {
+            TryToAttackOrWait();
+        }
         if (moveButtonIsPushed){
             if (!isMoving)
             {
@@ -75,7 +96,8 @@ public class MovingPlayer : MonoBehaviour
 
             if (lookingDirection.x != 0 && lookingDirection.y != 0) { return; } // Si se intenta mover en diagonal, ignorar
 
-            moveButtonIsPushed = true;  
+            moveButtonIsPushed = true;
+            isNewPress = true;
 
             if (isMoving) {
                 inputBuffer.Add(new ActionItem(ActionItem.InputAction.Move, Time.time, lookingDirection));
@@ -85,6 +107,7 @@ public class MovingPlayer : MonoBehaviour
         }
         if (context.canceled) {
             moveButtonIsPushed= false;
+            isNewPress = false;
         }
 
     }
@@ -111,81 +134,84 @@ public class MovingPlayer : MonoBehaviour
         if(ai.Action == ActionItem.InputAction.Move)
         {
             lookingDirection = ai.DirectionAction;
+            isNewPress = true;
             TryToMove();
         }
     }
-    public void OnAttack(InputAction.CallbackContext context)
+    private void TryToAttackOrWait()
     {
-        if (context.performed)
-        {
-            if (isMoving) { return; }
-            if (previewManager.WillAttack() == false) { return; }
-            previewManager.CleanLastPreview();
-            DoLuckyNumberActions();
-        }
+        if (IsClickingUI()) { return; }
+
+        FindMissingManagers();
+        ClearPreview();
+
+        bool hasAttack = characterAbilityManager.GetAttacksForFace(luckyNumberManager.ActualFace).Any();
+        StartCoroutine(hasAttack
+            ? luckyNumberManager.UpdateNumber(transform, AttackDirection)
+            : luckyNumberManager.UpdateNumberWithoutAttack(transform, AttackDirection));
+    }
+    private bool IsClickingUI()
+    {
+        bool isClicking = Pointer.current != null && Pointer.current.press.wasPressedThisFrame;
+        return isClicking && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
     }
     private void TryToMove()
     {
         if (lookingDirection.x != 0 && lookingDirection.y != 0) { return; } // Si se intenta mover en diagonal, ignorar
-        RaycastHit2D hit = Physics2D.Raycast(transform.position + (new Vector3(lookingDirection.x * 0.9f, lookingDirection.y*0.9f,0)), lookingDirection,0.2f);
-        if (hit.collider != null){
-            //se ha detectado algo a 1 o menos
-            string tag = hit.collider.tag;
-            if (tag == "Wall" || tag == "Enemy")
-            {
-                Debug.Log("Se ha intentado mover hacia un muro o enemigo");
-            }
-            else
-            { 
-                isMoving = true;
-                StartCoroutine(MovePlayerAndWait());
-            }
-        }
-        else
+
+        bool canTurn = isNewPress;
+        isNewPress = false;
+
+        if (!IsBlocked(lookingDirection))
         {
-            isMoving = true;
             StartCoroutine(MovePlayerAndWait());
         }
-        
+        else if (canTurn && (Vector3)lookingDirection != AttackDirection)
+        {
+            StartCoroutine(TurnPlayerAndWait());
+        }
+    }
+    private bool IsBlocked(Vector3 direction)
+    {
+        RaycastHit2D hit = Physics2D.Raycast(transform.position + direction * 0.9f, direction, 0.2f);
+        return hit.collider != null && (hit.collider.CompareTag("Wall") || hit.collider.CompareTag("Enemy"));
     }
     private IEnumerator MovePlayerAndWait()
     {
-        if (previewManager == null)
-        {
-            luckyNumberManager = FindAnyObjectByType<LuckyNumberManager>();
-            previewManager = FindAnyObjectByType<PreviewManager>();
-        }
+        FaceLookingDirection();
+        AudioManager.Instance.PlaySound("step");
+        transform.DOMove(transform.position + AttackDirection, moveTime);
+        yield return WaitAndSpendTurn(moveTime);
+    }
+    private IEnumerator TurnPlayerAndWait()
+    {
+        FaceLookingDirection();
+        yield return WaitAndSpendTurn(turnTime);
+    }
+    private void FaceLookingDirection()
+    {
+        isMoving = true;
+        FindMissingManagers();
+        ClearPreview();
+        AttackDirection = lookingDirection;
+    }
+    private IEnumerator WaitAndSpendTurn(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        FindMissingManagers();
+        yield return luckyNumberManager.UpdateNumberWithoutAttack(transform, AttackDirection);
+    }
+    private void ClearPreview()
+    {
         previewManager.CanPreview = false;
         previewManager.CleanLastPreview();
-        AudioManager.Instance.PlaySound("step");
-
-        
-        isMoving = true;
-        Vector3 moveDirection = new Vector3(lookingDirection.x, lookingDirection.y, 0);
-        attackDirection = moveDirection;
-        transform.DOMove(transform.position + moveDirection, moveTime);
-        yield return new WaitForSeconds(moveTime);
-        MoveWithoutAttack(transform, attackDirection);
     }
-    private void MoveWithoutAttack(Transform transform, Vector3 attackDirection)
+    private void FindMissingManagers()
     {
-        if (luckyNumberManager == null)
-        {
-            luckyNumberManager = FindAnyObjectByType<LuckyNumberManager>();
-            previewManager = FindAnyObjectByType<PreviewManager>();
-            enemiesManager = FindAnyObjectByType<EnemiesManager>();
-        }
-        //previewManager.CleanLastPreview();
-        StartCoroutine(luckyNumberManager.UpdateNumberWithoutAttack(transform, attackDirection));
-    }
-    private void DoLuckyNumberActions()
-    {
-        if (luckyNumberManager == null)
-        {
-            luckyNumberManager = FindAnyObjectByType<LuckyNumberManager>();
-            previewManager = FindAnyObjectByType<PreviewManager>();
-        }
-        StartCoroutine(luckyNumberManager.UpdateNumber(transform,attackDirection));
+        if (luckyNumberManager == null) { luckyNumberManager = FindAnyObjectByType<LuckyNumberManager>(); }
+        if (previewManager == null) { previewManager = FindAnyObjectByType<PreviewManager>(); }
+        if (characterAbilityManager == null) { characterAbilityManager = FindAnyObjectByType<CharacterAbilityManager>(); }
     }
     private void SpawnShieldIfNeeded()
     {
