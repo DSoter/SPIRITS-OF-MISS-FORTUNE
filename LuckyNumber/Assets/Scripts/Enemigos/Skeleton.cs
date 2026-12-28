@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Skeleton : Enemy
 {
@@ -31,7 +31,7 @@ public class Skeleton : Enemy
                     if (base.IsNextToPlayer())
                     {
                         isCounterAttackLoaded = false;
-                        attackingDirection = TurnToPlayer();
+                        attackingDirection = DirectionToPlayer();
                         base.PrepareAttack(attackingDirection, basicAttack.TileAffecteds);
                         state = SkeletonState.Attacking;
                         return enemyAttackDuration;
@@ -42,7 +42,7 @@ public class Skeleton : Enemy
 
                 return 0;
             case SkeletonState.Ready:
-                attackingDirection = TurnToPlayer();
+                attackingDirection = IsNextToPlayer() ? DirectionToPlayer() : StepTowardsPlayer();
                 if (base.IsNextToPlayer())
                 {
                     base.PrepareAttack(attackingDirection, basicAttack.TileAffecteds);
