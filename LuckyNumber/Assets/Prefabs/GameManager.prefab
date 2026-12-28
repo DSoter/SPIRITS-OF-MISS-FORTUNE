@@ -89,7 +89,9 @@ MonoBehaviour:
   emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
   secondsBetweenAbilities: 0.3
   defaultCharacterDefaultAbility: {fileID: 11400000, guid: 06572d7a41fa14f4faa7a81286631a8b, type: 2}
+  maxAttacksPerFace: 4
   shieldPrefab: {fileID: 9153939985165293414, guid: 75706835c4dc0fb42a4670befd6ae176, type: 3}
+  testingKarma: 100
 --- !u!114 &4235321157029097459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109,6 +111,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  mapSize: {x: 23, y: 15}
 --- !u!114 &6052416782250698884
 MonoBehaviour:
   m_ObjectHideFlags: 0

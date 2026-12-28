@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 
 public class BigEnemy : Enemy
@@ -13,6 +13,7 @@ public class BigEnemy : Enemy
     [SerializeField] GameObject stairs;
     private int berserkTurns;
     private Vector3 attackingDirection;
+    public override int Size => 2;
 
     public enum BossState
     {
@@ -36,7 +37,7 @@ public class BigEnemy : Enemy
 
                 return 0;
             case BossState.Ready:
-                attackingDirection = TurnToPlayer();
+                attackingDirection = IsAtAttackRange() ? DirectionToPlayer() : StepTowardsPlayer();
                 if (IsCloseRange())
                 {
                     base.PrepareAttack(attackingDirection, smashAttack.TileAffecteds);
