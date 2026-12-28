@@ -111,7 +111,6 @@ public class PreviewManager : MonoBehaviour
         {
             PreviewTiles();
         }
-        Debug.Log("Pasa despues de if previe tiles");
     }
 
     private void PreviewTiles()

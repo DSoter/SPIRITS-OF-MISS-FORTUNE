@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Crow : Enemy
 {
@@ -6,6 +6,7 @@ public class Crow : Enemy
     [SerializeField] float enemyMoveDuration;
     [SerializeField] EnemyAttack basicAttack;
     private Vector3 attackingDirection;
+    public override bool CanPassWalls => true;
     private void Awake()
     {
         base.enemyActionDuration = enemyAttackDuration;
@@ -22,7 +23,7 @@ public class Crow : Enemy
         switch (state)
         {
             case CrowState.Ready:
-                attackingDirection = TurnToPlayerEvadingWalls();
+                attackingDirection = IsNextToPlayer() ? DirectionToPlayer() : StepTowardsPlayer();
                 if (base.IsNextToPlayer())
                 {
                     base.PrepareAttack(attackingDirection, basicAttack.TileAffecteds);

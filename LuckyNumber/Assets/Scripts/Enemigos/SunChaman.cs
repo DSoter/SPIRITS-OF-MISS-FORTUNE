@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class SunChaman : Enemy
 {
@@ -24,19 +24,18 @@ public class SunChaman : Enemy
     public override float TakeTurn()
     {
         if (IsVeryFar()) { return 0; }
-        Debug.Log($"Estado del chaman {state}");
         switch (state)
         {
             case ChamanState.Wait:
 
-                // Si el enemigo habia recibido da�o del jugador, puede comenzar a preparar un ataque directamente
+                // Si el enemigo habia recibido daño del jugador, puede comenzar a preparar un ataque directamente
                 if (isCounterAttackLoaded)
                 {
                     isCounterAttackLoaded = false;
                     if (base.IsNextToPlayer())
                     {
                         
-                        attackingDirection = TurnToPlayer();
+                        attackingDirection = DirectionToPlayer();
                         base.PrepareAttack(attackingDirection, slashAttack.TileAffecteds);
                         state = ChamanState.CounterAttacking;
                         return enemyAttackDuration;
@@ -47,7 +46,7 @@ public class SunChaman : Enemy
 
                 return 0;
             case ChamanState.Ready:
-                attackingDirection = TurnToPlayer();
+                attackingDirection = StepTowardsPlayer();
                 shootDirection = DirectionToShoot(3);
                 if (shootDirection!= Vector3.zero)
                 {

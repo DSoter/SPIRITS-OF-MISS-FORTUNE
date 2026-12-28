@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 public class EnemyAttackHitbox : MonoBehaviour {
@@ -12,10 +12,8 @@ public class EnemyAttackHitbox : MonoBehaviour {
     {
         if (collision != null)
         {
-            Debug.Log("El ataque ha chocado contra algo");
             if (collision.gameObject.tag == "Player")
             {
-                Debug.Log("Ha chocado contra un enemigo el ataque");
                 //Lo comentamos porque todavia no existe una clase enemy
                 FindAnyObjectByType<CharacterAbilityManager>().TakeDamage(Damage);
             }
@@ -25,7 +23,6 @@ public class EnemyAttackHitbox : MonoBehaviour {
     private IEnumerator WaitAndDestroy()
     {
         yield return new WaitForSeconds(0.0001f);
-        Debug.Log($"Se va a esperar {LifeDuration} segundos");
         yield return new WaitForSeconds(LifeDuration);
         Destroy(transform.parent.gameObject);
     }

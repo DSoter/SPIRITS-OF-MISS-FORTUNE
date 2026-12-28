@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Goliat: Enemy
 {
@@ -28,7 +28,7 @@ public class Goliat: Enemy
 
                 return 0;
             case GoliatState.Ready:
-                attackingDirection = TurnToPlayer();
+                attackingDirection = IsAtAttackRange() ? DirectionToPlayer() : StepTowardsPlayer();
                 if (IsAtAttackRange())
                 {
                     base.PrepareAttack(attackingDirection, innerAttack.TileAffecteds);
