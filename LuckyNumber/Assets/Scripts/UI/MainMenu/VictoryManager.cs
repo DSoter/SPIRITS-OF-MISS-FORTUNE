@@ -20,7 +20,7 @@ public class VictoryManager : MonoBehaviour
 
         while (_transition.IsInTransition) { yield return null; } // Esperar a que termine la animación
 
-        while (!Input.anyKeyDown || _transition.IsInTransition) { yield return null; } // Esperar a que se pulse cualquier tecla
+        while (!Input.anyKeyDown || Input.GetKeyDown(KeyCode.Escape) || PauseSystem.BlocksInput || _transition.IsInTransition) { yield return null; } // Esperar a que se pulse cualquier tecla
 
         AudioManager.Instance.PlaySound("start"); // Activar efecto de sonido
         _transition.ToggleState(); // Se cierra la pantalla

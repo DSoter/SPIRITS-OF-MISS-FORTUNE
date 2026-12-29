@@ -41,5 +41,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Selection/Charm_Selection.unity
     guid: 7d97d572e75af1f48952c6917728a521
+  - enabled: 1
+    path: Assets/Scenes/P_PauseMenu.unity
+    guid: b520ab83c942477f83560ca15fb4f0ad
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

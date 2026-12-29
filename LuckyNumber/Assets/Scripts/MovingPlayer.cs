@@ -67,6 +67,7 @@ public class MovingPlayer : MonoBehaviour
     }
     private void Update()
     {
+        if (PauseSystem.BlocksInput) { return; }
         if (GameManager.Instance.IsInTransition) { return; }
 
         if (!isMoving && m_player.Attack.WasPerformedThisFrame())
@@ -85,6 +86,7 @@ public class MovingPlayer : MonoBehaviour
         }
     }
     public void OnMove (InputAction.CallbackContext context){
+        if (context.performed && PauseSystem.BlocksInput) { return; }
         if (context.performed)
         {
             if(enemiesManager != null)
