@@ -30,6 +30,6 @@ public class VictoryManager : MonoBehaviour
         GameManager.Instance.ResetProgress();
         yield return new WaitForSeconds(1.0f); // Esperar medio segundo de margen
 
-        SceneManager.LoadSceneAsync(2);
+        SceneManager.LoadSceneAsync(SceneNames.Floor);
     }
 }

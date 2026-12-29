@@ -326,7 +326,7 @@ public class CharacterAbilityManager : MonoBehaviour
                 movingPlayer = FindAnyObjectByType<MovingPlayer>();
             }
             GameManager.Instance.BeginTransition();
-            SceneManager.LoadSceneAsync(8);
+            SceneManager.LoadSceneAsync(SceneNames.GameOver);
         }
     }
 

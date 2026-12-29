@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using Random = Unity.Mathematics.Random;
 
 // Puts the player, the objects and the enemies in the markers of the rooms
@@ -11,9 +10,6 @@ public class FloorPopulator : MonoBehaviour
     [SerializeField] private Altar altarPrefab;
     [SerializeField] private Shop shopPrefab;
     [SerializeField] private Stairs stairsPrefab;
-
-    [Tooltip("Build index of the scene that the stairs of the last floor lead to.")]
-    [SerializeField] private int finalScene;
 
     private RunManager runManager;
     private EnemiesManager enemiesManager;
@@ -56,12 +52,12 @@ public class FloorPopulator : MonoBehaviour
         SceneController sceneController = FindAnyObjectByType<SceneController>();
         if (runManager.IsLastFloor)
         {
-            sceneController.ExitScene(finalScene);
+            sceneController.ExitScene(SceneNames.Final);
             return;
         }
 
         runManager.AdvanceFloor();
-        sceneController.ExitScene(SceneManager.GetActiveScene().buildIndex);
+        sceneController.ExitScene(SceneNames.Floor);
     }
 
     private void PlaceEnemies(RoomTemplate room)

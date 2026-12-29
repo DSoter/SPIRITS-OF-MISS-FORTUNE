@@ -30,6 +30,6 @@ public class MainMenuController : MonoBehaviour
 
         yield return new WaitForSeconds(1.5f); // Esperar medio segundo de margen
 
-        SceneManager.LoadSceneAsync(1);
+        SceneManager.LoadSceneAsync(SceneNames.Introduction);
     }
 }

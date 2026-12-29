@@ -30,7 +30,7 @@ public class GameoverController : MonoBehaviour
         RestartProgress();
         yield return new WaitForSeconds(1.0f); // Esperar medio segundo de margen
 
-        SceneManager.LoadSceneAsync(2);
+        SceneManager.LoadSceneAsync(SceneNames.Floor);
     }
 
     private void RestartProgress()
