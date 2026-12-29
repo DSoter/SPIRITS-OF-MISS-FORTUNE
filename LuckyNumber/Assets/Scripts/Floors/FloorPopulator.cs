@@ -62,37 +62,35 @@ public class FloorPopulator : MonoBehaviour
             enemies.Add(Spawn(definition.Boss, marker.transform.position + new Vector3(0.5f, 0.5f)));
         }
 
-        foreach (RoomMarker marker in room.Markers.Where(marker => marker.Type == MarkerType.Enemies))
+        // Those with less range choose first, because they have fewer tiles to choose from
+        foreach (RoomMarker marker in room.Markers.Where(marker => marker.Type == MarkerType.Enemies).OrderBy(marker => marker.Range))
         {
-            SpendTokens(room, marker, freeCells, enemies);
+            SpawnFromMarker(room, marker, freeCells, enemies);
         }
 
         if (enemies.Count > 0) { room.gameObject.AddComponent<RoomAlarm>().Initialize(room, enemies, enemiesManager); }
     }
 
-    // Same rule as the spawners: the cost of an enemy is also its probability against the others
-    private void SpendTokens(RoomTemplate room, RoomMarker marker, HashSet<Vector2Int> freeCells, List<Enemy> enemies)
+    // Each marker gives one enemy, with the same probability for all its types
+    private void SpawnFromMarker(RoomTemplate room, RoomMarker marker, HashSet<Vector2Int> freeCells, List<Enemy> enemies)
     {
-        IReadOnlyList<Enemy> types = marker.Enemies.Count > 0 ? marker.Enemies : definition.Enemies;
-        if (types.Count == 0) { return; }
-
         Random random = GameManager.Instance.runManager.CreateRandom(RandomStream.Enemies, marker.transform.position);
-        List<int> costs = types.Select(type => type.Cost).ToList();
+        Enemy type = random.NextElement(marker.Enemies.Count > 0 ? marker.Enemies : definition.Enemies);
 
-        Vector2Int corner = room.GetCell(marker) - Vector2Int.one * marker.Range;
-        List<Vector2Int> cells = GetSquare(corner, marker.Range * 2 + 1).Where(freeCells.Contains).ToList();
-        random.Shuffle(cells);
+        Vector2Int markerCell = room.GetCell(marker);
+        List<Vector2Int> cells = GetSquare(markerCell - Vector2Int.one * marker.Range, marker.Range * 2 + 1)
+            .Where(freeCells.Contains)
+            .ToList();
 
-        int tokens = definition.TokensPerMarker;
-        foreach (Vector2Int cell in cells)
+        if (cells.Count == 0)
         {
-            if (tokens <= 0) { return; }
-
-            Enemy type = types[random.NextWeightedIndex(costs)];
-            enemies.Add(Spawn(type, room.transform.TransformPoint(cell + new Vector2(0.5f, 0.5f))));
-            freeCells.Remove(cell);
-            tokens -= type.Cost;
+            Debug.LogWarning($"{room.name}: {marker.name} no tiene ninguna casilla libre para su enemigo.");
+            return;
         }
+
+        Vector2Int cell = random.NextElement(cells);
+        freeCells.Remove(cell);
+        enemies.Add(Spawn(type, room.transform.TransformPoint(cell + new Vector2(0.5f, 0.5f))));
     }
 
     private Enemy Spawn(Enemy prefab, Vector3 position)

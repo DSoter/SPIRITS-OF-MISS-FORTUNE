@@ -20,10 +20,10 @@ public class RoomMarker : MonoBehaviour
 
     [SerializeField] private MarkerType type;
 
-    [Tooltip("Solo para enemigos: casillas alrededor del marcador en las que pueden aparecer.")]
+    [Tooltip("Solo para enemigos: casillas alrededor del marcador en las que puede aparecer. Con 0 aparece justo en él.")]
     [SerializeField, Min(0)] private int range = 1;
 
-    [Tooltip("Solo para enemigos: los únicos que pueden aparecer aquí. Si está vacía, puede salir cualquiera de la planta.")]
+    [Tooltip("Solo para enemigos: aparece uno de estos. Si está vacía, puede salir cualquiera de la planta.")]
     [SerializeField] private Enemy[] enemies = { };
 
     public MarkerType Type => type;

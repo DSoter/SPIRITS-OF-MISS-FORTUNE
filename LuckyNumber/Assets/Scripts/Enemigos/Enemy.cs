@@ -9,10 +9,6 @@ public class Enemy : MonoBehaviour
     [SerializeField] float durationAction = 0.3f;
     [SerializeField] GameObject emptyParent;
     [SerializeField] int karmaNumber;
-    [Tooltip("Puntos que gasta al aparecer en una planta generada. También es su probabilidad frente a los demás.")]
-    [SerializeField, Min(1)] private int cost = 1;
-
-    public int Cost => cost;
 
     // Los dormidos no tienen turno, pero siguen ocupando su casilla
     public bool IsAwake { get; set; } = true;

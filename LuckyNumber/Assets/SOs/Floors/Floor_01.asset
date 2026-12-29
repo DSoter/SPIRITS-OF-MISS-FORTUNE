@@ -34,4 +34,3 @@ MonoBehaviour:
   - {fileID: 9134164237366201167, guid: 0f077c1d9c1ff6845aec5433603d9582, type: 3}
   - {fileID: 5323909107486752987, guid: f927ef2493759724f9afe776733a353b, type: 3}
   boss: {fileID: 2831752102422342463, guid: 20292158e7fdc1f4399760dfa4a8b91e, type: 3}
-  tokensPerMarker: 9

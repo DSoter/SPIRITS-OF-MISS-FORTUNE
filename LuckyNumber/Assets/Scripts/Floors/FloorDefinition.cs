@@ -30,8 +30,6 @@ public class FloorDefinition : ScriptableObject
     [Tooltip("Los que salen en los marcadores que no tienen ninguno elegido.")]
     [SerializeField] private Enemy[] enemies = { };
     [SerializeField] private Enemy boss;
-    [Tooltip("Cada marcador de enemigos los coloca hasta gastar estos puntos. Lo que cuesta cada uno está en su prefab.")]
-    [SerializeField, Min(1)] private int tokensPerMarker = 9;
 
     public Vector2Int CombatRooms => combatRooms;
     public Vector2Int ChestRooms => chestRooms;
@@ -41,7 +39,6 @@ public class FloorDefinition : ScriptableObject
     public TileBase CorridorWall => corridorWall;
     public IReadOnlyList<Enemy> Enemies => enemies;
     public Enemy Boss => boss;
-    public int TokensPerMarker => tokensPerMarker;
 
     public IEnumerable<RoomTemplate> GetRooms(RoomType type)
     {
