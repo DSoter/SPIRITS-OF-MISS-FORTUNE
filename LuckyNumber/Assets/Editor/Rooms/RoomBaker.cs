@@ -138,6 +138,26 @@ public static class RoomBaker
             {
                 errors.Add($"{marker.name}: una sala {room.Type} no admite marcadores {marker.Type}.");
             }
+
+            if (marker.Type == MarkerType.Enemies) { CheckEnemies(marker, errors); }
+        }
+    }
+
+    private static void CheckEnemies(RoomMarker marker, List<string> errors)
+    {
+        if (marker.Enemies.Any(enemy => enemy == null))
+        {
+            errors.Add($"{marker.name}: hay un hueco vacío en su lista de enemigos.");
+        }
+
+        if (marker.Enemies.Distinct().Count() < marker.Enemies.Count)
+        {
+            errors.Add($"{marker.name}: hay enemigos repetidos en su lista.");
+        }
+
+        if (marker.Enemies.Any(enemy => enemy != null && enemy.Size > 1))
+        {
+            errors.Add($"{marker.name}: el jefe va en un marcador Boss, no en uno de enemigos.");
         }
     }
 

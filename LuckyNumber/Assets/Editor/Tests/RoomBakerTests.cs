@@ -93,4 +93,22 @@ public class RoomBakerTests
 
         Assert.IsFalse(IsValid());
     }
+
+    [TestCase("Skeleton", "Crow", true)]
+    [TestCase("Skeleton", "Skeleton", false)]
+    [TestCase("Skeleton", "Boss", false)]
+    [TestCase("Skeleton", null, false)]
+    public void EnemiesOfAMarker_AreChecked(string first, string second, bool expected)
+    {
+        AddTwoDoors();
+        Add<RoomMarker>(6, 5).Initialize(MarkerType.Boss);
+        Add<RoomMarker>(3, 3).Initialize(MarkerType.Enemies, LoadEnemy(first), LoadEnemy(second));
+
+        Assert.AreEqual(expected, IsValid(), string.Join("\n", room.Errors));
+    }
+
+    private static Enemy LoadEnemy(string name)
+    {
+        return name == null ? null : AssetDatabase.LoadAssetAtPath<Enemy>($"Assets/Prefabs/Enemies/{name}.prefab");
+    }
 }

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public enum MarkerType
@@ -21,15 +23,20 @@ public class RoomMarker : MonoBehaviour
     [Tooltip("Solo para enemigos: casillas alrededor del marcador en las que pueden aparecer.")]
     [SerializeField, Min(0)] private int range = 1;
 
+    [Tooltip("Solo para enemigos: los únicos que pueden aparecer aquí. Si está vacía, puede salir cualquiera de la planta.")]
+    [SerializeField] private Enemy[] enemies = { };
+
     public MarkerType Type => type;
     public int Range => range;
+    public IReadOnlyList<Enemy> Enemies => enemies;
 
     // Side of the square of tiles that it takes up, with the marker in the bottom left one
     public int Size => type == MarkerType.Boss ? BossSize : 1;
 
-    public void Initialize(MarkerType markerType)
+    public void Initialize(MarkerType markerType, params Enemy[] allowedEnemies)
     {
         type = markerType;
+        enemies = allowedEnemies;
     }
 
     private void OnDrawGizmos()
@@ -42,8 +49,15 @@ public class RoomMarker : MonoBehaviour
         Gizmos.DrawSphere(transform.position, 0.2f);
 
 #if UNITY_EDITOR
-        UnityEditor.Handles.Label(transform.position + Vector3.up * 0.8f, type.ToString());
+        UnityEditor.Handles.Label(transform.position + Vector3.up * 0.8f, GetLabel());
 #endif
+    }
+
+    private string GetLabel()
+    {
+        if (type != MarkerType.Enemies || enemies.Length == 0) { return type.ToString(); }
+
+        return string.Join(", ", enemies.Where(enemy => enemy != null).Select(enemy => enemy.name));
     }
 
     private Color GetColor()
