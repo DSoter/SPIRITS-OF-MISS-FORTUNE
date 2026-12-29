@@ -10,6 +10,9 @@ public class Enemy : MonoBehaviour
     [SerializeField] GameObject emptyParent;
     [SerializeField] int karmaNumber;
 
+    // Los dormidos no tienen turno, pero siguen ocupando su casilla
+    public bool IsAwake { get; set; } = true;
+
 
     public EnemiesManager enemiesManager { get; set; }
 
@@ -30,6 +33,7 @@ public class Enemy : MonoBehaviour
         set { durationAction = value; }
     }
     protected int actualHealth;
+    public bool IsDead => actualHealth <= 0;
 
     protected void NosDespertamos()
     {
@@ -38,6 +42,7 @@ public class Enemy : MonoBehaviour
     public virtual void TakeDamage(int damage)
     {
         actualHealth -= damage;
+        IsAwake = true;
         Debug.Log($"El enemigo ha recibido {damage} puntos de daño");
 
         if (actualHealth <= 0) {

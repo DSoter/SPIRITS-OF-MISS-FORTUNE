@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Security.Cryptography;
-using Unity.VisualScripting;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.UIElements;
+using Random = Unity.Mathematics.Random;
 
+// Fills the tiles around it with random enemies until it runs out of tokens
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] Dictionary<string, EnemyData> enemiesTypes;
@@ -14,95 +14,66 @@ public class EnemySpawner : MonoBehaviour
     public struct EnemyData
     {
         public GameObject enemyPrefab;
+        [Tooltip("Probability of being chosen against the other types, and tokens that it costs.")]
         public int weigth;
     }
 
     [SerializeField] int maxTokens;
-    [SerializeField] int currentTokens;
     [SerializeField] int spawnRange;
 
-    private int rangeForRandom=0;
-    private List<Vector3> blankTiles = new List<Vector3>();
-    private int maxtiles;
     private void Start()
     {
-        foreach(var key in enemiesTypes.Keys)
-        {
-            rangeForRandom += enemiesTypes[key].weigth;
-        }
-        enemiesManager = FindAnyObjectByType<EnemiesManager>();  
-        currentTokens = maxTokens;
-        maxtiles = (int)Mathf.Pow(spawnRange * 2.0f + 1.0f, 2);
-        PreCalculatePosibleTiles();
+        enemiesManager = FindAnyObjectByType<EnemiesManager>();
         SpendAllTokens();
     }
 
-    public void SpawnEnemy()
+    private void SpendAllTokens()
     {
-        int tokenChosen = UnityEngine.Random.Range(1, rangeForRandom+1);
-        int totalWeight = 0;
-        foreach (var key in enemiesTypes.Keys)
+        Random random = GameManager.Instance.runManager.CreateRandom(RandomStream.Enemies, transform.position);
+
+        List<EnemyData> types = enemiesTypes.Values.ToList();
+        List<int> weights = types.Select(type => type.weigth).ToList();
+
+        List<Vector3> tiles = GetFreeTiles();
+        random.Shuffle(tiles);
+
+        int currentTokens = maxTokens;
+        foreach (Vector3 tile in tiles)
         {
-            totalWeight += enemiesTypes[key].weigth;
-            if (totalWeight <= tokenChosen)
-            {
-                currentTokens -= enemiesTypes[key].weigth;
-                GameObject esqueleto = Instantiate(enemiesTypes[key].enemyPrefab, blankTiles[0], Quaternion.identity);
-                blankTiles.RemoveAt(0);
-                Enemy res = esqueleto.GetComponent<Enemy>();
-                res.enemiesManager = enemiesManager;
-                enemiesManager.EnemiesReferences.Add(res);
-            }
+            if (currentTokens <= 0) { return; }
+
+            EnemyData type = types[random.NextWeightedIndex(weights)];
+            SpawnEnemy(type.enemyPrefab, tile);
+            currentTokens -= type.weigth;
         }
     }
-    public void SpendAllTokens()
+
+    private void SpawnEnemy(GameObject enemyPrefab, Vector3 tile)
     {
-        if(blankTiles.Count== 0)
-        {
-            foreach (var key in enemiesTypes.Keys)
-            {
-                rangeForRandom += enemiesTypes[key].weigth;
-            }
-            currentTokens = maxTokens;
-            maxtiles = (int)Mathf.Pow(spawnRange * 2.0f + 1.0f, 2);
-            PreCalculatePosibleTiles();
-        }
-        while (true)
-        {
-            if (currentTokens <= 0 || blankTiles.Count<=0) { return; }
-            SpawnEnemy();
-        }
+        Enemy enemy = Instantiate(enemyPrefab, tile, Quaternion.identity).GetComponent<Enemy>();
+        enemy.enemiesManager = enemiesManager;
+        enemiesManager.EnemiesReferences.Add(enemy);
     }
-    
-    //Fisher - Yates shuffle
-    public static void Shuffle(List<Vector3> list)
+
+    // Tiles in range, including the center, without the ones taken by an overlapping spawner
+    private List<Vector3> GetFreeTiles()
     {
-        System.Random rng = new System.Random();
-        int n = list.Count;
-        while (n > 1)
-        {
-            n--;
-            int k = rng.Next(n + 1);
-            Vector3 value = list[k];
-            list[k] = list[n];
-            list[n] = value;
-        }
-    }
-    private void PreCalculatePosibleTiles()
-    {
-        int negativeSpawnRange = -spawnRange;
-        Vector3 res = new Vector3(0, 0, 0);
+        List<Vector3> tiles = new();
+
         for (int x = -spawnRange; x <= spawnRange; x++)
         {
             for (int y = -spawnRange; y <= spawnRange; y++)
             {
-                res = new Vector3(x + transform.position.x, y + transform.position.y, 0 + transform.position.z);
-                blankTiles.Add(res);
+                Vector3 tile = transform.position + new Vector3(x, y);
+                if (!HasEnemy(tile)) { tiles.Add(tile); }
             }
         }
-        Shuffle(blankTiles);
+
+        return tiles;
     }
 
-    //Hacer toda la logica, se spawnean en lugares aleaorios en el rango, incluido el centro
-
+    private bool HasEnemy(Vector3 tile)
+    {
+        return enemiesManager.EnemiesReferences.Any(enemy => enemy != null && enemy.transform.position == tile);
+    }
 }

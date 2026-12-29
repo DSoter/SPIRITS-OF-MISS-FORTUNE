@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c284b92d54e839469ec92e64deae1e5, type: 3}
+  m_Name: Floor_01
+  m_EditorClassIdentifier: Assembly-CSharp::FloorDefinition
+  rooms:
+  - {fileID: 844171352741402189, guid: 82d31a964de5b8249b030923595f6828, type: 3}
+  - {fileID: 844171352741402189, guid: 368a2d3c41cbe4a4180ec3cb855e3df9, type: 3}
+  - {fileID: 844171352741402189, guid: b4c208a23ac8baf4eba783ce00de4afe, type: 3}
+  - {fileID: 844171352741402189, guid: b59347ca8e8e13e4887a58f3922337ae, type: 3}
+  - {fileID: 844171352741402189, guid: 9c748a35c265220479c0b62c6936f903, type: 3}
+  - {fileID: 844171352741402189, guid: 697c0e363438ba140a61a0a9440cff53, type: 3}
+  - {fileID: 844171352741402189, guid: 823f38c12a483534aaf7e3b565cde8ca, type: 3}
+  - {fileID: 844171352741402189, guid: 84e88b10dc17c2b48a2151208e08f5f8, type: 3}
+  - {fileID: 844171352741402189, guid: 38938ae48475bb64f8c511327a6247a9, type: 3}
+  combatRooms: {x: 5, y: 7}
+  chestRooms: {x: 2, y: 2}
+  altarRooms: {x: 2, y: 2}
+  shopRooms: {x: 1, y: 1}
+  corridorLength: {x: 2, y: 6}
+  corridorWall: {fileID: 11400000, guid: 13a1e0f0f55b06447b6926f9a85865d2, type: 2}

@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(-100)]    // Before the objects of the scene look for its managers
 public class GameManager : Singleton<GameManager>
 {
     [HideInInspector] public CharacterAbilityManager characterAbilityManager;
@@ -9,6 +10,7 @@ public class GameManager : Singleton<GameManager>
     [HideInInspector] public PreviewManager previewManager;
 
     [HideInInspector] public AmuletManager amuletManager;
+    [HideInInspector] public RunManager runManager;
 
     // While it is true the player can neither act nor take damage
     public bool IsInTransition { get; private set; }
@@ -17,12 +19,21 @@ public class GameManager : Singleton<GameManager>
     {
         base.Awake();
 
+        if (Instance != this)
+        {
+            gameObject.SetActive(false);    // The copy of the scene is destroyed later, and nobody has to find it until then
+            return;
+        }
+
         characterAbilityManager = GetComponent<CharacterAbilityManager>();
         luckyNumberManager = GetComponent<LuckyNumberManager>();
         enemiesManager = GetComponent<EnemiesManager>();
         poolingManager = GetComponent<PoolingManager>();
         previewManager = GetComponent<PreviewManager>();
         amuletManager = GetComponent<AmuletManager>();
+        runManager = GetComponent<RunManager>();
+
+        runManager.StartNewRun();
     }
 
     // It lasts until a level is fully revealed, so it also covers the change of scene
@@ -41,6 +52,7 @@ public class GameManager : Singleton<GameManager>
         characterAbilityManager.Reset();
         amuletManager.ClearAll();
         luckyNumberManager.ResetCounter();
+        runManager.StartNewRun();
     }
 
 }

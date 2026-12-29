@@ -22,6 +22,7 @@ public class EnemiesManager : MonoBehaviour
 
     // Events
     public event Action OnEnemyDeath;
+    public event Action OnEnemiesTurnStarted;
 
     private void Awake()
     {
@@ -43,11 +44,12 @@ public class EnemiesManager : MonoBehaviour
     {
         if (playerReference == null) { playerReference = FindAnyObjectByType<MovingPlayer>(); }
         enemiesReferences.RemoveAll(e => e == null); // Quita los enemigos muertos
+        OnEnemiesTurnStarted?.Invoke();     // Puede cerrar una sala, así que va antes de buscar los caminos
         UpdateDistanceMap();
 
         // Primero los más cercanos, para que no estorben a los de detrás
         List<Enemy> turnOrder = enemiesReferences
-            .Where(e => e != null)
+            .Where(e => e != null && e.IsAwake)
             .OrderBy(e => distanceMap.GetDistance(AnchorCell(e.transform.position, e.Size), e.Size, e.CanPassWalls))
             .ToList();
 

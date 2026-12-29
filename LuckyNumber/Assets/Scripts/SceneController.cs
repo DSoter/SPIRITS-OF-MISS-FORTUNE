@@ -21,17 +21,23 @@ public class SceneController : MonoBehaviour
         GameManager.Instance.EndTransition();
     }
 
+    // The stairs of the hand-made scenes give the build index of their target
     public void ExitScene(int sceneId)
     {
-        GameManager.Instance.BeginTransition();
-        StartCoroutine(OnExitCoroutine(sceneId));
+        ExitScene(SceneUtility.GetScenePathByBuildIndex(sceneId));
     }
 
-    private IEnumerator OnExitCoroutine(int sceneId) 
+    public void ExitScene(string sceneName)
+    {
+        GameManager.Instance.BeginTransition();
+        StartCoroutine(OnExitCoroutine(sceneName));
+    }
+
+    private IEnumerator OnExitCoroutine(string sceneName) 
     {
         transition.ToggleState();
         yield return new WaitForSeconds(1f);
 
-        SceneManager.LoadScene(sceneId);
+        SceneManager.LoadScene(sceneName);
     }
 }
