@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4235321157029097459}
   - component: {fileID: 6052416782250698884}
   - component: {fileID: 969045688864395058}
+  - component: {fileID: 8870099861742537835}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameController
@@ -55,6 +56,7 @@ MonoBehaviour:
   poolingManager: {fileID: 0}
   previewManager: {fileID: 0}
   amuletManager: {fileID: 0}
+  runManager: {fileID: 0}
 --- !u!114 &8531520975331921426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112,6 +114,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   mapSize: {x: 23, y: 15}
+  simultaneousAttacks: 1
 --- !u!114 &6052416782250698884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139,3 +142,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eddf14fda836e8e45b322c82e2c5d580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmuletManager
+--- !u!114 &8870099861742537835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8026091022699971987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2ec7e87ffd16348974397bfb32ca6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RunManager
+  useTestingSeed: 0
+  testingSeed: 1
