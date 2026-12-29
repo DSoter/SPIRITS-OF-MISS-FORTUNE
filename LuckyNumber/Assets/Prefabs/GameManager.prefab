@@ -86,7 +86,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterAbilityManager
   numberOfFaces: 6
-  maxHealth: 3
+  maxHealth: 4
   actualHealth: 0
   emptyParent: {fileID: 4885699129163826530, guid: c38b4e10b65719146b55873f054993c8, type: 3}
   secondsBetweenAbilities: 0.3
@@ -154,5 +154,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a2ec7e87ffd16348974397bfb32ca6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RunManager
+  floorCount: 3
   useTestingSeed: 0
   testingSeed: 1
