@@ -23,7 +23,7 @@ MonoBehaviour:
   - {fileID: 844171352741402189, guid: 84e88b10dc17c2b48a2151208e08f5f8, type: 3}
   - {fileID: 844171352741402189, guid: 38938ae48475bb64f8c511327a6247a9, type: 3}
   combatRooms: {x: 5, y: 7}
-  chestRooms: {x: 1, y: 1}
+  chestRooms: {x: 2, y: 2}
   altarRooms: {x: 2, y: 2}
   shopRooms: {x: 1, y: 1}
   corridorLength: {x: 2, y: 6}

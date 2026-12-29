@@ -8,7 +8,7 @@ using UnityEngine.Tilemaps;
 public class FloorDefinition : ScriptableObject
 {
     // Every floor has at least these rooms
-    public const int MinChests = 1;
+    public const int MinChests = 2;
     public const int MinAltars = 2;
     public const int MinShops = 1;
 

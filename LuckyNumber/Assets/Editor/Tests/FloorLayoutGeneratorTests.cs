@@ -50,9 +50,9 @@ public class FloorLayoutGeneratorTests
         Assert.AreEqual(1, Count(RoomType.Start), $"Start, seed {seed}");
         Assert.AreEqual(1, Count(RoomType.Boss), $"Boss, seed {seed}");
         Assert.AreEqual(1, Count(RoomType.Exit), $"Exit, seed {seed}");
-        Assert.GreaterOrEqual(Count(RoomType.Chest), 1, $"Chest, seed {seed}");
-        Assert.GreaterOrEqual(Count(RoomType.Altar), 2, $"Altar, seed {seed}");
-        Assert.GreaterOrEqual(Count(RoomType.Shop), 1, $"Shop, seed {seed}");
+        Assert.GreaterOrEqual(Count(RoomType.Chest), FloorDefinition.MinChests, $"Chest, seed {seed}");
+        Assert.GreaterOrEqual(Count(RoomType.Altar), FloorDefinition.MinAltars, $"Altar, seed {seed}");
+        Assert.GreaterOrEqual(Count(RoomType.Shop), FloorDefinition.MinShops, $"Shop, seed {seed}");
     }
 
     private static void CheckNothingOverlaps(FloorLayout layout, uint seed)
