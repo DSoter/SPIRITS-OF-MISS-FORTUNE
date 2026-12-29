@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 using Random = Unity.Mathematics.Random;
 
 // Random is a struct: it is received by reference so that each draw advances the generator of the caller
@@ -7,6 +8,12 @@ public static class RandomExtensions
     public static T NextElement<T>(this ref Random random, IReadOnlyList<T> list)
     {
         return list[random.NextInt(list.Count)];
+    }
+
+    // Both ends are included
+    public static int NextInRange(this ref Random random, Vector2Int range)
+    {
+        return random.NextInt(range.x, range.y + 1);
     }
 
     // The probability of each index is its weight divided by the sum of all of them
