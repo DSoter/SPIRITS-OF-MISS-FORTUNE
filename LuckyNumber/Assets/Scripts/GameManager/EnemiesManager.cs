@@ -33,11 +33,15 @@ public class EnemiesManager : MonoBehaviour
     private Tilemap[] wallTilemaps = new Tilemap[0];
     private DistanceMap distanceMap;
 
-    // Los enemigos no empiezan a moverse hasta que terminan los ataques
-    public bool MovementAllowed { get; private set; } = true;
+    // Cuánto peor puede ser el número de la casilla elegida si las mejores están ocupadas
+    private const int MaxDetour = 2;
+    private readonly HashSet<Vector2Int> pickupCells = new HashSet<Vector2Int>();
 
     [Tooltip("Si está activado, todos preparan y lanzan sus ataques a la vez. Si no, uno detrás de otro.")]
     [SerializeField] private bool simultaneousAttacks = true;
+
+    [Tooltip("Si está activado, todos se mueven a la vez. Si no, uno detrás de otro.")]
+    [SerializeField] private bool simultaneousMovement = true;
 
     public IEnumerator DoEnemiesActions()
     {
@@ -52,10 +56,9 @@ public class EnemiesManager : MonoBehaviour
             .ToList();
 
         // Fase 1: todos deciden. Los ataques se lanzan ya y los movimientos quedan reservados
-        MovementAllowed = false;
         float attackEnd = Time.time;    // Fin del último golpe
         float prepareEnd = Time.time;   // Fin de la última preparación (no tiene animación)
-        float moveDuration = 0;
+        List<(Enemy enemy, float duration)> movers = new List<(Enemy, float)>();
 
         foreach (Enemy enemy in turnOrder)
         {
@@ -63,11 +66,12 @@ public class EnemiesManager : MonoBehaviour
             if (enemy == null) { continue; }
 
             enemy.HasAttacked = false;
+            enemy.MovementReleased = false;
             float timeOnAction = enemy.TakeTurn();
 
             if (enemy.IsMoving)
             {
-                moveDuration = Mathf.Max(moveDuration, timeOnAction);
+                movers.Add((enemy, timeOnAction));
             }
             else if (!simultaneousAttacks)
             {
@@ -86,11 +90,33 @@ public class EnemiesManager : MonoBehaviour
         if (attackEnd > Time.time) { yield return new WaitForSeconds(attackEnd - Time.time); }
         if (GameManager.Instance.IsInTransition) { yield break; }   // An attack may have started the transition
 
-        // Fase 2: todos los movimientos a la vez
-        MovementAllowed = true;
-        float endTime = Mathf.Max(prepareEnd, Time.time + moveDuration);
-        if (endTime > Time.time) { yield return new WaitForSeconds(endTime - Time.time); }
-        while (turnOrder.Any(e => e != null && e.IsMoving)) { yield return null; }
+        // Fase 2: movimientos
+        if (simultaneousMovement)
+        {
+            float endTime = prepareEnd;
+            foreach (var (enemy, duration) in movers)
+            {
+                if (enemy == null) { continue; }
+                enemy.MovementReleased = true;
+                endTime = Mathf.Max(endTime, Time.time + duration);
+            }
+            if (endTime > Time.time) { yield return new WaitForSeconds(endTime - Time.time); }
+            while (movers.Any(m => m.enemy != null && m.enemy.IsMoving)) { yield return null; }
+        }
+        else
+        {
+            if (prepareEnd > Time.time) { yield return new WaitForSeconds(prepareEnd - Time.time); }
+
+            // En el mismo orden en que han decidido, para no pisar a uno que aún no ha salido
+            foreach (var (enemy, duration) in movers)
+            {
+                if (GameManager.Instance.IsInTransition) { yield break; }
+                if (enemy == null) { continue; }
+                enemy.MovementReleased = true;
+                yield return new WaitForSeconds(duration);
+                while (enemy != null && enemy.IsMoving) { yield return null; }
+            }
+        }
 
         // Para que los raycasts del jugador vean ya las nuevas posiciones
         Physics2D.SyncTransforms();
@@ -103,8 +129,15 @@ public class EnemiesManager : MonoBehaviour
             .Where(t => t.CompareTag("Wall"))
             .ToArray();
 
+        // Cofres, altares y tiendas: ningún enemigo puede pisarlos
+        pickupCells.Clear();
+        foreach (GameObject pickup in GameObject.FindGameObjectsWithTag("Pickup"))
+        {
+            pickupCells.Add(WorldToCell(pickup.transform.position));
+        }
+
         // Se crea cada turno para que los cambios en el Inspector se apliquen también en Play
-        distanceMap = new DistanceMap(mapSize.x / 2, mapSize.y / 2, IsWall);
+        distanceMap = new DistanceMap(mapSize.x / 2, mapSize.y / 2, IsWall, pickupCells.Contains);
         distanceMap.Recalculate(WorldToCell(playerReference.transform.position));
     }
 
@@ -116,13 +149,15 @@ public class EnemiesManager : MonoBehaviour
     public Vector3 GetStepDirection(Enemy enemy)
     {
         Vector2Int from = AnchorCell(enemy.transform.position, enemy.Size);
-        if (distanceMap.TryGetNextStep(from, enemy.Size, enemy.CanPassWalls,
-                                       anchor => IsOccupied(anchor, enemy), out Vector2Int next))
-        {
-            Vector2Int step = next - from;
-            return new Vector3(step.x, step.y, 0);
-        }
-        return Vector3.zero;
+        bool found = distanceMap.TryGetNextStep(from, enemy.Size, enemy.CanPassWalls, MaxDetour,
+                                                enemy.CellToAvoid, anchor => IsOccupied(anchor, enemy),
+                                                out Vector2Int next, out bool isDetour);
+
+        enemy.CellToAvoid = isDetour ? from : (Vector2Int?)null;
+        if (!found) { return Vector3.zero; }
+
+        Vector2Int step = next - from;
+        return new Vector3(step.x, step.y, 0);
     }
 
     // Casilla inferior izquierda. Un enemigo de 2x2 tiene su posición en el centro de sus 4 casillas
@@ -168,19 +203,9 @@ public class EnemiesManager : MonoBehaviour
                 return true;
             }
         }
-
-        // Como hasta ahora, los objetos recogibles solo frenan a los que no atraviesan muros
-        if (self.CanPassWalls) { return false; }
-
-        foreach (Vector2Int cell in area.allPositionsWithin)
-        {
-            if (Physics2D.OverlapPointAll(CellCenter(cell)).Any(c => c.CompareTag("Pickup")))
-            {
-                return true;
-            }
-        }
         return false;
     }
+
     public void RegisterEnemyAttackTile(BaseDamageAbility.TileAffected tile)
     {
         previewManager.RegisterTile(tile, PreviewManager.TypeTile.EnemyAttack);

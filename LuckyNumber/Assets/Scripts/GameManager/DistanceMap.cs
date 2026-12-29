@@ -21,6 +21,7 @@ public class DistanceMap
     private readonly int halfWidth;
     private readonly int halfHeight;
     private readonly Func<Vector2Int, bool> isWall;
+    private readonly Func<Vector2Int, bool> isObstacle;
     private readonly Dictionary<(int size, bool passWalls), int[,]> maps =
         new Dictionary<(int size, bool passWalls), int[,]>();
     private Vector2Int player;
@@ -28,11 +29,14 @@ public class DistanceMap
     /// <param name="halfWidth">Casillas que abarca el mapa a izquierda y derecha del jugador.</param>
     /// <param name="halfHeight">Casillas que abarca el mapa arriba y abajo del jugador.</param>
     /// <param name="isWall">Devuelve true si la casilla es un muro.</param>
-    public DistanceMap(int halfWidth, int halfHeight, Func<Vector2Int, bool> isWall)
+    /// <param name="isObstacle">Devuelve true si ningún enemigo puede pisar la casilla.</param>
+    public DistanceMap(int halfWidth, int halfHeight, Func<Vector2Int, bool> isWall,
+                       Func<Vector2Int, bool> isObstacle)
     {
         this.halfWidth = halfWidth;
         this.halfHeight = halfHeight;
         this.isWall = isWall;
+        this.isObstacle = isObstacle;
     }
 
     /// <summary>Llamar cada vez que el jugador cambie de casilla o cambien los muros.</summary>
@@ -69,26 +73,42 @@ public class DistanceMap
     }
 
     /// <summary>
-    /// Busca el paso libre que más acerca al jugador.
-    /// Devuelve false si no hay ninguno que mejore la posición actual.
+    /// Elige el paso libre hacia la casilla con el número más bajo. Si las mejores están ocupadas,
+    /// acepta una peor siempre que no supere en más de maxExtra al número de la mejor.
     /// </summary>
-    public bool TryGetNextStep(Vector2Int from, int size, bool canPassWalls,
-                               Func<Vector2Int, bool> isOccupied, out Vector2Int next)
+    /// <param name="avoid">Casilla a la que no volver (para no ir y venir tras un rodeo).</param>
+    /// <param name="isDetour">True si el paso elegido no acerca al jugador.</param>
+    public bool TryGetNextStep(Vector2Int from, int size, bool canPassWalls, int maxExtra,
+                               Vector2Int? avoid, Func<Vector2Int, bool> isOccupied,
+                               out Vector2Int next, out bool isDetour)
     {
         next = from;
-        int best = GetDistance(from, size, canPassWalls);
+        isDetour = false;
 
+        int current = GetDistance(from, size, canPassWalls);
+        if (current <= 1) return false; // Ya está tocando al jugador
+
+        // El mejor número de alrededor, esté ocupado o no
+        int ideal = Unreachable;
+        foreach (Vector2Int direction in Directions)
+            ideal = Math.Min(ideal, GetDistance(from + direction, size, canPassWalls));
+
+        if (ideal == Unreachable) return false;
+
+        int best = Unreachable;
         foreach (Vector2Int direction in Directions)
         {
             Vector2Int candidate = from + direction;
             int distance = GetDistance(candidate, size, canPassWalls);
 
-            if (distance >= best || isOccupied(candidate)) continue;
+            if (distance == Unreachable || distance - ideal > maxExtra) continue;
+            if (distance >= best || candidate == avoid || isOccupied(candidate)) continue;
 
             best = distance;
             next = candidate;
         }
 
+        isDetour = next != from && best >= current;
         return next != from;
     }
 
@@ -135,7 +155,7 @@ public class DistanceMap
         }
     }
 
-    // Todas las casillas que ocuparía deben estar libres de muros y del jugador
+    // Todas las casillas que ocuparía deben estar libres de muros, objetos y del jugador
     private bool Fits(Vector2Int anchor, int size, bool canPassWalls)
     {
         for (int x = 0; x < size; x++)
@@ -143,7 +163,8 @@ public class DistanceMap
             for (int y = 0; y < size; y++)
             {
                 Vector2Int cell = anchor + new Vector2Int(x, y);
-                if (cell == player || (!canPassWalls && isWall(cell))) return false;
+                if (cell == player || isObstacle(cell)) return false;
+                if (!canPassWalls && isWall(cell)) return false;
             }
         }
         return true;

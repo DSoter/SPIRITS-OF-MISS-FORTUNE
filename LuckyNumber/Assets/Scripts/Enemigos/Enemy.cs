@@ -97,6 +97,10 @@ public class Enemy : MonoBehaviour
     public bool IsMoving => moveTarget.HasValue;
     // Lo usa EnemiesManager para saber si en este turno ha golpeado de verdad (no solo preparado)
     public bool HasAttacked { get; set; }
+    // EnemiesManager decide cuándo empieza la animación de movimiento
+    public bool MovementReleased { get; set; } = true;
+    // Casilla de la que viene tras un rodeo: no vuelve a ella en el siguiente paso
+    public Vector2Int? CellToAvoid { get; set; }
 
     // Dirección del siguiente paso (Vector3.zero si no puede acercarse)
     protected Vector3 StepTowardsPlayer()
@@ -188,9 +192,9 @@ public class Enemy : MonoBehaviour
     }
     protected IEnumerator MoveOneTile(Vector3 lookingDirection)
     {
-        // La casilla se reserva ya, pero la animación espera a que acaben los ataques
+        // La casilla se reserva ya, pero la animación espera su turno de moverse
         moveTarget = transform.position + lookingDirection;
-        while (!enemiesManager.MovementAllowed) { yield return null; }
+        while (!MovementReleased) { yield return null; }
         transform.DOMove(moveTarget.Value, enemyActionDuration);
         yield return new WaitForSeconds(enemyActionDuration);
         moveTarget = null;
