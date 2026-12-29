@@ -128,7 +128,8 @@ public static class RoomBaker
 
         foreach (RoomMarker marker in markers)
         {
-            if (!shape.IsInterior(room.GetCell(marker)))
+            RectInt area = new(room.GetCell(marker), Vector2Int.one * marker.Size);
+            if (!AllInterior(shape, area))
             {
                 errors.Add($"{marker.name}: está sobre un muro o fuera de la sala.");
             }
@@ -138,6 +139,16 @@ public static class RoomBaker
                 errors.Add($"{marker.name}: una sala {room.Type} no admite marcadores {marker.Type}.");
             }
         }
+    }
+
+    private static bool AllInterior(RoomShape shape, RectInt area)
+    {
+        foreach (Vector2Int cell in area.allPositionsWithin)
+        {
+            if (!shape.IsInterior(cell)) { return false; }
+        }
+
+        return true;
     }
 
     // Any room can have enemies, except the one where the player appears

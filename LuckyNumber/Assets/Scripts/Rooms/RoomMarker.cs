@@ -14,6 +14,8 @@ public enum MarkerType
 // Place of a room where the generator will put something
 public class RoomMarker : MonoBehaviour
 {
+    private const int BossSize = 2;
+
     [SerializeField] private MarkerType type;
 
     [Tooltip("Solo para enemigos: casillas alrededor del marcador en las que pueden aparecer.")]
@@ -22,6 +24,9 @@ public class RoomMarker : MonoBehaviour
     public MarkerType Type => type;
     public int Range => range;
 
+    // Side of the square of tiles that it takes up, with the marker in the bottom left one
+    public int Size => type == MarkerType.Boss ? BossSize : 1;
+
     public void Initialize(MarkerType markerType)
     {
         type = markerType;
@@ -29,10 +34,11 @@ public class RoomMarker : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        int size = type == MarkerType.Enemies ? range * 2 + 1 : 1;
+        int size = type == MarkerType.Enemies ? range * 2 + 1 : Size;
+        Vector3 center = transform.position + new Vector3(Size - 1, Size - 1) * 0.5f;
 
         Gizmos.color = GetColor();
-        Gizmos.DrawWireCube(transform.position, new Vector3(size, size));
+        Gizmos.DrawWireCube(center, new Vector3(size, size));
         Gizmos.DrawSphere(transform.position, 0.2f);
 
 #if UNITY_EDITOR
@@ -47,7 +53,7 @@ public class RoomMarker : MonoBehaviour
             MarkerType.PlayerStart => Color.cyan,
             MarkerType.Enemies => Color.red,
             MarkerType.Stairs => Color.white,
-            MarkerType.Boss => Color.magenta,
+            MarkerType.Boss => new Color(1f, 0.5f, 0f),    // Magenta is for the doors that don't fit
             _ => Color.yellow
         };
     }
