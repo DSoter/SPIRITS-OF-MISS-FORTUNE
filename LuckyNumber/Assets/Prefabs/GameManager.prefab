@@ -112,6 +112,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   mapSize: {x: 23, y: 15}
+  simultaneousAttacks: 0
+  simultaneousMovement: 0
 --- !u!114 &6052416782250698884
 MonoBehaviour:
   m_ObjectHideFlags: 0
