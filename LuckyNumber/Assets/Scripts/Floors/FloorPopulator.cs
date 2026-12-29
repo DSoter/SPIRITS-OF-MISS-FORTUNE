@@ -76,7 +76,7 @@ public class FloorPopulator : MonoBehaviour
             SpawnFromMarker(room, marker, freeCells, enemies);
         }
 
-        if (enemies.Count > 0) { room.gameObject.AddComponent<RoomAlarm>().Initialize(room, enemies, enemiesManager); }
+        if (enemies.Count > 0) { room.gameObject.AddComponent<RoomEncounter>().Initialize(room, enemies, enemiesManager); }
     }
 
     // Each marker gives one enemy, with the same probability for all its types

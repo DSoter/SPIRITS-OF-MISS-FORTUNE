@@ -32,8 +32,17 @@ public class FloorBuilder : MonoBehaviour
             tilemaps.Add(tilemap.name, tilemap);
         }
 
-        List<RoomTemplate> rooms = layout.Rooms.Select(BuildRoom).ToList();
-        foreach (Corridor corridor in layout.Corridors) { BuildCorridor(corridor); }
+        HashSet<Vector2Int> corridorFloor = layout.Corridors.SelectMany(corridor => corridor.Floor).ToHashSet();
+        List<RoomTemplate> rooms = new();
+
+        foreach (PlacedRoom placed in layout.Rooms)
+        {
+            RoomTemplate room = BuildRoom(placed);
+            OpenDoors(room, placed.Footprint.Where(corridorFloor.Contains));
+            rooms.Add(room);
+        }
+
+        foreach (Corridor corridor in layout.Corridors) { BuildWalls(corridor); }
 
         GetComponent<FloorPopulator>().Populate(rooms);
     }
@@ -75,17 +84,24 @@ public class FloorBuilder : MonoBehaviour
         }
     }
 
-    private void BuildCorridor(Corridor corridor)
+    private void OpenDoors(RoomTemplate room, IEnumerable<Vector2Int> doorCells)
+    {
+        RoomGate gate = room.gameObject.AddComponent<RoomGate>();
+        List<Tilemap> wallTilemaps = tilemaps.Values.Where(tilemap => tilemap.CompareTag("Wall")).ToList();
+
+        foreach (Vector3Int cell in doorCells.Select(cell => (Vector3Int)cell))
+        {
+            foreach (Tilemap walls in wallTilemaps.Where(walls => walls.HasTile(cell))) { gate.Add(walls, cell); }
+        }
+
+        gate.Open();
+    }
+
+    private void BuildWalls(Corridor corridor)
     {
         foreach (Vector2Int cell in corridor.Walls)
         {
             corridorWalls.SetTile((Vector3Int)cell, definition.CorridorWall);
-        }
-
-        // The doors are painted as walls, so the used ones are opened here
-        foreach (Tilemap walls in tilemaps.Values.Where(tilemap => tilemap.CompareTag("Wall")))
-        {
-            foreach (Vector2Int cell in corridor.Floor) { walls.SetTile((Vector3Int)cell, null); }
         }
     }
 }

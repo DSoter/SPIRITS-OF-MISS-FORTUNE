@@ -44,8 +44,8 @@ public class EnemiesManager : MonoBehaviour
     {
         if (playerReference == null) { playerReference = FindAnyObjectByType<MovingPlayer>(); }
         enemiesReferences.RemoveAll(e => e == null); // Quita los enemigos muertos
+        OnEnemiesTurnStarted?.Invoke();     // Puede cerrar una sala, así que va antes de buscar los caminos
         UpdateDistanceMap();
-        OnEnemiesTurnStarted?.Invoke();
 
         // Primero los más cercanos, para que no estorben a los de detrás
         List<Enemy> turnOrder = enemiesReferences

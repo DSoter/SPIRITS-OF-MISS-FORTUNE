@@ -33,6 +33,7 @@ public class Enemy : MonoBehaviour
         set { durationAction = value; }
     }
     protected int actualHealth;
+    public bool IsDead => actualHealth <= 0;
 
     protected void NosDespertamos()
     {
