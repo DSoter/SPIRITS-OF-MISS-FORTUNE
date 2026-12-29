@@ -23,11 +23,12 @@ public class RoomMarker : MonoBehaviour
     [Tooltip("Solo para enemigos: casillas alrededor del marcador en las que puede aparecer. Con 0 aparece justo en él.")]
     [SerializeField, Min(0)] private int range = 1;
 
-    [Tooltip("Solo para enemigos: aparece uno de estos. Si está vacía, puede salir cualquiera de la planta.")]
+    [Tooltip("Solo para enemigos y jefes: aparece uno de estos.")]
     [SerializeField] private Enemy[] enemies = { };
 
     public MarkerType Type => type;
-    public int Range => range;
+    public bool SpawnsEnemy => type is MarkerType.Enemies or MarkerType.Boss;
+    public int Range => type == MarkerType.Enemies ? range : 0;
     public IReadOnlyList<Enemy> Enemies => enemies;
 
     // Side of the square of tiles that it takes up, with the marker in the bottom left one
@@ -41,7 +42,7 @@ public class RoomMarker : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        int size = type == MarkerType.Enemies ? range * 2 + 1 : Size;
+        int size = Range * 2 + Size;
         Vector3 center = transform.position + new Vector3(Size - 1, Size - 1) * 0.5f;
 
         Gizmos.color = GetColor();
@@ -55,7 +56,7 @@ public class RoomMarker : MonoBehaviour
 
     private string GetLabel()
     {
-        if (type != MarkerType.Enemies || enemies.Length == 0) { return type.ToString(); }
+        if (!SpawnsEnemy || enemies.Length == 0) { return type.ToString(); }
 
         return string.Join(", ", enemies.Where(enemy => enemy != null).Select(enemy => enemy.name));
     }

@@ -62,7 +62,7 @@ public class RoomBakerTests
     public void BossRoom_WithBossAndTwoDoors_IsValid()
     {
         AddTwoDoors();
-        Add<RoomMarker>(6, 5).Initialize(MarkerType.Boss);
+        Add<RoomMarker>(6, 5).Initialize(MarkerType.Boss, LoadEnemy("Boss"));
 
         Assert.IsTrue(IsValid(), string.Join("\n", room.Errors));
     }
@@ -71,7 +71,7 @@ public class RoomBakerTests
     public void BossRoom_WithOneDoor_IsNotValid()
     {
         Add<RoomDoor>(0, 5);
-        Add<RoomMarker>(6, 5).Initialize(MarkerType.Boss);
+        Add<RoomMarker>(6, 5).Initialize(MarkerType.Boss, LoadEnemy("Boss"));
 
         Assert.IsFalse(IsValid());
     }
@@ -89,7 +89,7 @@ public class RoomBakerTests
     public void BossNextToTheRightWall_DoesNotFit()
     {
         AddTwoDoors();
-        Add<RoomMarker>(11, 5).Initialize(MarkerType.Boss);
+        Add<RoomMarker>(11, 5).Initialize(MarkerType.Boss, LoadEnemy("Boss"));
 
         Assert.IsFalse(IsValid());
     }
@@ -101,10 +101,32 @@ public class RoomBakerTests
     public void EnemiesOfAMarker_AreChecked(string first, string second, bool expected)
     {
         AddTwoDoors();
-        Add<RoomMarker>(6, 5).Initialize(MarkerType.Boss);
+        Add<RoomMarker>(6, 5).Initialize(MarkerType.Boss, LoadEnemy("Boss"));
         Add<RoomMarker>(3, 3).Initialize(MarkerType.Enemies, LoadEnemy(first), LoadEnemy(second));
 
         Assert.AreEqual(expected, IsValid(), string.Join("\n", room.Errors));
+    }
+
+    [Test]
+    public void MarkersWithoutEnemies_AreNotValid()
+    {
+        AddTwoDoors();
+        RoomMarker boss = Add<RoomMarker>(6, 5);
+        boss.Initialize(MarkerType.Boss);
+        Assert.IsFalse(IsValid(), "Boss");
+
+        boss.Initialize(MarkerType.Boss, LoadEnemy("Boss"));
+        Add<RoomMarker>(3, 3).Initialize(MarkerType.Enemies);
+        Assert.IsFalse(IsValid(), "Enemies");
+    }
+
+    [Test]
+    public void SmallEnemyInTheMarkerOfTheBoss_IsNotValid()
+    {
+        AddTwoDoors();
+        Add<RoomMarker>(6, 5).Initialize(MarkerType.Boss, LoadEnemy("Skeleton"));
+
+        Assert.IsFalse(IsValid());
     }
 
     private static Enemy LoadEnemy(string name)

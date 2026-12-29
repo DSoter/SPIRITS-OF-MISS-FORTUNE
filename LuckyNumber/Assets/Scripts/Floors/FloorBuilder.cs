@@ -35,7 +35,7 @@ public class FloorBuilder : MonoBehaviour
         List<RoomTemplate> rooms = layout.Rooms.Select(BuildRoom).ToList();
         foreach (Corridor corridor in layout.Corridors) { BuildCorridor(corridor); }
 
-        GetComponent<FloorPopulator>().Populate(definition, rooms);
+        GetComponent<FloorPopulator>().Populate(rooms);
     }
 
     private RoomTemplate BuildRoom(PlacedRoom placed)

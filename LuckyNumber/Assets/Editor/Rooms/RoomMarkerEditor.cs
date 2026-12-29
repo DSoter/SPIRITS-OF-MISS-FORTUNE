@@ -23,20 +23,23 @@ public class RoomMarkerEditor : Editor
         serializedObject.Update();
         EditorGUILayout.PropertyField(serializedObject.FindProperty("type"));
 
-        bool haveEnemies = Markers.All(marker => marker.Type == MarkerType.Enemies);
-        if (haveEnemies) { EditorGUILayout.PropertyField(serializedObject.FindProperty("range")); }
+        if (Markers.All(marker => marker.Type == MarkerType.Enemies))
+        {
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("range"));
+        }
 
         serializedObject.ApplyModifiedProperties();
 
-        if (haveEnemies) { DrawEnemies(); }
+        RoomMarker first = Markers.First();
+        if (first.SpawnsEnemy && Markers.All(marker => marker.Type == first.Type)) { DrawEnemies(first.Size); }
     }
 
-    private void DrawEnemies()
+    private void DrawEnemies(int size)
     {
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Enemigos que pueden aparecer", EditorStyles.boldLabel);
 
-        foreach (Enemy enemy in availableEnemies)
+        foreach (Enemy enemy in availableEnemies.Where(enemy => enemy.Size == size))
         {
             int count = Markers.Count(marker => marker.Enemies.Contains(enemy));
 
@@ -50,16 +53,16 @@ public class RoomMarkerEditor : Editor
 
         if (Markers.Any(marker => marker.Enemies.Count == 0))
         {
-            EditorGUILayout.HelpBox("Sin ninguna casilla marcada, puede aparecer cualquier enemigo de la planta.", MessageType.Info);
+            EditorGUILayout.HelpBox("Marca al menos un enemigo: aparecerá uno de los marcados.", MessageType.Warning);
         }
     }
 
-    // Each marker keeps the rest of its own enemies
+    // Each marker keeps the rest of its own enemies, except those left from another type of marker
     private void SetAllowed(Enemy enemy, bool isAllowed)
     {
         foreach (RoomMarker marker in Markers)
         {
-            List<Enemy> allowed = marker.Enemies.Where(other => other != null && other != enemy).ToList();
+            List<Enemy> allowed = marker.Enemies.Where(other => other != null && other != enemy && other.Size == marker.Size).ToList();
             if (isAllowed) { allowed.Add(enemy); }
 
             using SerializedObject serializedMarker = new(marker);
@@ -74,13 +77,13 @@ public class RoomMarkerEditor : Editor
         }
     }
 
-    // Without the base of the enemies nor the boss, which has its own marker
+    // Without the base of the enemies
     private static List<Enemy> FindEnemies()
     {
         return AssetDatabase.FindAssets("t:Prefab", new[] { EnemiesFolder })
             .Select(AssetDatabase.GUIDToAssetPath)
             .Select(AssetDatabase.LoadAssetAtPath<Enemy>)
-            .Where(enemy => enemy != null && enemy.GetType() != typeof(Enemy) && enemy.Size == 1)
+            .Where(enemy => enemy != null && enemy.GetType() != typeof(Enemy))
             .ToList();
     }
 }

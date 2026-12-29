@@ -139,12 +139,17 @@ public static class RoomBaker
                 errors.Add($"{marker.name}: una sala {room.Type} no admite marcadores {marker.Type}.");
             }
 
-            if (marker.Type == MarkerType.Enemies) { CheckEnemies(marker, errors); }
+            if (marker.SpawnsEnemy) { CheckEnemies(marker, errors); }
         }
     }
 
     private static void CheckEnemies(RoomMarker marker, List<string> errors)
     {
+        if (marker.Enemies.Count == 0)
+        {
+            errors.Add($"{marker.name}: no tiene ningún enemigo marcado. Marca al menos uno en su Inspector.");
+        }
+
         if (marker.Enemies.Any(enemy => enemy == null))
         {
             errors.Add($"{marker.name}: hay un hueco vacío en su lista de enemigos.");
@@ -155,9 +160,9 @@ public static class RoomBaker
             errors.Add($"{marker.name}: hay enemigos repetidos en su lista.");
         }
 
-        if (marker.Enemies.Any(enemy => enemy != null && enemy.Size > 1))
+        foreach (Enemy enemy in marker.Enemies.Where(enemy => enemy != null && enemy.Size != marker.Size))
         {
-            errors.Add($"{marker.name}: el jefe va en un marcador Boss, no en uno de enemigos.");
+            errors.Add($"{marker.name}: {enemy.name} no puede ir en un marcador {marker.Type}. Los jefes van en los marcadores Boss, y los demás en los Enemies.");
         }
     }
 

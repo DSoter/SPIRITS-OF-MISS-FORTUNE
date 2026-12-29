@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(-100)]    // Before the objects of the scene look for its managers
 public class GameManager : Singleton<GameManager>
 {
     [HideInInspector] public CharacterAbilityManager characterAbilityManager;
@@ -18,6 +19,12 @@ public class GameManager : Singleton<GameManager>
     {
         base.Awake();
 
+        if (Instance != this)
+        {
+            gameObject.SetActive(false);    // The copy of the scene is destroyed later, and nobody has to find it until then
+            return;
+        }
+
         characterAbilityManager = GetComponent<CharacterAbilityManager>();
         luckyNumberManager = GetComponent<LuckyNumberManager>();
         enemiesManager = GetComponent<EnemiesManager>();
@@ -26,7 +33,7 @@ public class GameManager : Singleton<GameManager>
         amuletManager = GetComponent<AmuletManager>();
         runManager = GetComponent<RunManager>();
 
-        if (Instance == this) { runManager.StartNewRun(); }    // The copies of other scenes are destroyed
+        runManager.StartNewRun();
     }
 
     // It lasts until a level is fully revealed, so it also covers the change of scene

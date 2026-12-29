@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-// What a floor can contain. Each floor of the game has its own asset
+// Rooms that a floor can have and how many of each type. The enemies are chosen in the rooms
 [CreateAssetMenu(fileName = "Floor", menuName = "Floors/Floor Definition")]
 public class FloorDefinition : ScriptableObject
 {
@@ -26,19 +26,12 @@ public class FloorDefinition : ScriptableObject
     [SerializeField] private Vector2Int corridorLength = new(2, 6);
     [SerializeField] private TileBase corridorWall;
 
-    [Header("Enemigos")]
-    [Tooltip("Los que salen en los marcadores que no tienen ninguno elegido.")]
-    [SerializeField] private Enemy[] enemies = { };
-    [SerializeField] private Enemy boss;
-
     public Vector2Int CombatRooms => combatRooms;
     public Vector2Int ChestRooms => chestRooms;
     public Vector2Int AltarRooms => altarRooms;
     public Vector2Int ShopRooms => shopRooms;
     public Vector2Int CorridorLength => corridorLength;
     public TileBase CorridorWall => corridorWall;
-    public IReadOnlyList<Enemy> Enemies => enemies;
-    public Enemy Boss => boss;
 
     public IEnumerable<RoomTemplate> GetRooms(RoomType type)
     {

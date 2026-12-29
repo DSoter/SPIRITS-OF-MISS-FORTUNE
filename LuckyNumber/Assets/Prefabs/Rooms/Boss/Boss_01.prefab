@@ -527,7 +527,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomMarker
   type: 6
   range: 1
-  enemies: []
+  enemies:
+  - {fileID: 2831752102422342463, guid: 20292158e7fdc1f4399760dfa4a8b91e, type: 3}
 --- !u!1 &3886262724058428674
 GameObject:
   m_ObjectHideFlags: 0

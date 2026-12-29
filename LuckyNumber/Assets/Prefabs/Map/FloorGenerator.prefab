@@ -389,7 +389,7 @@ MonoBehaviour:
   altarPrefab: {fileID: 2839466627879272703, guid: 4fc0c68419e7160499e41ac322896e31, type: 3}
   shopPrefab: {fileID: 2295975403220249051, guid: 901ca179cb2cad54fab4a891527277d0, type: 3}
   stairsPrefab: {fileID: 7170827059656638941, guid: 59b86bbb05d235d4ca78edf486748f77, type: 3}
-  nextScene: 6
+  finalScene: 6
 --- !u!114 &1482141400953231745
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Random = Unity.Mathematics.Random;
 
 // Puts the player, the objects and the enemies in the markers of the rooms
@@ -11,15 +12,15 @@ public class FloorPopulator : MonoBehaviour
     [SerializeField] private Shop shopPrefab;
     [SerializeField] private Stairs stairsPrefab;
 
-    [Tooltip("Build index of the scene that the stairs lead to.")]
-    [SerializeField] private int nextScene;
+    [Tooltip("Build index of the scene that the stairs of the last floor lead to.")]
+    [SerializeField] private int finalScene;
 
-    private FloorDefinition definition;
+    private RunManager runManager;
     private EnemiesManager enemiesManager;
 
-    public void Populate(FloorDefinition floorDefinition, IReadOnlyList<RoomTemplate> rooms)
+    public void Populate(IReadOnlyList<RoomTemplate> rooms)
     {
-        definition = floorDefinition;
+        runManager = GameManager.Instance.runManager;
         enemiesManager = GameManager.Instance.enemiesManager;
 
         // The boss hides the stairs when it appears, so the enemies go last
@@ -45,9 +46,22 @@ public class FloorPopulator : MonoBehaviour
 
     private void PlaceStairs(Vector3 position, Transform room)
     {
-        SceneController sceneController = FindAnyObjectByType<SceneController>();
         Stairs stairs = Instantiate(stairsPrefab, position, Quaternion.identity, room);
-        stairs.onStairsInteracted.AddListener(_ => sceneController.ExitScene(nextScene));
+        stairs.onStairsInteracted.AddListener(_ => LeaveFloor());
+    }
+
+    // The next floor is generated in the same scene
+    private void LeaveFloor()
+    {
+        SceneController sceneController = FindAnyObjectByType<SceneController>();
+        if (runManager.IsLastFloor)
+        {
+            sceneController.ExitScene(finalScene);
+            return;
+        }
+
+        runManager.AdvanceFloor();
+        sceneController.ExitScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void PlaceEnemies(RoomTemplate room)
@@ -55,15 +69,13 @@ public class FloorPopulator : MonoBehaviour
         List<Enemy> enemies = new();
         HashSet<Vector2Int> freeCells = new(room.Interior);
 
-        // The marker of the boss is in its bottom left tile, and the position of the boss is the center of its four tiles
-        foreach (RoomMarker marker in room.Markers.Where(marker => marker.Type == MarkerType.Boss))
-        {
-            freeCells.ExceptWith(GetSquare(room.GetCell(marker), marker.Size));
-            enemies.Add(Spawn(definition.Boss, marker.transform.position + new Vector3(0.5f, 0.5f)));
-        }
+        // The boss and those with less range go first, because they have fewer tiles to choose from
+        IEnumerable<RoomMarker> markers = room.Markers
+            .Where(marker => marker.SpawnsEnemy)
+            .OrderByDescending(marker => marker.Size)
+            .ThenBy(marker => marker.Range);
 
-        // Those with less range choose first, because they have fewer tiles to choose from
-        foreach (RoomMarker marker in room.Markers.Where(marker => marker.Type == MarkerType.Enemies).OrderBy(marker => marker.Range))
+        foreach (RoomMarker marker in markers)
         {
             SpawnFromMarker(room, marker, freeCells, enemies);
         }
@@ -74,8 +86,8 @@ public class FloorPopulator : MonoBehaviour
     // Each marker gives one enemy, with the same probability for all its types
     private void SpawnFromMarker(RoomTemplate room, RoomMarker marker, HashSet<Vector2Int> freeCells, List<Enemy> enemies)
     {
-        Random random = GameManager.Instance.runManager.CreateRandom(RandomStream.Enemies, marker.transform.position);
-        Enemy type = random.NextElement(marker.Enemies.Count > 0 ? marker.Enemies : definition.Enemies);
+        Random random = runManager.CreateRandom(RandomStream.Enemies, marker.transform.position);
+        Enemy type = random.NextElement(marker.Enemies);
 
         Vector2Int markerCell = room.GetCell(marker);
         List<Vector2Int> cells = GetSquare(markerCell - Vector2Int.one * marker.Range, marker.Range * 2 + 1)
@@ -88,9 +100,10 @@ public class FloorPopulator : MonoBehaviour
             return;
         }
 
+        // The tile is the bottom left one of the enemy, and its position is the center of all of them
         Vector2Int cell = random.NextElement(cells);
-        freeCells.Remove(cell);
-        enemies.Add(Spawn(type, room.transform.TransformPoint(cell + new Vector2(0.5f, 0.5f))));
+        freeCells.ExceptWith(GetSquare(cell, marker.Size));
+        enemies.Add(Spawn(type, room.transform.TransformPoint(cell + Vector2.one * (marker.Size * 0.5f))));
     }
 
     private Enemy Spawn(Enemy prefab, Vector3 position)
