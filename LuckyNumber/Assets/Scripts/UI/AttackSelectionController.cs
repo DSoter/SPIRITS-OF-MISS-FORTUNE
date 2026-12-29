@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using Random = Unity.Mathematics.Random;
 
 public class AttackSelectionController : MonoBehaviour
 {
@@ -31,14 +32,15 @@ public class AttackSelectionController : MonoBehaviour
         List<int> availableFaces = GameManager.Instance.characterAbilityManager.GetFacesWithRoom();
         if (availableFaces.Count == 0) return;
 
+        Random random = GameManager.Instance.runManager.CreateSelectionRandom();
+
         for (int i = 0; i < numberOfOptions; i++)
         {
             Debug.Log("Trying to create attack option " + i);
             AttackOptionInfo optionCard = Instantiate(attackCard).GetComponent<AttackOptionInfo>();
 
-            int index = Random.Range(0, attackPool.Count);
-            BaseDamageAbility ability = attackPool[index]; // Obtiene un ataque aleatorio de la pool de attaques
-            int face = availableFaces[Random.Range(0, availableFaces.Count)]; // Asigna al ataque un turno aleatorio
+            BaseDamageAbility ability = random.NextElement(attackPool); // Obtiene un ataque aleatorio de la pool de attaques
+            int face = random.NextElement(availableFaces); // Asigna al ataque un turno aleatorio
 
             optionCard.Initialize(ability, face); // Prepara la información de la card
             optionCard.transform.SetParent(options.transform, false);

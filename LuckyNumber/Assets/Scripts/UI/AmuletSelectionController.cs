@@ -3,6 +3,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using Random = Unity.Mathematics.Random;
 
 // Shared behaviour of the scenes that offer random amulets: the chest and the shop
 public abstract class AmuletSelectionController : MonoBehaviour
@@ -17,6 +18,7 @@ public abstract class AmuletSelectionController : MonoBehaviour
     [SerializeField] private RefreshButton refreshButton;
 
     private List<AmuletData> offeredCharms = new();
+    private int timesRefreshed;
 
     protected abstract void InitializeCard(GameObject card, AmuletData charm);
 
@@ -54,6 +56,7 @@ public abstract class AmuletSelectionController : MonoBehaviour
             Destroy(card.gameObject);
         }
 
+        timesRefreshed++;
         CreateOptions();
     }
 
@@ -78,16 +81,29 @@ public abstract class AmuletSelectionController : MonoBehaviour
     // Picks random amulets, never the same group that is already on offer
     private List<AmuletData> PickCharms()
     {
+        Random random = GameManager.Instance.runManager.CreateSelectionRandom(timesRefreshed);
         List<AmuletData> availableCharms = GetAvailableCharms();
         List<AmuletData> charms;
 
         do
         {
-            charms = Enumerable.Range(0, numberOfOptions)
-                .Select(_ => availableCharms[Random.Range(0, availableCharms.Count)])
-                .ToList();
+            charms = DrawCharms(ref random, availableCharms);
         }
         while (availableCharms.Count > 1 && IsOffered(charms));
+
+        return charms;
+    }
+
+    // Draws from the whole pool and skips what isn't available, so the health of the player changes the offer as little as possible
+    private List<AmuletData> DrawCharms(ref Random random, List<AmuletData> availableCharms)
+    {
+        List<AmuletData> charms = new();
+
+        while (charms.Count < numberOfOptions && availableCharms.Count > 0)
+        {
+            AmuletData charm = random.NextElement(amuletsPool);
+            if (availableCharms.Contains(charm)) { charms.Add(charm); }
+        }
 
         return charms;
     }

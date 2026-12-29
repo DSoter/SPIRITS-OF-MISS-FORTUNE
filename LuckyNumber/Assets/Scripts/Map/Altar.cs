@@ -1,20 +1,5 @@
-using UnityEngine;
-using UnityEngine.SceneManagement;
-
-public class Altar : MonoBehaviour
+public class Altar : SelectionPoint
 {
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            Time.timeScale = 0f;
-
-            Debug.Log("LOADING ATTACK SELECTION");
-            SceneManager.LoadSceneAsync("Attack_Selection", LoadSceneMode.Additive);
-
-            Destroy(gameObject);
-        }
-    }
+    protected override string SelectionScene => "Attack_Selection";
+    protected override RandomStream Stream => RandomStream.Altar;
 }
