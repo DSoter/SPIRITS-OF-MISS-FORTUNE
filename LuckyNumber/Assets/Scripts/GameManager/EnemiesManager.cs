@@ -34,11 +34,17 @@ public class EnemiesManager : MonoBehaviour
     private Tilemap[] wallTilemaps = new Tilemap[0];
     private DistanceMap distanceMap;
 
-    // Los enemigos no empiezan a moverse hasta que terminan los ataques
-    public bool MovementAllowed { get; private set; } = true;
+    [Tooltip("Pasos de más que puede tener un rodeo para esquivar a otros enemigos. Si es más largo, esperan detrás.")]
+    [SerializeField, Min(0)] private int maxDetour = 2;
+    private readonly HashSet<Vector2Int> occupiedCells = new HashSet<Vector2Int>();
+    private readonly Dictionary<Vector2Int, bool> wallCache = new Dictionary<Vector2Int, bool>(); // Se vacía cada turno
+    private readonly HashSet<Vector2Int> pickupCells = new HashSet<Vector2Int>();
 
     [Tooltip("Si está activado, todos preparan y lanzan sus ataques a la vez. Si no, uno detrás de otro.")]
     [SerializeField] private bool simultaneousAttacks = true;
+
+    [Tooltip("Si está activado, todos se mueven a la vez. Si no, uno detrás de otro.")]
+    [SerializeField] private bool simultaneousMovement = true;
 
     public IEnumerator DoEnemiesActions()
     {
@@ -54,10 +60,9 @@ public class EnemiesManager : MonoBehaviour
             .ToList();
 
         // Fase 1: todos deciden. Los ataques se lanzan ya y los movimientos quedan reservados
-        MovementAllowed = false;
         float attackEnd = Time.time;    // Fin del último golpe
         float prepareEnd = Time.time;   // Fin de la última preparación (no tiene animación)
-        float moveDuration = 0;
+        List<(Enemy enemy, float duration)> movers = new List<(Enemy, float)>();
 
         foreach (Enemy enemy in turnOrder)
         {
@@ -65,11 +70,12 @@ public class EnemiesManager : MonoBehaviour
             if (enemy == null) { continue; }
 
             enemy.HasAttacked = false;
+            enemy.MovementReleased = false;
             float timeOnAction = enemy.TakeTurn();
 
             if (enemy.IsMoving)
             {
-                moveDuration = Mathf.Max(moveDuration, timeOnAction);
+                movers.Add((enemy, timeOnAction));
             }
             else if (!simultaneousAttacks)
             {
@@ -88,11 +94,33 @@ public class EnemiesManager : MonoBehaviour
         if (attackEnd > Time.time) { yield return new WaitForSeconds(attackEnd - Time.time); }
         if (GameManager.Instance.IsInTransition) { yield break; }   // An attack may have started the transition
 
-        // Fase 2: todos los movimientos a la vez
-        MovementAllowed = true;
-        float endTime = Mathf.Max(prepareEnd, Time.time + moveDuration);
-        if (endTime > Time.time) { yield return new WaitForSeconds(endTime - Time.time); }
-        while (turnOrder.Any(e => e != null && e.IsMoving)) { yield return null; }
+        // Fase 2: movimientos
+        if (simultaneousMovement)
+        {
+            float endTime = prepareEnd;
+            foreach (var (enemy, duration) in movers)
+            {
+                if (enemy == null) { continue; }
+                enemy.MovementReleased = true;
+                endTime = Mathf.Max(endTime, Time.time + duration);
+            }
+            if (endTime > Time.time) { yield return new WaitForSeconds(endTime - Time.time); }
+            while (movers.Any(m => m.enemy != null && m.enemy.IsMoving)) { yield return null; }
+        }
+        else
+        {
+            if (prepareEnd > Time.time) { yield return new WaitForSeconds(prepareEnd - Time.time); }
+
+            // En el mismo orden en que han decidido, para no pisar a uno que aún no ha salido
+            foreach (var (enemy, duration) in movers)
+            {
+                if (GameManager.Instance.IsInTransition) { yield break; }
+                if (enemy == null) { continue; }
+                enemy.MovementReleased = true;
+                yield return new WaitForSeconds(duration);
+                while (enemy != null && enemy.IsMoving) { yield return null; }
+            }
+        }
 
         // Para que los raycasts del jugador vean ya las nuevas posiciones
         Physics2D.SyncTransforms();
@@ -105,8 +133,17 @@ public class EnemiesManager : MonoBehaviour
             .Where(t => t.CompareTag("Wall"))
             .ToArray();
 
+        wallCache.Clear();
+
+        // Cofres, altares y tiendas: ningún enemigo puede pisarlos
+        pickupCells.Clear();
+        foreach (GameObject pickup in GameObject.FindGameObjectsWithTag("Pickup"))
+        {
+            pickupCells.Add(WorldToCell(pickup.transform.position));
+        }
+
         // Se crea cada turno para que los cambios en el Inspector se apliquen también en Play
-        distanceMap = new DistanceMap(mapSize.x / 2, mapSize.y / 2, IsWall);
+        distanceMap = new DistanceMap(mapSize.x / 2, mapSize.y / 2, IsWall, pickupCells.Contains);
         distanceMap.Recalculate(WorldToCell(playerReference.transform.position));
     }
 
@@ -118,13 +155,15 @@ public class EnemiesManager : MonoBehaviour
     public Vector3 GetStepDirection(Enemy enemy)
     {
         Vector2Int from = AnchorCell(enemy.transform.position, enemy.Size);
-        if (distanceMap.TryGetNextStep(from, enemy.Size, enemy.CanPassWalls,
-                                       anchor => IsOccupied(anchor, enemy), out Vector2Int next))
+        FillOccupiedCells(enemy);
+        if (!distanceMap.TryGetNextStep(from, enemy.Size, enemy.CanPassWalls, maxDetour,
+                                        anchor => IsOccupied(anchor, enemy.Size), out Vector2Int next))
         {
-            Vector2Int step = next - from;
-            return new Vector3(step.x, step.y, 0);
+            return Vector3.zero;
         }
-        return Vector3.zero;
+
+        Vector2Int step = next - from;
+        return new Vector3(step.x, step.y, 0);
     }
 
     // Casilla inferior izquierda. Un enemigo de 2x2 tiene su posición en el centro de sus 4 casillas
@@ -148,6 +187,16 @@ public class EnemiesManager : MonoBehaviour
 
     private bool IsWall(Vector2Int cell)
     {
+        if (!wallCache.TryGetValue(cell, out bool wall))
+        {
+            wall = HasWallTile(cell);
+            wallCache.Add(cell, wall);
+        }
+        return wall;
+    }
+
+    private bool HasWallTile(Vector2Int cell)
+    {
         Vector3 center = CellCenter(cell);
         foreach (Tilemap t in wallTilemaps)
         {
@@ -156,33 +205,38 @@ public class EnemiesManager : MonoBehaviour
         return false;
     }
 
-    private bool IsOccupied(Vector2Int anchor, Enemy self)
+    // Casillas de todos los demás enemigos (su destino, si ya han decidido moverse)
+    private void FillOccupiedCells(Enemy self)
     {
-        RectInt area = new RectInt(anchor.x, anchor.y, self.Size, self.Size);
+        occupiedCells.Clear();
 
         foreach (Enemy other in enemiesReferences)
         {
             if (other == null || other == self) { continue; }
 
-            Vector2Int otherAnchor = AnchorCell(other.LogicalPosition, other.Size);
-            if (area.Overlaps(new RectInt(otherAnchor.x, otherAnchor.y, other.Size, other.Size)))
+            Vector2Int anchor = AnchorCell(other.LogicalPosition, other.Size);
+            for (int x = 0; x < other.Size; x++)
             {
-                return true;
+                for (int y = 0; y < other.Size; y++)
+                {
+                    occupiedCells.Add(anchor + new Vector2Int(x, y));
+                }
             }
         }
+    }
 
-        // Como hasta ahora, los objetos recogibles solo frenan a los que no atraviesan muros
-        if (self.CanPassWalls) { return false; }
-
-        foreach (Vector2Int cell in area.allPositionsWithin)
+    private bool IsOccupied(Vector2Int anchor, int size)
+    {
+        for (int x = 0; x < size; x++)
         {
-            if (Physics2D.OverlapPointAll(CellCenter(cell)).Any(c => c.CompareTag("Pickup")))
+            for (int y = 0; y < size; y++)
             {
-                return true;
+                if (occupiedCells.Contains(anchor + new Vector2Int(x, y))) { return true; }
             }
         }
         return false;
     }
+
     public void RegisterEnemyAttackTile(BaseDamageAbility.TileAffected tile)
     {
         previewManager.RegisterTile(tile, PreviewManager.TypeTile.EnemyAttack);
