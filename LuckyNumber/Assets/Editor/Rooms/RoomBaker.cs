@@ -17,6 +17,7 @@ public static class RoomBaker
         { RoomType.Chest, MarkerType.Chest },
         { RoomType.Altar, MarkerType.Altar },
         { RoomType.Shop, MarkerType.Shop },
+        { RoomType.Boss, MarkerType.Boss },
         { RoomType.Exit, MarkerType.Stairs }
     };
 
@@ -78,7 +79,8 @@ public static class RoomBaker
     private static void CheckDoors(RoomTemplate room, RoomShape shape, List<string> errors)
     {
         RoomDoor[] doors = room.Doors;
-        if (doors.Length == 0) { errors.Add("La sala no tiene puertas."); }
+        int minDoors = GetMinDoors(room.Type);
+        if (doors.Length < minDoors) { errors.Add($"Faltan puertas: una sala {room.Type} necesita al menos {minDoors}."); }
 
         HashSet<Vector2Int> usedCells = new();
         foreach (RoomDoor door in doors)
@@ -101,6 +103,12 @@ public static class RoomBaker
                 break;
             }
         }
+    }
+
+    // The boss is always between the rest of the floor and the exit
+    private static int GetMinDoors(RoomType type)
+    {
+        return type == RoomType.Boss ? 2 : 1;
     }
 
     private static void CheckMarkers(RoomTemplate room, RoomShape shape, List<string> errors)

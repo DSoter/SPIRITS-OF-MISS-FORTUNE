@@ -7,7 +7,8 @@ public enum MarkerType
     Chest = 2,
     Altar = 3,
     Shop = 4,
-    Stairs = 5
+    Stairs = 5,
+    Boss = 6
 }
 
 // Place of a room where the generator will put something
@@ -46,6 +47,7 @@ public class RoomMarker : MonoBehaviour
             MarkerType.PlayerStart => Color.cyan,
             MarkerType.Enemies => Color.red,
             MarkerType.Stairs => Color.white,
+            MarkerType.Boss => Color.magenta,
             _ => Color.yellow
         };
     }

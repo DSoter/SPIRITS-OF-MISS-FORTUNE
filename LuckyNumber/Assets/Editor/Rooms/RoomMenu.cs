@@ -25,7 +25,10 @@ public static class RoomMenu
     [MenuItem(Menu + "Nueva sala/Tienda", priority = 4)]
     private static void CreateShop() => Create(RoomType.Shop);
 
-    [MenuItem(Menu + "Nueva sala/Salida", priority = 5)]
+    [MenuItem(Menu + "Nueva sala/Jefe", priority = 5)]
+    private static void CreateBoss() => Create(RoomType.Boss);
+
+    [MenuItem(Menu + "Nueva sala/Salida", priority = 6)]
     private static void CreateExit() => Create(RoomType.Exit);
 
     [MenuItem(Menu + "Validar todas", priority = 20)]
