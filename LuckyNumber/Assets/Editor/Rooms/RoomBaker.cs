@@ -97,7 +97,7 @@ public static class RoomBaker
 
             foreach (Vector2Int doorCell in RoomShape.GetDoorCells(cell, door.Direction, RoomDoor.WidthWithJambs))
             {
-                if (usedCells.Add(doorCell)) { continue; }
+                if (usedCells.Add(doorCell) || room.Type == RoomType.Exit) { continue; }    // Only one door of the exit is opened
 
                 errors.Add($"{door.name}: está demasiado cerca de otra puerta.");
                 break;

@@ -87,10 +87,7 @@ MonoBehaviour:
   - {x: -11, y: 3}
   - {x: -10, y: 2}
   - {x: -10, y: 3}
-  errors:
-  - "Door (1): est\xE1 demasiado cerca de otra puerta."
-  - "Door (2): est\xE1 demasiado cerca de otra puerta."
-  - "Door (3): est\xE1 demasiado cerca de otra puerta."
+  errors: []
 --- !u!1 &247214866052856836
 GameObject:
   m_ObjectHideFlags: 0
