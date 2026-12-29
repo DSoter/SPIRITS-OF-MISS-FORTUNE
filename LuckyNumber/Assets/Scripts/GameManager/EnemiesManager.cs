@@ -33,8 +33,10 @@ public class EnemiesManager : MonoBehaviour
     private Tilemap[] wallTilemaps = new Tilemap[0];
     private DistanceMap distanceMap;
 
-    // Cuánto peor puede ser el número de la casilla elegida si las mejores están ocupadas
-    private const int MaxDetour = 2;
+    [Tooltip("Pasos de más que puede tener un rodeo para esquivar a otros enemigos. Si es más largo, esperan detrás.")]
+    [SerializeField, Min(0)] private int maxDetour = 2;
+    private readonly HashSet<Vector2Int> occupiedCells = new HashSet<Vector2Int>();
+    private readonly Dictionary<Vector2Int, bool> wallCache = new Dictionary<Vector2Int, bool>(); // Se vacía cada turno
     private readonly HashSet<Vector2Int> pickupCells = new HashSet<Vector2Int>();
 
     [Tooltip("Si está activado, todos preparan y lanzan sus ataques a la vez. Si no, uno detrás de otro.")]
@@ -129,6 +131,8 @@ public class EnemiesManager : MonoBehaviour
             .Where(t => t.CompareTag("Wall"))
             .ToArray();
 
+        wallCache.Clear();
+
         // Cofres, altares y tiendas: ningún enemigo puede pisarlos
         pickupCells.Clear();
         foreach (GameObject pickup in GameObject.FindGameObjectsWithTag("Pickup"))
@@ -149,12 +153,12 @@ public class EnemiesManager : MonoBehaviour
     public Vector3 GetStepDirection(Enemy enemy)
     {
         Vector2Int from = AnchorCell(enemy.transform.position, enemy.Size);
-        bool found = distanceMap.TryGetNextStep(from, enemy.Size, enemy.CanPassWalls, MaxDetour,
-                                                enemy.CellToAvoid, anchor => IsOccupied(anchor, enemy),
-                                                out Vector2Int next, out bool isDetour);
-
-        enemy.CellToAvoid = isDetour ? from : (Vector2Int?)null;
-        if (!found) { return Vector3.zero; }
+        FillOccupiedCells(enemy);
+        if (!distanceMap.TryGetNextStep(from, enemy.Size, enemy.CanPassWalls, maxDetour,
+                                        anchor => IsOccupied(anchor, enemy.Size), out Vector2Int next))
+        {
+            return Vector3.zero;
+        }
 
         Vector2Int step = next - from;
         return new Vector3(step.x, step.y, 0);
@@ -181,6 +185,16 @@ public class EnemiesManager : MonoBehaviour
 
     private bool IsWall(Vector2Int cell)
     {
+        if (!wallCache.TryGetValue(cell, out bool wall))
+        {
+            wall = HasWallTile(cell);
+            wallCache.Add(cell, wall);
+        }
+        return wall;
+    }
+
+    private bool HasWallTile(Vector2Int cell)
+    {
         Vector3 center = CellCenter(cell);
         foreach (Tilemap t in wallTilemaps)
         {
@@ -189,18 +203,33 @@ public class EnemiesManager : MonoBehaviour
         return false;
     }
 
-    private bool IsOccupied(Vector2Int anchor, Enemy self)
+    // Casillas de todos los demás enemigos (su destino, si ya han decidido moverse)
+    private void FillOccupiedCells(Enemy self)
     {
-        RectInt area = new RectInt(anchor.x, anchor.y, self.Size, self.Size);
+        occupiedCells.Clear();
 
         foreach (Enemy other in enemiesReferences)
         {
             if (other == null || other == self) { continue; }
 
-            Vector2Int otherAnchor = AnchorCell(other.LogicalPosition, other.Size);
-            if (area.Overlaps(new RectInt(otherAnchor.x, otherAnchor.y, other.Size, other.Size)))
+            Vector2Int anchor = AnchorCell(other.LogicalPosition, other.Size);
+            for (int x = 0; x < other.Size; x++)
             {
-                return true;
+                for (int y = 0; y < other.Size; y++)
+                {
+                    occupiedCells.Add(anchor + new Vector2Int(x, y));
+                }
+            }
+        }
+    }
+
+    private bool IsOccupied(Vector2Int anchor, int size)
+    {
+        for (int x = 0; x < size; x++)
+        {
+            for (int y = 0; y < size; y++)
+            {
+                if (occupiedCells.Contains(anchor + new Vector2Int(x, y))) { return true; }
             }
         }
         return false;

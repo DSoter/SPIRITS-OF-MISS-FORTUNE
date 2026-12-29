@@ -73,46 +73,44 @@ public class DistanceMap
     }
 
     /// <summary>
-    /// Elige el paso libre hacia la casilla con el número más bajo. Si las mejores están ocupadas,
-    /// acepta una peor siempre que no supere en más de maxExtra al número de la mejor.
+    /// Elige el siguiente paso contando a los demás enemigos como muros. Si así no hay camino, o es
+    /// más de maxDetour pasos más largo que sin ellos, solo avanza por el camino corto si está libre.
     /// </summary>
-    /// <param name="avoid">Casilla a la que no volver (para no ir y venir tras un rodeo).</param>
-    /// <param name="isDetour">True si el paso elegido no acerca al jugador.</param>
-    public bool TryGetNextStep(Vector2Int from, int size, bool canPassWalls, int maxExtra,
-                               Vector2Int? avoid, Func<Vector2Int, bool> isOccupied,
-                               out Vector2Int next, out bool isDetour)
+    /// <param name="isOccupied">True si en esa posición chocaría con otro enemigo.</param>
+    public bool TryGetNextStep(Vector2Int from, int size, bool canPassWalls, int maxDetour,
+                               Func<Vector2Int, bool> isOccupied, out Vector2Int next)
     {
         next = from;
-        isDetour = false;
 
-        int current = GetDistance(from, size, canPassWalls);
-        if (current <= 1) return false; // Ya está tocando al jugador
+        int shortest = GetDistance(from, size, canPassWalls);
+        if (shortest <= 1) return false; // Ya está tocando al jugador
 
-        // El mejor número de alrededor, esté ocupado o no
-        int ideal = Unreachable;
-        foreach (Vector2Int direction in Directions)
-            ideal = Math.Min(ideal, GetDistance(from + direction, size, canPassWalls));
+        // Mapa con los enemigos como muros: cambia según quién se haya movido ya
+        int[,] blocked = Build(size, canPassWalls, isOccupied);
+        RectInt bounds = Bounds(size);
+        int Around(Vector2Int a) =>
+            bounds.Contains(a) ? blocked[a.x - bounds.xMin, a.y - bounds.yMin] : Unreachable;
 
-        if (ideal == Unreachable) return false;
+        int current = Around(from);
+        bool goAround = current != Unreachable &&
+                        (shortest == Unreachable || current - shortest <= maxDetour);
 
-        int best = Unreachable;
+        int best = goAround ? current : shortest;
         foreach (Vector2Int direction in Directions)
         {
             Vector2Int candidate = from + direction;
-            int distance = GetDistance(candidate, size, canPassWalls);
+            int distance = goAround ? Around(candidate) : GetDistance(candidate, size, canPassWalls);
 
-            if (distance == Unreachable || distance - ideal > maxExtra) continue;
-            if (distance >= best || candidate == avoid || isOccupied(candidate)) continue;
+            if (distance >= best || isOccupied(candidate)) continue;
 
             best = distance;
             next = candidate;
         }
 
-        isDetour = next != from && best >= current;
         return next != from;
     }
 
-    private int[,] Build(int size, bool canPassWalls)
+    private int[,] Build(int size, bool canPassWalls, Func<Vector2Int, bool> isOccupied = null)
     {
         RectInt bounds = Bounds(size);
         int[,] map = new int[bounds.width, bounds.height];
@@ -149,6 +147,7 @@ public class DistanceMap
             int x = anchor.x - bounds.xMin;
             int y = anchor.y - bounds.yMin;
             if (map[x, y] != Unreachable || !Fits(anchor, size, canPassWalls)) return;
+            if (isOccupied != null && isOccupied(anchor)) return;
 
             map[x, y] = distance;
             queue.Enqueue(anchor);

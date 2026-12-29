@@ -99,8 +99,6 @@ public class Enemy : MonoBehaviour
     public bool HasAttacked { get; set; }
     // EnemiesManager decide cuándo empieza la animación de movimiento
     public bool MovementReleased { get; set; } = true;
-    // Casilla de la que viene tras un rodeo: no vuelve a ella en el siguiente paso
-    public Vector2Int? CellToAvoid { get; set; }
 
     // Dirección del siguiente paso (Vector3.zero si no puede acercarse)
     protected Vector3 StepTowardsPlayer()
