@@ -4,20 +4,23 @@ public class AmuletHUD : MonoBehaviour
 {
     [SerializeField] private MiniAmulet miniAmuletPrefab;
 
+    private AmuletManager amuletManager;
+
     private void OnEnable()
     {
-        GameManager.Instance.amuletManager.AmuletAdded += CreateIcon;
+        amuletManager = GameManager.Instance.amuletManager;
+        amuletManager.AmuletAdded += CreateIcon;
     }
 
     private void OnDisable()
     {
-        GameManager.Instance.amuletManager.AmuletAdded -= CreateIcon;
+        amuletManager.AmuletAdded -= CreateIcon;    // The GameManager may be already destroyed when the game closes
     }
 
     private void Start()
     {
         // Iconos de los amuletos que ya existen al cargar la escena
-        foreach (Amulet amulet in GameManager.Instance.amuletManager.GetAmulets())
+        foreach (Amulet amulet in amuletManager.GetAmulets())
             CreateIcon(amulet);
     }
 
