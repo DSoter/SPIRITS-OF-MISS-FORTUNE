@@ -23,7 +23,9 @@ public class BigEnemy : Enemy
     {
         base.enemyActionDuration = enemyAttackDuration;
         base.NosDespertamos();
-        stairs = FindAnyObjectByType<Stairs>().gameObject;
+        // En la sala de pruebas no hay escaleras
+        Stairs found = FindAnyObjectByType<Stairs>();
+        stairs = found != null ? found.gameObject : null;
         if (stairs != null) { stairs.SetActive(false); }
     }
     public BossState state = BossState.Wait;

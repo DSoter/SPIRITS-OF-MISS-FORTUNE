@@ -195,8 +195,12 @@ public class Enemy : MonoBehaviour
     }
     protected IEnumerator MoveOneTile(Vector3 lookingDirection)
     {
+        return MoveTo(transform.position + lookingDirection);
+    }
+    protected IEnumerator MoveTo(Vector3 target)
+    {
         // La casilla se reserva ya, pero la animación espera su turno de moverse
-        moveTarget = transform.position + lookingDirection;
+        moveTarget = target;
         while (!MovementReleased) { yield return null; }
         transform.DOMove(moveTarget.Value, enemyActionDuration);
         yield return new WaitForSeconds(enemyActionDuration);

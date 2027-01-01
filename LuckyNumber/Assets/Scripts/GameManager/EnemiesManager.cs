@@ -237,6 +237,28 @@ public class EnemiesManager : MonoBehaviour
         return false;
     }
 
+    // Para los enemigos que eligen sus casillas. Los muros son los del turno actual
+    public Vector2Int GetCell(Vector3 position) => WorldToCell(position);
+    public bool IsWallCell(Vector2Int cell) => IsWall(cell);
+
+    public Enemy GetEnemyAt(Vector2Int cell, Enemy except = null)
+    {
+        foreach (Enemy enemy in enemiesReferences)
+        {
+            if (enemy == null || enemy == except || enemy.IsDead) { continue; }
+
+            Vector2Int anchor = AnchorCell(enemy.LogicalPosition, enemy.Size);
+            if (new RectInt(anchor, Vector2Int.one * enemy.Size).Contains(cell)) { return enemy; }
+        }
+        return null;
+    }
+
+    public void AddEnemy(Enemy enemy)
+    {
+        enemy.enemiesManager = this;
+        enemiesReferences.Add(enemy);
+    }
+
     public void RegisterEnemyAttackTile(BaseDamageAbility.TileAffected tile)
     {
         previewManager.RegisterTile(tile, PreviewManager.TypeTile.EnemyAttack);
