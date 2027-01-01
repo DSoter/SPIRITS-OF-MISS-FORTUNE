@@ -15,6 +15,8 @@ public class RunManager : MonoBehaviour
     public uint Seed { get; private set; }
     public int Floor { get; private set; }
     public bool IsLastFloor => Floor >= floorCount;
+    // Seconds played in the run, without the time in the pause menu
+    public float PlayTime { get; private set; }
 
     // The object that opened the current selection scene
     private RandomStream selectionStream;
@@ -24,7 +26,14 @@ public class RunManager : MonoBehaviour
     {
         Seed = useTestingSeed ? testingSeed : (uint)UnityEngine.Random.Range(int.MinValue, int.MaxValue);
         Floor = 1;
+        PlayTime = 0f;
         Debug.Log($"New run with seed {Seed}");
+    }
+
+    // The player adds it, so it only counts while there is one in a level
+    public void AddPlayTime(float seconds)
+    {
+        PlayTime += seconds;
     }
 
     public void AdvanceFloor()

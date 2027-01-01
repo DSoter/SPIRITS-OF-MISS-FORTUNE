@@ -33,6 +33,7 @@ public class MovingPlayer : MonoBehaviour
     public event Action<Vector3> AttackDirectionChanged;
 
     public bool isMoving;
+    private bool countsPlayTime;    // The final scene is after the run
     private bool moveButtonIsPushed;
     private bool isNewPress;    // Only a new press can turn the player, so holding a key never spends turns
 
@@ -64,9 +65,11 @@ public class MovingPlayer : MonoBehaviour
     {
         enemiesManager = FindAnyObjectByType<EnemiesManager>();
         enemiesManager.PlayerReference = this;
+        countsPlayTime = gameObject.scene.name != SceneNames.Final;
     }
     private void Update()
     {
+        if (countsPlayTime && !PauseSystem.IsPaused) { GameManager.Instance.runManager.AddPlayTime(Time.unscaledDeltaTime); }
         if (PauseSystem.BlocksInput) { return; }
         if (GameManager.Instance.IsInTransition) { return; }
 
