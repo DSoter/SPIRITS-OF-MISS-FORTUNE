@@ -19,4 +19,5 @@ MonoBehaviour:
   turns: 13
   damage: 2
   sprite: {fileID: 21300000, guid: 8125086f5f354721997b3477aa2ba778, type: 3}
-  fallSeconds: 0.35
+  fallSeconds: 0.22
+  restSeconds: 0.35

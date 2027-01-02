@@ -13,7 +13,7 @@ public class CurseManager : MonoBehaviour
 
     [Header("Golpe")]
     [SerializeField] private GameObject hitboxPrefab;
-    [SerializeField, Min(0.05f)] private float hitDuration = 0.25f;
+    [SerializeField, Min(0.05f)] private float hitDuration = 0.1f;
 
     [Header("Aviso al llegar al piso")]
     [SerializeField] private TMP_FontAsset font;

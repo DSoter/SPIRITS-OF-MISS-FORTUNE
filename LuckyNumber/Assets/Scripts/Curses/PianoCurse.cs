@@ -30,10 +30,11 @@ public class PianoCurse : Curse
         piano.transform.DOMove(ground, data.FallSeconds).SetEase(Ease.InQuad);    // Cada vez más rápido
         yield return new WaitForSeconds(data.FallSeconds);
 
-        // El daño llega al tocar el suelo, y el piano se queda ahí mientras dura
+        // El daño llega al tocar el suelo, y el piano se queda ahí un momento
         AudioManager.Instance.PlaySound("enemy_attack");
         manager.Hit(target, data.Damage);
         yield return manager.WaitForHits();
+        yield return new WaitForSeconds(data.RestSeconds);
 
         if (piano != null)
         {
