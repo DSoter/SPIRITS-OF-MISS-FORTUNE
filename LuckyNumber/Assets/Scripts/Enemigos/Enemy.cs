@@ -1,5 +1,6 @@
 ﻿using DG.Tweening;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
@@ -9,6 +10,10 @@ public class Enemy : MonoBehaviour
     [SerializeField] float durationAction = 0.3f;
     [SerializeField] GameObject emptyParent;
     [SerializeField] int karmaNumber;
+
+    public int MaxHealth => maxHealth;
+    // Para el glosario del menú de pausa
+    public virtual IEnumerable<GlossaryAttack> GlossaryAttacks() { yield break; }
 
     // Los dormidos no tienen turno, pero siguen ocupando su casilla
     public bool IsAwake { get; set; } = true;

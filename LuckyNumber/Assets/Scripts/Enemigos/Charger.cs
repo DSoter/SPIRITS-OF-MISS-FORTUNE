@@ -15,6 +15,11 @@ public class Charger : PatternEnemy
 
     private Vector2Int chargeDirection;
 
+    public override IEnumerable<GlossaryAttack> GlossaryAttacks()
+    {
+        yield return new GlossaryAttack("Charge", AttackPatterns.Slam(Vector2Int.zero, Size, Vector2Int.up, chargeLength), chargeDamage);
+    }
+
     public override float TakeTurn()
     {
         if (IsDead || IsVeryFar()) { return 0; }

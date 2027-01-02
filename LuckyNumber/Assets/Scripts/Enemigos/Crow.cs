@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections.Generic;
 
 public class Crow : Enemy
 {
@@ -7,6 +8,11 @@ public class Crow : Enemy
     [SerializeField] EnemyAttack basicAttack;
     private Vector3 attackingDirection;
     public override bool CanPassWalls => true;
+    public override IEnumerable<GlossaryAttack> GlossaryAttacks()
+    {
+        yield return GlossaryAttack.FromTiles("Peck", basicAttack.TileAffecteds);
+    }
+
     private void Awake()
     {
         base.enemyActionDuration = enemyAttackDuration;

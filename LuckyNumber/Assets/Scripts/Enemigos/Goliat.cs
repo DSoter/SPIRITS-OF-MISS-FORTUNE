@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections.Generic;
 
 public class Goliat: Enemy
 {
@@ -12,6 +13,12 @@ public class Goliat: Enemy
     {
         Wait, Ready, Attacking, Attacking2ElRetorno
     }
+    public override IEnumerable<GlossaryAttack> GlossaryAttacks()
+    {
+        yield return GlossaryAttack.FromTiles("Inner ring", innerAttack.TileAffecteds);
+        yield return GlossaryAttack.FromTiles("Outer ring", outerAttack.TileAffecteds);
+    }
+
     private void Awake()
     {
         base.enemyActionDuration = enemyAttackDuration;

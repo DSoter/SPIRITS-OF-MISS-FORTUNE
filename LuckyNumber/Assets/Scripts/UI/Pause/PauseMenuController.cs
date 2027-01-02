@@ -10,6 +10,8 @@ public class PauseMenuController : MonoBehaviour
     [SerializeField] private Button optionsButton;
     [SerializeField] private Button menuButton;
     [SerializeField] private GameObject optionsPanel;
+    [SerializeField] private Button glossaryButton;
+    [SerializeField] private GlossaryPanel glossaryPanel;
 
     private void Awake()
     {
@@ -17,6 +19,9 @@ public class PauseMenuController : MonoBehaviour
         optionsButton.onClick.AddListener(() => optionsPanel.SetActive(true));
         menuButton.onClick.AddListener(PauseSystem.ReturnToMenu);
         optionsPanel.SetActive(false);
+        glossaryButton.onClick.AddListener(() => glossaryPanel.gameObject.SetActive(true));
+        glossaryPanel.Closed += () => glossaryPanel.gameObject.SetActive(false);
+        glossaryPanel.gameObject.SetActive(false);
         PauseSystem.Register(this);
     }
 
@@ -30,10 +35,12 @@ public class PauseMenuController : MonoBehaviour
         }
     }
 
-    // Escape closes the options first
+    // Escape closes the glossary or the options first
     public void Back()
     {
-        if (optionsPanel.activeSelf)
+        if (glossaryPanel.gameObject.activeSelf)
+            glossaryPanel.gameObject.SetActive(false);
+        else if (optionsPanel.activeSelf)
             optionsPanel.SetActive(false);
         else
             PauseSystem.Resume();

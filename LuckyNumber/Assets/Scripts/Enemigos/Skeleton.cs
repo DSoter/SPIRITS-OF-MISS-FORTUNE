@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections.Generic;
 
 public class Skeleton : Enemy
 {
@@ -12,6 +13,11 @@ public class Skeleton : Enemy
     {
         Wait, Ready, Attacking
     }
+    public override IEnumerable<GlossaryAttack> GlossaryAttacks()
+    {
+        yield return GlossaryAttack.FromTiles("Slash", basicAttack.TileAffecteds);
+    }
+
     private void Awake()
     {
         base.enemyActionDuration = enemyAttackDuration;

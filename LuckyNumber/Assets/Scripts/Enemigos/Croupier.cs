@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 // El Crupier: alterna una ruleta en tablero de ajedrez, que obliga a moverse cada turno,
 // con una serie de aspas y rombos sobre el jugador. Después se teletransporta cerca y descansa
@@ -8,7 +9,7 @@ public class Croupier : PatternEnemy
     [SerializeField, Min(1)] private int rouletteSpins = 3;
     [SerializeField, Min(1)] private int diagonalLength = 4;
     [SerializeField, Min(0)] private int damage = 1;
-    [SerializeField, Min(1)] private int teleportDistance = 2;
+    [SerializeField, Min(1)] private int teleportDistance = 3;
     [Tooltip("Turnos sin actuar después de teletransportarse.")]
     [SerializeField, Min(0)] private int restTurns = 3;
     [Tooltip("Lo mismo con media vida o menos.")]
@@ -19,6 +20,14 @@ public class Croupier : PatternEnemy
     private Phase phase = Phase.Roulette;
     private int step;
     private Vector2Int rouletteCenter;
+
+    public override IEnumerable<GlossaryAttack> GlossaryAttacks()
+    {
+        yield return new GlossaryAttack("Roulette", AttackPatterns.Checker(Vector2Int.zero, rouletteRadius, Vector2Int.zero), damage, true);
+        yield return new GlossaryAttack("Roulette (enraged)", AttackPatterns.Checker(Vector2Int.zero, rouletteRadius + 1, Vector2Int.zero), damage, true);
+        yield return new GlossaryAttack("Cross", AttackPatterns.Diagonals(Vector2Int.zero, diagonalLength), damage, true);
+        yield return new GlossaryAttack("Diamond", AttackPatterns.Diamond(Vector2Int.zero), damage, true);
+    }
 
     public override float TakeTurn()
     {

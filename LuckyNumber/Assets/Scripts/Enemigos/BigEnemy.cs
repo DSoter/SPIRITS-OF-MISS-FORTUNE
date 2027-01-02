@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections.Generic;
 
 
 public class BigEnemy : Enemy
@@ -19,6 +20,14 @@ public class BigEnemy : Enemy
     {
         Wait, Ready, AreaAttacking, Attacking2ElRetorno, Attacking3AhoraEsPersonal, BerserkPrepare, BerserkAttack, SmashAttacking
     }
+    public override IEnumerable<GlossaryAttack> GlossaryAttacks()
+    {
+        yield return GlossaryAttack.FromTiles("Smash", smashAttack.TileAffecteds, Size);
+        yield return GlossaryAttack.FromTiles("Wave 1", innerAttack.TileAffecteds, Size);
+        yield return GlossaryAttack.FromTiles("Wave 2", outerAttack.TileAffecteds, Size);
+        yield return GlossaryAttack.FromTiles("Wave 3", outerOuterAttack.TileAffecteds, Size);
+    }
+
     private void Awake()
     {
         base.enemyActionDuration = enemyAttackDuration;

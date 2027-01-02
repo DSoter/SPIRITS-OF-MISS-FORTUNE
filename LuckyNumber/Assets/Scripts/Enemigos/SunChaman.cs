@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections.Generic;
 
 public class SunChaman : Enemy
 {
@@ -16,6 +17,12 @@ public class SunChaman : Enemy
         Wait, Ready, Attacking, CounterAttacking
     }
     public ChamanState state = ChamanState.Wait;
+    public override IEnumerable<GlossaryAttack> GlossaryAttacks()
+    {
+        yield return GlossaryAttack.FromTiles("Sun beam", beamAttack.TileAffecteds);
+        yield return GlossaryAttack.FromTiles("Counter slash", slashAttack.TileAffecteds);
+    }
+
     private void Awake()
     {
         base.enemyActionDuration = enemyAttackDuration;

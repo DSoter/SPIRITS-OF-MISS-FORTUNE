@@ -20,6 +20,17 @@ public class RockBoss : PatternEnemy
     private readonly List<RockObstacle> rocks = new List<RockObstacle>();
     private int attacksSinceRock;
 
+    public override IEnumerable<GlossaryAttack> GlossaryAttacks()
+    {
+        yield return new GlossaryAttack("Stomp 1", AttackPatterns.Ring(Vector2Int.zero, Size, 1), heavyDamage);
+        yield return new GlossaryAttack("Stomp 2", AttackPatterns.Ring(Vector2Int.zero, Size, 2), lightDamage);
+        yield return new GlossaryAttack("Stomp 3 (enraged)", AttackPatterns.Ring(Vector2Int.zero, Size, 3), lightDamage);
+        yield return new GlossaryAttack("Slam", AttackPatterns.Slam(Vector2Int.zero, Size, Vector2Int.up, 5), heavyDamage);
+        yield return new GlossaryAttack("Rock", new[] { Vector2Int.zero }, heavyDamage, true);
+        // Con media vida caen dos más, en dos diagonales al azar
+        yield return new GlossaryAttack("Rocks (enraged)", new[] { Vector2Int.zero, new Vector2Int(-1, 1), new Vector2Int(1, -1) }, heavyDamage, true);
+    }
+
     public override float TakeTurn()
     {
         if (IsDead || IsVeryFar()) { return 0; }
