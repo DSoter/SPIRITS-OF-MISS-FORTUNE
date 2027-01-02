@@ -13,7 +13,7 @@ public class CurseNotice : MonoBehaviour
 
     public static CurseNotice Create(Transform canvas, CurseData curse, TMP_FontAsset font, Sprite frame)
     {
-        RectTransform box = CreateRect("CurseNotice", canvas, new Vector2(0.28f, 0.66f), new Vector2(0.72f, 0.9f));
+        RectTransform box = UIBuilder.CreateRect("CurseNotice", canvas, new Vector2(0.28f, 0.66f), new Vector2(0.72f, 0.9f));
         CurseNotice notice = box.gameObject.AddComponent<CurseNotice>();
         notice.group = box.gameObject.AddComponent<CanvasGroup>();
         notice.group.blocksRaycasts = false;    // Los clics siguen llegando al juego
@@ -23,7 +23,7 @@ public class CurseNotice : MonoBehaviour
         border.sprite = frame;
         border.type = Image.Type.Sliced;
 
-        Image icon = CreateRect("Icon", box, new Vector2(0.04f, 0.15f), new Vector2(0.26f, 0.85f)).gameObject.AddComponent<Image>();
+        Image icon = UIBuilder.CreateRect("Icon", box, new Vector2(0.04f, 0.15f), new Vector2(0.26f, 0.85f)).gameObject.AddComponent<Image>();
         icon.sprite = curse.Icon;
         icon.preserveAspect = true;
 
@@ -44,21 +44,9 @@ public class CurseNotice : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private static RectTransform CreateRect(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax)
-    {
-        RectTransform rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
-        rect.gameObject.layer = parent.gameObject.layer;
-        rect.SetParent(parent, false);
-        rect.anchorMin = anchorMin;
-        rect.anchorMax = anchorMax;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
-        return rect;
-    }
-
     private static void CreateText(Transform parent, string text, float size, Color color, TMP_FontAsset font, Vector2 anchorMin, Vector2 anchorMax)
     {
-        TextMeshProUGUI label = CreateRect("Text", parent, anchorMin, anchorMax).gameObject.AddComponent<TextMeshProUGUI>();
+        TextMeshProUGUI label = UIBuilder.CreateRect("Text", parent, anchorMin, anchorMax).gameObject.AddComponent<TextMeshProUGUI>();
         label.font = font;
         label.text = text;
         label.color = color;

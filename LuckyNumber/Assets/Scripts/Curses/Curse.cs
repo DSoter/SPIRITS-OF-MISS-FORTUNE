@@ -43,7 +43,7 @@ public abstract class Curse : Amulet
     }
 
     // Para probarla sin esperar: avisa en el próximo turno
-    public void Hurry()
+    public override void Hurry()
     {
         if (isPrepared) { return; }
 

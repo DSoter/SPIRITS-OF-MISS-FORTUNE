@@ -44,14 +44,14 @@ public class GlossaryPanel : MonoBehaviour
         tabLabel = CreateText(root, "", 32, new Vector2(0.37f, 0.87f), new Vector2(0.63f, 0.98f));
         CreateButton(root, ">", new Vector2(0.63f, 0.88f), new Vector2(0.69f, 0.97f), () => ChangeTab(1));
 
-        list = CreateRect("List", root, new Vector2(0.03f, 0.03f), new Vector2(0.31f, 0.84f));
+        list = UIBuilder.CreateRect("List", root, new Vector2(0.03f, 0.03f), new Vector2(0.31f, 0.84f));
 
-        RectTransform box = CreateRect("Detail", root, new Vector2(0.34f, 0.03f), new Vector2(0.97f, 0.84f));
+        RectTransform box = UIBuilder.CreateRect("Detail", root, new Vector2(0.34f, 0.03f), new Vector2(0.97f, 0.84f));
         Image border = box.gameObject.AddComponent<Image>();
         border.sprite = frame;
         border.type = Image.Type.Sliced;
         border.pixelsPerUnitMultiplier = 2.4f;
-        detail = CreateRect("Content", box, Vector2.zero, Vector2.one);
+        detail = UIBuilder.CreateRect("Content", box, Vector2.zero, Vector2.one);
 
         ShowTab();
     }
@@ -192,7 +192,7 @@ public class GlossaryPanel : MonoBehaviour
     // Quien ataca en blanco y las casillas golpeadas con su daño
     private void DrawGrid(GlossaryAttack attack, int size, Color color)
     {
-        RectTransform area = CreateRect("Grid", detail, new Vector2(0.43f, 0.12f), new Vector2(0.96f, 0.94f));
+        RectTransform area = UIBuilder.CreateRect("Grid", detail, new Vector2(0.43f, 0.12f), new Vector2(0.96f, 0.94f));
 
         Dictionary<Vector2Int, int> damages = new Dictionary<Vector2Int, int>();
         foreach (var (cell, damage) in attack.Cells) { damages[cell] = damages.GetValueOrDefault(cell) + damage; }
@@ -219,7 +219,7 @@ public class GlossaryPanel : MonoBehaviour
                 Vector2Int cell = new Vector2Int(x, y);
                 bool hit = damages.TryGetValue(cell, out int damage);
 
-                RectTransform square = CreateRect("Tile", area, Vector2.one * 0.5f, Vector2.one * 0.5f);
+                RectTransform square = UIBuilder.CreateRect("Tile", area, Vector2.one * 0.5f, Vector2.one * 0.5f);
                 square.sizeDelta = Vector2.one * (tile - 2f);
                 square.anchoredPosition = (cell - (Vector2)(min + max) * 0.5f) * tile;
                 square.gameObject.AddComponent<Image>().color = hit ? color : self.Contains(cell) ? Self : Empty;
@@ -243,21 +243,9 @@ public class GlossaryPanel : MonoBehaviour
         }
     }
 
-    private static RectTransform CreateRect(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax)
-    {
-        RectTransform rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
-        rect.gameObject.layer = parent.gameObject.layer;
-        rect.SetParent(parent, false);
-        rect.anchorMin = anchorMin;
-        rect.anchorMax = anchorMax;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
-        return rect;
-    }
-
     private TMP_Text CreateText(Transform parent, string text, float size, Vector2 anchorMin, Vector2 anchorMax)
     {
-        TextMeshProUGUI label = CreateRect("Text", parent, anchorMin, anchorMax).gameObject.AddComponent<TextMeshProUGUI>();
+        TextMeshProUGUI label = UIBuilder.CreateRect("Text", parent, anchorMin, anchorMax).gameObject.AddComponent<TextMeshProUGUI>();
         label.font = font;
         label.text = text;
         label.alignment = TextAlignmentOptions.Center;
@@ -271,7 +259,7 @@ public class GlossaryPanel : MonoBehaviour
 
     private void CreateImage(Transform parent, Sprite sprite, Color color, Vector2 anchorMin, Vector2 anchorMax)
     {
-        Image image = CreateRect("Image", parent, anchorMin, anchorMax).gameObject.AddComponent<Image>();
+        Image image = UIBuilder.CreateRect("Image", parent, anchorMin, anchorMax).gameObject.AddComponent<Image>();
         image.sprite = sprite;
         image.color = color;
         image.preserveAspect = true;
@@ -280,7 +268,7 @@ public class GlossaryPanel : MonoBehaviour
 
     private Button CreateButton(Transform parent, string text, Vector2 anchorMin, Vector2 anchorMax, UnityAction onClick)
     {
-        RectTransform rect = CreateRect(text, parent, anchorMin, anchorMax);
+        RectTransform rect = UIBuilder.CreateRect(text, parent, anchorMin, anchorMax);
         rect.offsetMin = new Vector2(0, 2);
         rect.offsetMax = new Vector2(0, -2);
 

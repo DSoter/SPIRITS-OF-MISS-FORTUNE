@@ -364,6 +364,7 @@ public class CharacterAbilityManager : MonoBehaviour
     public void DecreaseMaxHealth(int amount)
     {
         maxHealth -= amount;
+        actualHealth = Math.Min(actualHealth, maxHealth);
 
         onMaxHealthModified?.Invoke(maxHealth);
     }

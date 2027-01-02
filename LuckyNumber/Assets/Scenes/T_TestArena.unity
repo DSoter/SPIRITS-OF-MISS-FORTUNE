@@ -707,7 +707,8 @@ MonoBehaviour:
   - {fileID: 844171352741402189, guid: 5451f0d3ba4d49dc9a1463ad7d47bd8c, type: 3}
   - {fileID: 844171352741402189, guid: 611f97c0ce3043eeb90c3f98c76aa135, type: 3}
   difficulty: {fileID: 11400000, guid: e0f29d02e61e41c2b850fd545d51eca7, type: 2}
-  horseshoe: {fileID: 11400000, guid: 842919f8ffdc4894aa2422868bfca240, type: 2}
+  glossary: {fileID: 11400000, guid: a0735ff043b744c69b6948e994a1c610, type: 2}
+  font: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
   extraHearts: 3
   healEveryTurn: 1
   extraAttacks: 

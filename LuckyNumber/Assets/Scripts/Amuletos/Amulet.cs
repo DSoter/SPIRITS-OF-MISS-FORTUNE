@@ -51,6 +51,9 @@ public abstract class Amulet
     // Forgets the tiles marked for the next turn, like when the floor changes
     public virtual void CancelPrepared() { }
 
+    // For testing: what it is counting is about to finish
+    public virtual void Hurry() { }
+
     protected void UpdateInfo()
     {
         StacksChanged?.Invoke();

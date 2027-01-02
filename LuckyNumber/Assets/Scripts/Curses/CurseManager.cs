@@ -25,8 +25,6 @@ public class CurseManager : MonoBehaviour
 
     private CurseData unannounced;
 
-    public IReadOnlyList<CurseData> Pool => pool;
-
     private static EnemiesManager Enemies => GameManager.Instance.enemiesManager;
     private static IEnumerable<Curse> Active => GameManager.Instance.amuletManager.GetAmulets().OfType<Curse>();
 
@@ -57,11 +55,6 @@ public class CurseManager : MonoBehaviour
             if (GameManager.Instance.IsInTransition || SceneManager.GetActiveScene().name == SceneNames.Final) { yield break; }
             yield return curse.PassTurn(this);
         }
-    }
-
-    public void HurryAll()
-    {
-        foreach (Curse curse in Active) { curse.Hurry(); }
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)

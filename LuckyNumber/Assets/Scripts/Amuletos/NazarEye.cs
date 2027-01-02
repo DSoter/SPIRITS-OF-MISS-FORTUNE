@@ -48,6 +48,14 @@ public class NazarEye : Amulet
         UpdateInfo();
     }
 
+    public override void Hurry()
+    {
+        if (isShieldActive) { return; }
+
+        enemyDeathsCount = eyeData.EnemyDeathsBetweenActivation - 1;
+        UpdateInfo();
+    }
+
     private void OnShieldBreak() 
     {
         isShieldActive = false;

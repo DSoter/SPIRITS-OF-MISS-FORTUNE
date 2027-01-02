@@ -63,6 +63,14 @@ public class Horseshoe : Amulet
         UpdateInfo();
     }
 
+    public override void Hurry()
+    {
+        if (IsPrepared) { return; }
+
+        turn = horseshoeData.Turns - 1;
+        UpdateInfo();
+    }
+
     // Same axes as the attacks of the player: X goes forward and Y to the side
     public static List<BaseDamageAbility.TileAffected> PlaceTiles(IEnumerable<BaseDamageAbility.TileAffected> tiles, Vector3 position, Vector3 direction, int stacks)
     {

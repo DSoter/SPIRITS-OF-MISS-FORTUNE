@@ -2,12 +2,13 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
 // Sala de pruebas. Q y E cambian de sala y R la repite.
-// M añade la siguiente maldición (y después de la última las quita) y N las adelanta. H da una herradura.
+// C abre el panel de amuletos y maldiciones, y N adelanta los que van por turnos o por enemigos.
 // En la sala de boss los números eligen el enemigo; en las demás, la dificultad (el piso)
 public class TestArena : MonoBehaviour
 {
@@ -33,8 +34,10 @@ public class TestArena : MonoBehaviour
     [SerializeField] private RoomTemplate[] rooms;
     [SerializeField] private DifficultyTable difficulty;
 
-    [Header("Amuletos")]
-    [SerializeField] private AmuletData horseshoe;
+    [Header("Panel de amuletos (tecla C)")]
+    [Tooltip("Salen todos los amuletos y maldiciones del glosario.")]
+    [SerializeField] private GlossaryData glossary;
+    [SerializeField] private TMP_FontAsset font;
 
     [Header("Jugador")]
     [SerializeField, Min(0)] private int extraHearts = 3;
@@ -44,6 +47,7 @@ public class TestArena : MonoBehaviour
     private EnemiesManager enemiesManager;
     private CharacterAbilityManager abilityManager;
     private MovingPlayer player;
+    private TestAmuletPanel amuletPanel;
 
     private GameObject currentRoom;
     private int roomIndex;        // 0 es la de boss; el resto, rooms[roomIndex - 1]
@@ -121,9 +125,8 @@ public class TestArena : MonoBehaviour
         else if (Keyboard.current.eKey.wasPressedThisFrame) { ChangeRoom(1); }
         else if (Keyboard.current.rKey.wasPressedThisFrame) { LoadRoom(); }
 
-        if (Keyboard.current.mKey.wasPressedThisFrame) { ChangeCurses(); }
-        if (Keyboard.current.nKey.wasPressedThisFrame) { GameManager.Instance.curseManager.HurryAll(); }
-        if (Keyboard.current.hKey.wasPressedThisFrame) { GameManager.Instance.amuletManager.AddAmulet(horseshoe); }
+        if (Keyboard.current.cKey.wasPressedThisFrame) { ToggleAmuletPanel(); }
+        if (Keyboard.current.nKey.wasPressedThisFrame) { GameManager.Instance.amuletManager.HurryAll(); }
 
         int options = roomIndex == 0 ? enemies.Length : difficulty.LevelCount;
         for (int i = 0; i < Mathf.Min(options, 9); i++)
@@ -143,12 +146,26 @@ public class TestArena : MonoBehaviour
         }
     }
 
-    private void ChangeCurses()
+    private void ToggleAmuletPanel()
     {
-        CurseManager curseManager = GameManager.Instance.curseManager;
-        CurseData next = curseManager.Pool.FirstOrDefault(curse => !curseManager.Has(curse));
-        if (next != null) { curseManager.Cast(next); }
-        else { GameManager.Instance.amuletManager.ClearAll(); }
+        if (amuletPanel != null)
+        {
+            amuletPanel.gameObject.SetActive(!amuletPanel.gameObject.activeSelf);
+            return;
+        }
+
+        Transform canvas = FindAnyObjectByType<AmuletHUD>().GetComponentInParent<Canvas>().rootCanvas.transform;
+        amuletPanel = TestAmuletPanel.Create(canvas, glossary, font,
+            (() => healEveryTurn ? "Curar cada turno: SI" : "Curar cada turno: NO", () => healEveryTurn = !healEveryTurn),
+            (() => "Perder 1 corazon", HurtPlayer),
+            (() => "Adelantar (N)", GameManager.Instance.amuletManager.HurryAll),
+            (() => "Quitar todos", TestAmuletPanel.RemoveAll));
+    }
+
+    // Para probar los que curan o protegen. Nunca lo mata
+    private void HurtPlayer()
+    {
+        if (abilityManager.ActualHealth > 1) { abilityManager.TakeDamage(1); }
     }
 
     private void ChangeRoom(int step)
@@ -251,7 +268,7 @@ public class TestArena : MonoBehaviour
         {
             text = $"Sala {rooms[roomIndex - 1].name}\nDificultad: piso {level + 1}  (teclas 1-{difficulty.LevelCount})\n{enemySummary}";
         }
-        text += "\nQ / E: cambiar de sala    R: repetir\nM: maldiciones    N: adelantarlas    H: herradura";
+        text += "\nQ / E: cambiar de sala    R: repetir\nC: amuletos y maldiciones    N: adelantarlos";
 
         float height = (text.Count(c => c == '\n') + 1) * 18;
         GUI.Label(new Rect(10, Screen.height - height - 10, 600, height), text);

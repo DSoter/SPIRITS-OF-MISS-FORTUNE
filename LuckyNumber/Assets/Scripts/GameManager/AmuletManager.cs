@@ -67,6 +67,11 @@ public class AmuletManager : MonoBehaviour
         foreach (Amulet amulet in equippedAmulets.Values) { amulet.CancelPrepared(); }
     }
 
+    public void HurryAll()
+    {
+        foreach (Amulet amulet in equippedAmulets.Values) { amulet.Hurry(); }
+    }
+
     public void ClearAll()
     {
         foreach (Amulet amulet in equippedAmulets.Values)
