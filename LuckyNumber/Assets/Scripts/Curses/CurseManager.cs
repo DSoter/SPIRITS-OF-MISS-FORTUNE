@@ -59,11 +59,6 @@ public class CurseManager : MonoBehaviour
         }
     }
 
-    public void CancelPrepared()
-    {
-        foreach (Curse curse in Active) { curse.CancelPrepared(); }
-    }
-
     public void HurryAll()
     {
         foreach (Curse curse in Active) { curse.Hurry(); }
@@ -74,7 +69,7 @@ public class CurseManager : MonoBehaviour
         // Las escenas de selección y de pausa se cargan encima sin cambiar de piso
         if (mode != LoadSceneMode.Single || GameManager.Instance == null || GameManager.Instance.gameObject != gameObject) { return; }
 
-        CancelPrepared();
+        GameManager.Instance.amuletManager.CancelPrepared();
         if (unannounced == null) { return; }
 
         if (scene.name == SceneNames.Floor) { StartCoroutine(Announce(unannounced)); }

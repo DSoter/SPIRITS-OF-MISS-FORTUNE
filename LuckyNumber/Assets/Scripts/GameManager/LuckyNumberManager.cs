@@ -70,8 +70,10 @@ public class LuckyNumberManager : MonoBehaviour
 
         onLuckyNumberModified?.Invoke(actualFace);
         yield return StartCoroutine(characterAbilityManager.ExecuteAbilities(actualFace, playerPosition, attackDirection));
+        yield return StartCoroutine(GameManager.Instance.amuletManager.PlayerActed());
         yield return StartCoroutine(enemiesManager.DoEnemiesActions());
         yield return StartCoroutine(GameManager.Instance.curseManager.PassTurn());
+        GameManager.Instance.amuletManager.EndTurn(playerScriptReference);
 
 
 
@@ -99,8 +101,10 @@ public class LuckyNumberManager : MonoBehaviour
         }
         playerScriptReference.isMoving = true;
 
+        yield return StartCoroutine(GameManager.Instance.amuletManager.PlayerActed());
         yield return (StartCoroutine(enemiesManager.DoEnemiesActions()));
         yield return StartCoroutine(GameManager.Instance.curseManager.PassTurn());
+        GameManager.Instance.amuletManager.EndTurn(playerScriptReference);
 
         characterAbilityManager.CalculatePreviewDamageAbilities(actualFace, playerPosition, attackDirection);
 

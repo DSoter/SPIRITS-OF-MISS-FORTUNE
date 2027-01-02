@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa9297800b634e038dd96760c8cd94a2, type: 3}
+  m_Name: HorseshoeData
+  m_EditorClassIdentifier: Assembly-CSharp::HorseshoeData
+  amuletName: Horseshoe
+  icon: {fileID: 21300000, guid: 687b250a3f546d940ab7e26bd328dd37, type: 3}
+  miniIcon: {fileID: 21300000, guid: a264fe1d08e052e4c812ce492ae31df2, type: 3}
+  description: "Every 7 turns, strike the enemies in front of you.\n\nSeven nails hold it in place. Hang it upwards, or the luck will pour out."
+  attack: {fileID: 11400000, guid: b05814fae074a0d48b0a248a34defb12, type: 2}
+  turns: 7

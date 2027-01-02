@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -42,6 +43,30 @@ public class AmuletManager : MonoBehaviour
             Debug.Log("The amulet you tried to remove doesn't exist on the Dictionary");
         }
     }
+
+    // After the action of the player and before the enemies
+    public IEnumerator PlayerActed()
+    {
+        foreach (Amulet amulet in GetAmulets())
+        {
+            if (GameManager.Instance.IsInTransition) { yield break; }
+            yield return amulet.OnPlayerActed();
+        }
+    }
+
+    // After the enemies and before the previews of the next turn
+    public void EndTurn(MovingPlayer player)
+    {
+        if (GameManager.Instance.IsInTransition) { return; }
+
+        foreach (Amulet amulet in GetAmulets()) { amulet.OnTurnEnded(player); }
+    }
+
+    public void CancelPrepared()
+    {
+        foreach (Amulet amulet in equippedAmulets.Values) { amulet.CancelPrepared(); }
+    }
+
     public void ClearAll()
     {
         foreach (Amulet amulet in equippedAmulets.Values)

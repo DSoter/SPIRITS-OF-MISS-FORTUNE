@@ -36,7 +36,7 @@ public abstract class Curse : Amulet
     }
 
     // Las casillas marcadas dejan de servir, por ejemplo al cambiar de piso
-    public void CancelPrepared()
+    public override void CancelPrepared()
     {
         isPrepared = false;
         UpdateInfo();

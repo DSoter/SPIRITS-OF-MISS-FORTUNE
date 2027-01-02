@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 
 public abstract class Amulet
 {
@@ -42,6 +43,13 @@ public abstract class Amulet
     {
         Unequipped?.Invoke();
     }
+
+    // For those that act by themselves every few turns
+    public virtual IEnumerator OnPlayerActed() { yield break; }
+    public virtual void OnTurnEnded(MovingPlayer player) { }
+
+    // Forgets the tiles marked for the next turn, like when the floor changes
+    public virtual void CancelPrepared() { }
 
     protected void UpdateInfo()
     {
