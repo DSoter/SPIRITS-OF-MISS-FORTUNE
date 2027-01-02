@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -15,8 +14,6 @@ public class CurseManager : MonoBehaviour
     [Header("Golpe")]
     [SerializeField] private GameObject hitboxPrefab;
     [SerializeField, Min(0.05f)] private float hitDuration = 0.25f;
-    [Tooltip("Segundos que tarda en caer el piano o en cruzar el gato.")]
-    [SerializeField, Min(0f)] private float moveDuration = 0.35f;
 
     [Header("Aviso al llegar al piso")]
     [SerializeField] private TMP_FontAsset font;
@@ -123,38 +120,33 @@ public class CurseManager : MonoBehaviour
         }
     }
 
-    // Daña al jugador y a los enemigos. Espera a que desaparezca, para que nadie entre en la casilla después
-    public IEnumerator Hit(IReadOnlyCollection<Vector2Int> cells, int damage)
+    // Daña al jugador y a los enemigos que haya en la casilla. No se ve: lo que golpea es el dibujo de la maldición
+    public void Hit(Vector2Int cell, int damage)
     {
-        AudioManager.Instance.PlaySound("enemy_attack");
-        foreach (Vector2Int cell in cells)
-        {
-            Transform parent = new GameObject("CurseStrike").transform;    // El golpe destruye a su padre al acabar
-            CurseAttackHitbox hitbox = Instantiate(hitboxPrefab, CellCenter(cell), Quaternion.identity, parent).GetComponent<CurseAttackHitbox>();
-            hitbox.LifeDuration = hitDuration;
-            hitbox.Damage = damage;
-        }
+        Transform parent = new GameObject("CurseStrike").transform;    // El golpe destruye a su padre al acabar
+        CurseAttackHitbox hitbox = Instantiate(hitboxPrefab, CellCenter(cell), Quaternion.identity, parent).GetComponent<CurseAttackHitbox>();
+        hitbox.LifeDuration = hitDuration;
+        hitbox.Damage = damage;
+    }
+
+    // Hay que esperar a que acabe el último golpe, para que nadie entre después en la casilla y lo reciba
+    public IEnumerator WaitForHits()
+    {
         yield return new WaitForSeconds(hitDuration + 0.05f);
     }
 
-    public IEnumerator MoveSprite(Sprite sprite, Vector3 from, Vector3 to)
+    // Un dibujo suelto en una casilla, por encima de los personajes. Lo destruye quien lo pide
+    public SpriteRenderer ShowSprite(Sprite sprite, Vector3 position, Color color)
     {
-        // El mismo material y capa que los golpes, por encima de los personajes
         SpriteRenderer reference = hitboxPrefab.GetComponent<SpriteRenderer>();
         SpriteRenderer image = new GameObject("CurseSprite").AddComponent<SpriteRenderer>();
         image.sharedMaterial = reference.sharedMaterial;
         image.sortingLayerID = reference.sortingLayerID;
-        image.sortingOrder = reference.sortingOrder + 1;
+        image.sortingOrder = reference.sortingOrder;
         image.sprite = sprite;
-        image.flipX = to.x < from.x;
-        image.transform.position = from;
-
-        image.transform.DOMove(to, moveDuration);
-        yield return new WaitForSeconds(moveDuration);
-
-        if (image == null) { yield break; }
-        image.transform.DOKill();
-        Destroy(image.gameObject);
+        image.color = color;
+        image.transform.position = position;
+        return image;
     }
 
     public void Summon(Enemy prefab, Vector2Int cell)

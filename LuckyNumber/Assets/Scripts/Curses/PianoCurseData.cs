@@ -7,7 +7,13 @@ public class PianoCurseData : CurseData
 
     [Header("Piano")]
     [SerializeField, Min(0)] private int damage = 2;
+    [Tooltip("Dibujo que cae. De una casilla, no el icono grande.")]
+    [SerializeField] private Sprite sprite;
+    [SerializeField, Min(0.05f)] private float fallSeconds = 0.35f;
+
     public int Damage => damage;
+    public Sprite Sprite => sprite;
+    public float FallSeconds => fallSeconds;
 
     public override Amulet CreateInstance() => new PianoCurse(this);
 }

@@ -1,4 +1,5 @@
 using System.Collections;
+using DG.Tweening;
 using UnityEngine;
 
 // Marca la casilla del jugador y en el turno siguiente cae un piano, que aplasta a quien haya allí
@@ -24,7 +25,20 @@ public class PianoCurse : Curse
     protected override IEnumerator Strike(CurseManager manager)
     {
         Vector3 ground = CurseManager.CellCenter(target);
-        yield return manager.MoveSprite(data.Icon, ground + Vector3.up * 6f, ground);
-        yield return manager.Hit(new[] { target }, data.Damage);
+        SpriteRenderer piano = manager.ShowSprite(data.Sprite, ground + Vector3.up * 6f, Color.white);
+
+        piano.transform.DOMove(ground, data.FallSeconds).SetEase(Ease.InQuad);    // Cada vez más rápido
+        yield return new WaitForSeconds(data.FallSeconds);
+
+        // El daño llega al tocar el suelo, y el piano se queda ahí mientras dura
+        AudioManager.Instance.PlaySound("enemy_attack");
+        manager.Hit(target, data.Damage);
+        yield return manager.WaitForHits();
+
+        if (piano != null)
+        {
+            piano.transform.DOKill();
+            Object.Destroy(piano.gameObject);
+        }
     }
 }
