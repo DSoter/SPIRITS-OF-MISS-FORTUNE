@@ -6,4 +6,5 @@ public class GlossaryData : ScriptableObject
 {
     public BaseDamageAbility[] attacks;
     public Enemy[] enemies;
+    public AmuletData[] charms;
 }

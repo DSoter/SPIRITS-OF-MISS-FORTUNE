@@ -51,6 +51,9 @@ public class TestArena : MonoBehaviour
     // Las casillas van desde (min) hasta (min + size - 1)
     private Vector2Int Min => new Vector2Int(-size.x / 2, -size.y / 2);
 
+    // Lo que se consigue o se derrota aquí no cuenta para el glosario
+    private void Awake() => Discovery.IsRecording = false;
+
     private IEnumerator Start()
     {
         player = FindAnyObjectByType<MovingPlayer>();
@@ -75,6 +78,7 @@ public class TestArena : MonoBehaviour
 
     private void OnDestroy()
     {
+        Discovery.IsRecording = true;
         if (enemiesManager != null) { enemiesManager.OnEnemiesTurnStarted -= HealPlayer; }
     }
 

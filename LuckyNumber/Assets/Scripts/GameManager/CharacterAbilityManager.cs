@@ -181,6 +181,7 @@ public class CharacterAbilityManager : MonoBehaviour
         int[] posibleFacesNormalAttack = { 2, 4, 6 };
 
         damageAbilitiesArray.Add(new DamageAbility(defaultCharacterDefaultAbility, posibleFacesNormalAttack));
+        Discovery.AddAttack(defaultCharacterDefaultAbility);
         AttacksModified?.Invoke();
     }
 
@@ -301,6 +302,7 @@ public class CharacterAbilityManager : MonoBehaviour
         int[] faces = { face };
 
         damageAbilitiesArray.Add(new DamageAbility(ability, faces));
+        Discovery.AddAttack(ability);
         AttacksModified?.Invoke();
     }
 

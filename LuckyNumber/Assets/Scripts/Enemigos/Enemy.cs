@@ -51,6 +51,7 @@ public class Enemy : MonoBehaviour
         Debug.Log($"El enemigo ha recibido {damage} puntos de daño");
 
         if (actualHealth <= 0) {
+            Discovery.AddEnemy(this);
             AudioManager.Instance.PlaySound("enemy_dead");
             FindAnyObjectByType<CharacterAbilityManager>().AddKarma(karmaNumber);
             StartCoroutine(AnimateAndDestroy());

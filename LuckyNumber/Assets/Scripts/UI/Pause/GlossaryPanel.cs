@@ -14,7 +14,8 @@ public class GlossaryPanel : MonoBehaviour
     [SerializeField] private TMP_FontAsset font;
     [SerializeField] private Sprite frame;
 
-    private static readonly string[] Tabs = { "Attacks", "Enemies" };
+    private static readonly string[] Tabs = { "Attacks", "Enemies", "Charms" };
+    private const string Unknown = "???";
 
     private static readonly Color Background = new Color(0.066f, 0.019f, 0.109f, 1f);
     private static readonly Color Empty = new Color(1f, 1f, 1f, 0.08f);
@@ -69,9 +70,13 @@ public class GlossaryPanel : MonoBehaviour
         Clear(list);
         entries.Clear();
 
-        string[] names = tab == 0
-            ? data.attacks.Select(attack => attack.abilityName).ToArray()
-            : data.enemies.Select(enemy => ReadableName(enemy.name)).ToArray();
+        // Lo que aún no se ha encontrado no dice ni el nombre
+        string[] names = tab switch
+        {
+            0 => data.attacks.Select(attack => Discovery.HasAttack(attack) ? attack.abilityName : Unknown).ToArray(),
+            1 => data.enemies.Select(enemy => Discovery.HasEnemy(enemy) ? ReadableName(enemy.name) : Unknown).ToArray(),
+            _ => data.charms.Select(charm => Discovery.HasCharm(charm) ? charm.Name : Unknown).ToArray()
+        };
 
         // De arriba a abajo, repartiendo el alto para que quepan todos
         float height = 1f / Mathf.Max(names.Length, 8);
@@ -100,8 +105,34 @@ public class GlossaryPanel : MonoBehaviour
 
         if (entries.Count == 0) { return; }
 
-        if (tab == 0) { ShowAttack(data.attacks[selected]); }
-        else { ShowEnemy(data.enemies[selected]); }
+        switch (tab)
+        {
+            case 0:
+                if (Discovery.HasAttack(data.attacks[selected])) { ShowAttack(data.attacks[selected]); }
+                else { ShowUnknown("Not found yet"); }
+                break;
+            case 1:
+                if (Discovery.HasEnemy(data.enemies[selected])) { ShowEnemy(data.enemies[selected]); }
+                else { ShowUnknown("Not defeated yet"); }
+                break;
+            default:
+                if (Discovery.HasCharm(data.charms[selected])) { ShowCharm(data.charms[selected]); }
+                else { ShowUnknown("Not found yet"); }
+                break;
+        }
+    }
+
+    private void ShowUnknown(string reason)
+    {
+        CreateText(detail, Unknown, 64, new Vector2(0.1f, 0.45f), new Vector2(0.9f, 0.75f));
+        CreateText(detail, reason, 22, new Vector2(0.1f, 0.3f), new Vector2(0.9f, 0.42f));
+    }
+
+    private void ShowCharm(AmuletData charm)
+    {
+        CreateText(detail, charm.Name, 28, new Vector2(0.05f, 0.82f), new Vector2(0.95f, 0.95f));
+        CreateImage(detail, charm.Icon, Color.white, new Vector2(0.3f, 0.44f), new Vector2(0.7f, 0.8f));
+        CreateText(detail, charm.Description, 20, new Vector2(0.08f, 0.06f), new Vector2(0.92f, 0.4f));
     }
 
     private void ShowAttack(BaseDamageAbility attack)

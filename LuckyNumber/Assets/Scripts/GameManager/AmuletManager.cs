@@ -10,6 +10,7 @@ public class AmuletManager : MonoBehaviour
 
     public void AddAmulet(AmuletData amulet)
     {
+        Discovery.AddCharm(amulet);
         if (equippedAmulets.ContainsKey(amulet))                    // If the Amulet is on the dictionary, just increment its number of stacks.
         {
             equippedAmulets[amulet].Earn();

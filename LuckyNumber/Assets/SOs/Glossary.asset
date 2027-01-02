@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: Glossary
   m_EditorClassIdentifier: Assembly-CSharp::GlossaryData
   attacks:
-  - {fileID: 11400000, guid: b05814fae074a0d48b0a248a34defb12, type: 2}
   - {fileID: 11400000, guid: 06572d7a41fa14f4faa7a81286631a8b, type: 2}
   - {fileID: 11400000, guid: 012d82cd20985714dbad44fe0d2f9bab, type: 2}
   - {fileID: 11400000, guid: b9862b63a0f33af4380bc60f5845d138, type: 2}
@@ -28,3 +27,8 @@ MonoBehaviour:
   - {fileID: 2831752102422342463, guid: 20292158e7fdc1f4399760dfa4a8b91e, type: 3}
   - {fileID: 2831752102422342463, guid: 56d0c08b0cca437680b9be65dd1cfd8a, type: 3}
   - {fileID: 9134164237366201167, guid: 72360dc9868e41d7a19eac6f416cdf13, type: 3}
+  charms:
+  - {fileID: 11400000, guid: bcb98e12a323adb4a96abfd61390d906, type: 2}
+  - {fileID: 11400000, guid: 8e3d848267c30dc4a9b2bd10f6602568, type: 2}
+  - {fileID: 11400000, guid: 2a30d9e6d65ee2b49a6a052676723c29, type: 2}
+  - {fileID: 11400000, guid: 1aebed8d6901b2643b4a9f9d4e511bc1, type: 2}
