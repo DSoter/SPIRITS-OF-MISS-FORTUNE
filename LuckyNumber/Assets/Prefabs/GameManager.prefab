@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 6052416782250698884}
   - component: {fileID: 969045688864395058}
   - component: {fileID: 8870099861742537835}
+  - component: {fileID: 5120034412790006613}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameController
@@ -159,3 +160,25 @@ MonoBehaviour:
   floorCount: 3
   useTestingSeed: 0
   testingSeed: 1
+--- !u!114 &5120034412790006613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8026091022699971987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84806d56a3844179bcc18901d7c3f9d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CurseManager
+  pool:
+  - {fileID: 11400000, guid: df4da397276a4b1f8c71b82b4c3d4245, type: 2}
+  - {fileID: 11400000, guid: 861874e0b3b945d7ac88180b13563e98, type: 2}
+  - {fileID: 11400000, guid: 781bac5412e04ff183946dc28af7c7b1, type: 2}
+  hitboxPrefab: {fileID: 3857662673929460525, guid: b7c1d2ba092b4464aabeffde97fb27da, type: 3}
+  hitDuration: 0.25
+  moveDuration: 0.35
+  font: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
+  frame: {fileID: 21300000, guid: ad54eeeda2b54ce44a975c2b1b3599d6, type: 3}
+  noticeSeconds: 4

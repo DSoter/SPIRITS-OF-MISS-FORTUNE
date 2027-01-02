@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ef3f61ef6c2435ea4ba1503b7240111, type: 3}
+  m_Name: ScarecrowCurse
+  m_EditorClassIdentifier: Assembly-CSharp::ScarecrowCurseData
+  amuletName: Scarecrow
+  icon: {fileID: 21300000, guid: 857b371049af401eb63954bff4a1f97f, type: 3}
+  miniIcon: {fileID: 21300000, guid: d684ef3e234a481db9f52647a812b72d, type: 3}
+  description: "Two crows appear around you. Stand on their tile and they won't land.\n\nIt was meant to scare them away, not to call them."
+  turns: 23
+  crowPrefab: {fileID: -3752790832937265994, guid: f485d0c2d7c1b2e47bad222e540a2824, type: 3}
+  crows: 2
+  radius: 6

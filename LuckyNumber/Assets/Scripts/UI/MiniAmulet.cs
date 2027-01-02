@@ -36,7 +36,7 @@ public class MiniAmulet : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     private void UpdateInfo()
     {
-        count.text = $"{amulet.Stacks}";
+        count.text = $"{amulet.Counter}";
         infoDescription.text = amulet.Info;   // La descripción puede depender de los stacks
     }
 

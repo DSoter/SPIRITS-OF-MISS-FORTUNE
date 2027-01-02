@@ -240,6 +240,7 @@ public class EnemiesManager : MonoBehaviour
     // Para los enemigos que eligen sus casillas. Los muros son los del turno actual
     public Vector2Int GetCell(Vector3 position) => WorldToCell(position);
     public bool IsWallCell(Vector2Int cell) => IsWall(cell);
+    public bool IsPickupCell(Vector2Int cell) => pickupCells.Contains(cell);
 
     public Enemy GetEnemyAt(Vector2Int cell, Enemy except = null)
     {

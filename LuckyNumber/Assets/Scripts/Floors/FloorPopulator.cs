@@ -57,6 +57,7 @@ public class FloorPopulator : MonoBehaviour
         }
 
         runManager.AdvanceFloor();
+        GameManager.Instance.curseManager.CastRandomCurse();
         sceneController.ExitScene(SceneNames.Floor);
     }
 

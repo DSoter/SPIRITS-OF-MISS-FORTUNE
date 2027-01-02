@@ -1,0 +1,35 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+// Marca casillas lejos del jugador y en el turno siguiente aparece un cuervo en cada una
+public class ScarecrowCurse : Curse
+{
+    private readonly ScarecrowCurseData data;
+    private List<Vector2Int> targets = new List<Vector2Int>();
+
+    protected override string Warning => "The crows come for you";
+
+    public ScarecrowCurse(ScarecrowCurseData data) : base(data)
+    {
+        this.data = data;
+    }
+
+    protected override bool Prepare(CurseManager manager)
+    {
+        targets = CursePatterns.Around(manager.PlayerCell, data.Radius, data.Crows, manager.FreeCells(), count => Random.Range(0, count));
+        manager.ShowPreview(targets, 0);
+        return targets.Count > 0;
+    }
+
+    // Si alguien se ha puesto encima de la casilla, ese cuervo no aparece
+    protected override IEnumerator Strike(CurseManager manager)
+    {
+        foreach (Vector2Int cell in targets)
+        {
+            if (manager.IsFree(cell)) { manager.Summon(data.CrowPrefab, cell); }
+        }
+        Physics2D.SyncTransforms();
+        yield break;
+    }
+}

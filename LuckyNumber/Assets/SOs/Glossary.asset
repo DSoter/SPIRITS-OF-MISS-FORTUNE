@@ -32,3 +32,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8e3d848267c30dc4a9b2bd10f6602568, type: 2}
   - {fileID: 11400000, guid: 2a30d9e6d65ee2b49a6a052676723c29, type: 2}
   - {fileID: 11400000, guid: 1aebed8d6901b2643b4a9f9d4e511bc1, type: 2}
+  curses:
+  - {fileID: 11400000, guid: df4da397276a4b1f8c71b82b4c3d4245, type: 2}
+  - {fileID: 11400000, guid: 861874e0b3b945d7ac88180b13563e98, type: 2}
+  - {fileID: 11400000, guid: 781bac5412e04ff183946dc28af7c7b1, type: 2}

@@ -6,5 +6,6 @@ public enum RandomStream
     Chest = 2,
     Shop = 3,
     Altar = 4,
-    Layout = 5
+    Layout = 5,
+    Curse = 6
 }

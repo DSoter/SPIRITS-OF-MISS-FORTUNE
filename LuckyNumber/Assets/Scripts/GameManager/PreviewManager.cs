@@ -68,6 +68,7 @@ public class PreviewManager : MonoBehaviour
                 }
                 return;
             case TypeTile.EnemyAttack:
+            case TypeTile.CurseAttack:
                 foreach (TilePreview tile in tilesPreviewed)
                 {
                     if (tile.typeTile == typeTile)
@@ -139,7 +140,8 @@ public class PreviewManager : MonoBehaviour
             {
                 Vector3 position = new Vector3(tile.coordX, tile.coordY, tile.coordZ);
                 GameObject instantiatedTile = poolingManager.GetCurseAttackPreview(position);
-                instantiatedTile.gameObject.GetComponentInChildren<TextMeshProUGUI>().text = tile.damagePoint.ToString();
+                // Las que no hacen daño, como las de los cuervos, van sin número
+                instantiatedTile.gameObject.GetComponentInChildren<TextMeshProUGUI>().text = tile.damagePoint > 0 ? tile.damagePoint.ToString() : string.Empty;
                 previewTilesInstantited.Add(instantiatedTile);
             }
         }

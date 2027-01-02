@@ -11,6 +11,7 @@ public class GameManager : Singleton<GameManager>
 
     [HideInInspector] public AmuletManager amuletManager;
     [HideInInspector] public RunManager runManager;
+    [HideInInspector] public CurseManager curseManager;
 
     // While it is true the player can neither act nor take damage
     public bool IsInTransition { get; private set; }
@@ -32,6 +33,7 @@ public class GameManager : Singleton<GameManager>
         previewManager = GetComponent<PreviewManager>();
         amuletManager = GetComponent<AmuletManager>();
         runManager = GetComponent<RunManager>();
+        curseManager = GetComponent<CurseManager>();
 
         runManager.StartNewRun();
     }

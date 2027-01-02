@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
 // Sala de pruebas. Q y E cambian de sala y R la repite.
+// M añade la siguiente maldición (y después de la última las quita) y N las adelanta.
 // En la sala de boss los números eligen el enemigo; en las demás, la dificultad (el piso)
 public class TestArena : MonoBehaviour
 {
@@ -117,6 +118,9 @@ public class TestArena : MonoBehaviour
         else if (Keyboard.current.eKey.wasPressedThisFrame) { ChangeRoom(1); }
         else if (Keyboard.current.rKey.wasPressedThisFrame) { LoadRoom(); }
 
+        if (Keyboard.current.mKey.wasPressedThisFrame) { ChangeCurses(); }
+        if (Keyboard.current.nKey.wasPressedThisFrame) { GameManager.Instance.curseManager.HurryAll(); }
+
         int options = roomIndex == 0 ? enemies.Length : difficulty.LevelCount;
         for (int i = 0; i < Mathf.Min(options, 9); i++)
         {
@@ -133,6 +137,14 @@ public class TestArena : MonoBehaviour
                 LoadRoom();
             }
         }
+    }
+
+    private void ChangeCurses()
+    {
+        CurseManager curseManager = GameManager.Instance.curseManager;
+        CurseData next = curseManager.Pool.FirstOrDefault(curse => !curseManager.Has(curse));
+        if (next != null) { curseManager.Cast(next); }
+        else { GameManager.Instance.amuletManager.ClearAll(); }
     }
 
     private void ChangeRoom(int step)
@@ -197,6 +209,7 @@ public class TestArena : MonoBehaviour
             Destroy(old.gameObject);
         }
         enemiesManager.EnemiesReferences.Clear();
+        GameManager.Instance.curseManager.CancelPrepared();    // Sus casillas eran de lo que había antes
         GameManager.Instance.previewManager.CleanLastPreview();
     }
 
@@ -234,7 +247,7 @@ public class TestArena : MonoBehaviour
         {
             text = $"Sala {rooms[roomIndex - 1].name}\nDificultad: piso {level + 1}  (teclas 1-{difficulty.LevelCount})\n{enemySummary}";
         }
-        text += "\nQ / E: cambiar de sala    R: repetir";
+        text += "\nQ / E: cambiar de sala    R: repetir\nM: maldiciones    N: adelantarlas";
 
         float height = (text.Count(c => c == '\n') + 1) * 18;
         GUI.Label(new Rect(10, Screen.height - height - 10, 600, height), text);

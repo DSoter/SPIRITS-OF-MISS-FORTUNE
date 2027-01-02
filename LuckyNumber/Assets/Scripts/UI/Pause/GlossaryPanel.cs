@@ -14,7 +14,7 @@ public class GlossaryPanel : MonoBehaviour
     [SerializeField] private TMP_FontAsset font;
     [SerializeField] private Sprite frame;
 
-    private static readonly string[] Tabs = { "Attacks", "Enemies", "Charms" };
+    private static readonly string[] Tabs = { "Attacks", "Enemies", "Charms", "Curses" };
     private const string Unknown = "???";
 
     private static readonly Color Background = new Color(0.066f, 0.019f, 0.109f, 1f);
@@ -75,6 +75,7 @@ public class GlossaryPanel : MonoBehaviour
         {
             0 => data.attacks.Select(attack => Discovery.HasAttack(attack) ? attack.abilityName : Unknown).ToArray(),
             1 => data.enemies.Select(enemy => Discovery.HasEnemy(enemy) ? ReadableName(enemy.name) : Unknown).ToArray(),
+            3 => data.curses.Select(curse => Discovery.HasCharm(curse) ? curse.Name : Unknown).ToArray(),
             _ => data.charms.Select(charm => Discovery.HasCharm(charm) ? charm.Name : Unknown).ToArray()
         };
 
@@ -115,6 +116,10 @@ public class GlossaryPanel : MonoBehaviour
                 if (Discovery.HasEnemy(data.enemies[selected])) { ShowEnemy(data.enemies[selected]); }
                 else { ShowUnknown("Not defeated yet"); }
                 break;
+            case 3:
+                if (Discovery.HasCharm(data.curses[selected])) { ShowCurse(data.curses[selected]); }
+                else { ShowUnknown("Not suffered yet"); }
+                break;
             default:
                 if (Discovery.HasCharm(data.charms[selected])) { ShowCharm(data.charms[selected]); }
                 else { ShowUnknown("Not found yet"); }
@@ -128,11 +133,17 @@ public class GlossaryPanel : MonoBehaviour
         CreateText(detail, reason, 22, new Vector2(0.1f, 0.3f), new Vector2(0.9f, 0.42f));
     }
 
+    private void ShowCurse(CurseData curse)
+    {
+        ShowCharm(curse);
+        CreateText(detail, $"Every {curse.Turns} turns", 20, new Vector2(0.08f, 0.02f), new Vector2(0.92f, 0.09f)).color = Gold;
+    }
+
     private void ShowCharm(AmuletData charm)
     {
         CreateText(detail, charm.Name, 28, new Vector2(0.05f, 0.82f), new Vector2(0.95f, 0.95f));
         CreateImage(detail, charm.Icon, Color.white, new Vector2(0.3f, 0.44f), new Vector2(0.7f, 0.8f));
-        CreateText(detail, charm.Description, 20, new Vector2(0.08f, 0.06f), new Vector2(0.92f, 0.4f));
+        CreateText(detail, charm.Description, 20, new Vector2(0.08f, 0.1f), new Vector2(0.92f, 0.4f));
     }
 
     private void ShowAttack(BaseDamageAbility attack)

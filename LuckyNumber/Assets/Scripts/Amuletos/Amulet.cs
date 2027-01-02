@@ -11,6 +11,9 @@ public abstract class Amulet
     protected int stacks = 0;                                 
     public int Stacks { get { return stacks; } }            
 
+    // The number on its icon
+    public virtual int Counter => stacks;
+
     public abstract string Info { get; }
 
     public event Action StacksChanged;

@@ -15,5 +15,6 @@ public static class GlossaryMenu
         foreach (BaseDamageAbility attack in data.attacks) { Discovery.Set(attack, found); }
         foreach (Enemy enemy in data.enemies) { Discovery.Set(enemy, found); }
         foreach (AmuletData charm in data.charms) { Discovery.Set(charm, found); }
+        foreach (CurseData curse in data.curses) { Discovery.Set(curse, found); }
     }
 }
