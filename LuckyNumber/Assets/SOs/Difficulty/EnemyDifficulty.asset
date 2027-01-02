@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc52483a75304635a037d51417f61d78, type: 3}
+  m_Name: EnemyDifficulty
+  m_EditorClassIdentifier: Assembly-CSharp::DifficultyTable
+  enemies:
+  - enemy: {fileID: -3752790832937265994, guid: f485d0c2d7c1b2e47bad222e540a2824, type: 3}
+    weight: 1
+  - enemy: {fileID: 4157661057789492739, guid: 4166174670e6b3548bacc2614590dd02, type: 3}
+    weight: 2
+  - enemy: {fileID: 9134164237366201167, guid: 0f077c1d9c1ff6845aec5433603d9582, type: 3}
+    weight: 3
+  - enemy: {fileID: 5323909107486752987, guid: 74ccdb83d19a485bbddf7caa58585039, type: 3}
+    weight: 5
+  - enemy: {fileID: 5323909107486752987, guid: f927ef2493759724f9afe776733a353b, type: 3}
+    weight: 6
+  levels:
+  - budget: 8
+    maxWeight: 3
+  - budget: 14
+    maxWeight: 5
+  - budget: 22
+    maxWeight: 6

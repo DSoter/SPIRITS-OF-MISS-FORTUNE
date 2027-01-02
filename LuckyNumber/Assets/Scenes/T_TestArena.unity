@@ -699,6 +699,14 @@ MonoBehaviour:
   - {fileID: -3752790832937265994, guid: f485d0c2d7c1b2e47bad222e540a2824, type: 3}
   - {fileID: 9134164237366201167, guid: 0f077c1d9c1ff6845aec5433603d9582, type: 3}
   startingEnemy: 0
+  rooms:
+  - {fileID: 844171352741402189, guid: b687b1f4e35a485b8a56366caafaa2bd, type: 3}
+  - {fileID: 844171352741402189, guid: d669eddef64d40cfb9da2ca480b6e3e9, type: 3}
+  - {fileID: 844171352741402189, guid: 78a93dc158a14e19b71f724977cafe08, type: 3}
+  - {fileID: 844171352741402189, guid: 372828706b554a85a16d1783992bf93c, type: 3}
+  - {fileID: 844171352741402189, guid: 5451f0d3ba4d49dc9a1463ad7d47bd8c, type: 3}
+  - {fileID: 844171352741402189, guid: 611f97c0ce3043eeb90c3f98c76aa135, type: 3}
+  difficulty: {fileID: 11400000, guid: e0f29d02e61e41c2b850fd545d51eca7, type: 2}
   extraHearts: 3
   healEveryTurn: 1
   extraAttacks: 

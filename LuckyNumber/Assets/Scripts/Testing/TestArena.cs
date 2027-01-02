@@ -1,11 +1,13 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
-// Sala de pruebas: pinta una sala grande y saca el enemigo elegido. Con los números se cambia de enemigo
+// Sala de pruebas. Q y E cambian de sala y R la repite.
+// En la sala de boss los números eligen el enemigo; en las demás, la dificultad (el piso)
 public class TestArena : MonoBehaviour
 {
     [Serializable]
@@ -15,16 +17,20 @@ public class TestArena : MonoBehaviour
         [UnityEngine.Range(1, 6)] public int face;
     }
 
-    [Header("Sala")]
+    [Header("Sala de boss")]
     [SerializeField] private GameObject roomPrefab;
     [SerializeField] private TileBase floorTile;
     [SerializeField] private TileBase wallTile;
     [SerializeField] private Vector2Int size = new Vector2Int(17, 13);
 
-    [Header("Enemigos (teclas 1-9)")]
+    [Header("Enemigos de la sala de boss (teclas 1-9)")]
     [SerializeField] private Enemy[] enemies;
     [Tooltip("El que aparece al cargar la escena, empezando en 0.")]
     [SerializeField, Min(0)] private int startingEnemy;
+
+    [Header("Salas con enemigos")]
+    [SerializeField] private RoomTemplate[] rooms;
+    [SerializeField] private DifficultyTable difficulty;
 
     [Header("Jugador")]
     [SerializeField, Min(0)] private int extraHearts = 3;
@@ -35,14 +41,20 @@ public class TestArena : MonoBehaviour
     private CharacterAbilityManager abilityManager;
     private MovingPlayer player;
 
+    private GameObject currentRoom;
+    private int roomIndex;        // 0 es la de boss; el resto, rooms[roomIndex - 1]
+    private int enemyIndex;
+    private int level;
+    private readonly System.Random random = new System.Random();
+    private string enemySummary = "";
+
     // Las casillas van desde (min) hasta (min + size - 1)
     private Vector2Int Min => new Vector2Int(-size.x / 2, -size.y / 2);
 
     private IEnumerator Start()
     {
-        PaintRoom();
         player = FindAnyObjectByType<MovingPlayer>();
-        player.transform.position = new Vector3(0.5f, Min.y + 2.5f, 0);
+        BuildBossRoom();
 
         yield return null;    // Los managers y el HUD ya han arrancado
 
@@ -57,7 +69,8 @@ public class TestArena : MonoBehaviour
         if (extraHearts > 0) { abilityManager.AddMaxHealth(extraHearts); }
         enemiesManager.OnEnemiesTurnStarted += HealPlayer;
 
-        Spawn(startingEnemy);
+        enemyIndex = startingEnemy;
+        Spawn(enemyIndex);
     }
 
     private void OnDestroy()
@@ -70,9 +83,12 @@ public class TestArena : MonoBehaviour
         if (healEveryTurn) { abilityManager.Heal(abilityManager.MaxHealth); }
     }
 
-    private void PaintRoom()
+    private void BuildBossRoom()
     {
-        Tilemap[] tilemaps = Instantiate(roomPrefab, transform).GetComponentsInChildren<Tilemap>();
+        currentRoom = Instantiate(roomPrefab, transform);
+        player.transform.position = new Vector3(0.5f, Min.y + 2.5f, 0);
+
+        Tilemap[] tilemaps = currentRoom.GetComponentsInChildren<Tilemap>();
         Tilemap walls = tilemaps.First(tilemap => tilemap.CompareTag("Wall"));
         Tilemap floor = tilemaps.First(tilemap => tilemap != walls);
 
@@ -93,17 +109,83 @@ public class TestArena : MonoBehaviour
         if (enemiesManager == null || Keyboard.current == null) { return; }
         if (PauseSystem.IsPaused || GameManager.Instance.IsInTransition || player.isMoving) { return; }
 
-        for (int i = 0; i < Mathf.Min(enemies.Length, 9); i++)
+        if (Keyboard.current.qKey.wasPressedThisFrame) { ChangeRoom(-1); }
+        else if (Keyboard.current.eKey.wasPressedThisFrame) { ChangeRoom(1); }
+        else if (Keyboard.current.rKey.wasPressedThisFrame) { LoadRoom(); }
+
+        int options = roomIndex == 0 ? enemies.Length : difficulty.LevelCount;
+        for (int i = 0; i < Mathf.Min(options, 9); i++)
         {
-            if (Keyboard.current[(Key)((int)Key.Digit1 + i)].wasPressedThisFrame) { Spawn(i); }
+            if (!Keyboard.current[(Key)((int)Key.Digit1 + i)].wasPressedThisFrame) { continue; }
+
+            if (roomIndex == 0)
+            {
+                enemyIndex = i;
+                Spawn(enemyIndex);
+            }
+            else
+            {
+                level = i;
+                LoadRoom();
+            }
         }
     }
 
-    // Quita todo lo que haya y saca el enemigo en la parte de arriba
-    private void Spawn(int index)
+    private void ChangeRoom(int step)
     {
-        if (index < 0 || index >= enemies.Length || enemies[index] == null) { return; }
+        int count = rooms.Length + 1;
+        roomIndex = (roomIndex + step + count) % count;
+        LoadRoom();
+    }
 
+    // Monta de cero la sala actual, con el jugador en la entrada
+    private void LoadRoom()
+    {
+        ClearEnemies();
+
+        // Se desactiva antes para que sus muros dejen de contar ya
+        currentRoom.SetActive(false);
+        Destroy(currentRoom);
+        abilityManager.Heal(abilityManager.MaxHealth);
+
+        if (roomIndex == 0)
+        {
+            BuildBossRoom();
+            Spawn(enemyIndex);
+            return;
+        }
+
+        RoomTemplate room = Instantiate(rooms[roomIndex - 1], transform);
+        currentRoom = room.gameObject;
+
+        // Entra por la puerta de abajo
+        RoomDoor entrance = room.Doors.First(door => door.Direction == Vector2Int.down);
+        player.transform.position = entrance.transform.position + Vector3.up;
+
+        SpawnEncounter(room);
+    }
+
+    private void SpawnEncounter(RoomTemplate room)
+    {
+        List<RoomMarker> markers = room.Markers
+            .Where(marker => marker.Type == MarkerType.Enemies)
+            .OrderBy(_ => random.Next())
+            .ToList();
+        List<Enemy> encounter = difficulty.Compose(level, markers.Count, random);
+
+        for (int i = 0; i < encounter.Count; i++)
+        {
+            enemiesManager.AddEnemy(Instantiate(encounter[i], markers[i].transform.position, Quaternion.identity));
+        }
+        Physics2D.SyncTransforms();
+
+        int total = encounter.Sum(difficulty.Weight);
+        string names = string.Join(", ", encounter.GroupBy(enemy => enemy.name).Select(group => $"{group.Count()} {group.Key}"));
+        enemySummary = $"Peso {total}/{difficulty.Budget(level)}: {names}";
+    }
+
+    private void ClearEnemies()
+    {
         foreach (Enemy old in enemiesManager.EnemiesReferences)
         {
             if (old == null) { continue; }
@@ -112,6 +194,14 @@ public class TestArena : MonoBehaviour
         }
         enemiesManager.EnemiesReferences.Clear();
         GameManager.Instance.previewManager.CleanLastPreview();
+    }
+
+    // Sala de boss: quita todo lo que haya y saca el enemigo en la parte de arriba
+    private void Spawn(int index)
+    {
+        if (index < 0 || index >= enemies.Length || enemies[index] == null) { return; }
+
+        ClearEnemies();
 
         Enemy prefab = enemies[index];
         // Los de 2x2 van centrados entre casillas
@@ -128,9 +218,21 @@ public class TestArena : MonoBehaviour
 
     private void OnGUI()
     {
-        if (PauseSystem.IsPaused) { return; }
+        if (PauseSystem.IsPaused || difficulty == null) { return; }
 
-        string list = string.Join("\n", enemies.Select((enemy, i) => $"{i + 1}: {(enemy != null ? enemy.name : "-")}"));
-        GUI.Label(new Rect(10, Screen.height - 160, 250, 150), list);
+        string text;
+        if (roomIndex == 0)
+        {
+            string list = string.Join("\n", enemies.Select((enemy, i) => $"{i + 1}: {(enemy != null ? enemy.name : "-")}"));
+            text = $"Sala de boss\n{list}";
+        }
+        else
+        {
+            text = $"Sala {rooms[roomIndex - 1].name}\nDificultad: piso {level + 1}  (teclas 1-{difficulty.LevelCount})\n{enemySummary}";
+        }
+        text += "\nQ / E: cambiar de sala    R: repetir";
+
+        float height = (text.Count(c => c == '\n') + 1) * 18;
+        GUI.Label(new Rect(10, Screen.height - height - 10, 600, height), text);
     }
 }
