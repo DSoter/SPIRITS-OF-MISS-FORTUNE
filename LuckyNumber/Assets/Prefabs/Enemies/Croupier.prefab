@@ -194,7 +194,9 @@ MonoBehaviour:
   rouletteSpins: 3
   diagonalLength: 4
   damage: 1
-  teleportDistance: 3
+  teleportDistance: 2
+  restTurns: 3
+  enragedRestTurns: 2
 --- !u!1001 &3518354364835683622
 PrefabInstance:
   m_ObjectHideFlags: 0

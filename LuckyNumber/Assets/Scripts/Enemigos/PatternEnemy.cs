@@ -13,6 +13,9 @@ public abstract class PatternEnemy : Enemy
     private readonly List<(Vector2Int cell, int damage)> prepared = new List<(Vector2Int, int)>();
     private GameObject stairs;
     private int startingHealth;
+    private int restingTurns;
+    private SpriteRenderer body;
+    private Color awakeColor;
 
     protected bool HasPrepared => prepared.Count > 0;
     protected bool IsBelowHalfHealth => actualHealth * 2 <= startingHealth;
@@ -22,6 +25,8 @@ public abstract class PatternEnemy : Enemy
         enemyActionDuration = attackDuration;
         NosDespertamos();
         startingHealth = actualHealth;
+        body = GetComponent<SpriteRenderer>();
+        awakeColor = body.color;
 
         Stairs found = isBoss ? FindAnyObjectByType<Stairs>() : null;
         if (found != null)
@@ -35,6 +40,26 @@ public abstract class PatternEnemy : Enemy
     {
         if (damage >= actualHealth && stairs != null) { stairs.SetActive(true); }
         base.TakeDamage(damage);
+    }
+
+    // Turnos sin hacer nada, oscurecido para que se vea que es el momento de pegarle
+    protected void Rest(int turns)
+    {
+        restingTurns = turns;
+        if (turns > 0) { body.color = new Color(awakeColor.r * 0.45f, awakeColor.g * 0.45f, awakeColor.b * 0.45f, awakeColor.a); }
+    }
+
+    // Gasta un turno de descanso, si le queda alguno
+    protected bool SpendRestTurn()
+    {
+        if (restingTurns > 0)
+        {
+            restingTurns--;
+            return true;
+        }
+
+        body.color = awakeColor;
+        return false;
     }
 
     // Casilla inferior izquierda
@@ -59,9 +84,10 @@ public abstract class PatternEnemy : Enemy
     // Enseña las casillas. El golpe llega al llamar a Strike
     protected void Prepare(IEnumerable<Vector2Int> cells, int damage)
     {
+        HashSet<Vector2Int> room = RoomCells();
         foreach (Vector2Int cell in cells)
         {
-            if (enemiesManager.IsWallCell(cell)) { continue; }
+            if (!room.Contains(cell)) { continue; }    // Ni muros ni fuera de la sala
 
             prepared.Add((cell, damage));
             Vector3 center = CellCenter(cell);
@@ -72,6 +98,12 @@ public abstract class PatternEnemy : Enemy
                 damagePoint = damage
             });
         }
+    }
+
+    // El suelo que rodea al jugador
+    protected HashSet<Vector2Int> RoomCells()
+    {
+        return AttackPatterns.Reachable(PlayerCell, 16, enemiesManager.IsWallCell);
     }
 
     // Golpea lo preparado. También rompe las rocas que haya en esas casillas

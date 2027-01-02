@@ -104,7 +104,8 @@ public class RockBoss : PatternEnemy
             }
         }
 
-        rockTargets.RemoveAll(enemiesManager.IsWallCell);
+        HashSet<Vector2Int> room = RoomCells();
+        rockTargets.RemoveAll(cell => !room.Contains(cell));
         Prepare(rockTargets, heavyDamage);
     }
 

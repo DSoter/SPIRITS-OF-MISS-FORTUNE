@@ -2,26 +2,24 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Embestidor: en línea recta con el jugador marca el pasillo y al turno siguiente se lanza por él.
-// Si se estrella contra un muro o una roca se queda aturdido
+// Después descansa. Si se ha estrellado contra un muro o una roca, descansa más
 public class Charger : PatternEnemy
 {
     [SerializeField, Min(1)] private int chargeLength = 8;
     [SerializeField, Min(1)] private int sightRange = 6;
     [SerializeField, Min(0)] private int chargeDamage = 1;
-    [SerializeField, Min(0)] private int stunTurns = 2;
+    [Tooltip("Turnos sin actuar después de una embestida.")]
+    [SerializeField, Min(0)] private int recoverTurns = 2;
+    [Tooltip("Turnos sin actuar si la embestida acaba contra algo.")]
+    [SerializeField, Min(0)] private int stunTurns = 3;
 
     private Vector2Int chargeDirection;
-    private int stunned;
 
     public override float TakeTurn()
     {
         if (IsDead || IsVeryFar()) { return 0; }
 
-        if (stunned > 0)
-        {
-            stunned--;
-            return 0;
-        }
+        if (SpendRestTurn()) { return 0; }
 
         if (HasPrepared) { return Charge(); }
 
@@ -70,13 +68,14 @@ public class Charger : PatternEnemy
     {
         CancelPrepared();
         Vector2Int end = Anchor;
+        bool crashed = false;
 
         for (int i = 1; i <= chargeLength; i++)
         {
             Vector2Int cell = Anchor + chargeDirection * i;
             if (IsSolid(cell))
             {
-                stunned = stunTurns;
+                crashed = true;
                 if (enemiesManager.GetEnemyAt(cell, this) is RockObstacle) { HitCell(cell, chargeDamage); }
                 break;
             }
@@ -86,6 +85,7 @@ public class Charger : PatternEnemy
             end = cell;
         }
 
+        Rest(crashed ? stunTurns : recoverTurns);
         StartCoroutine(MoveTo(CellCenter(end)));
         return attackDuration;
     }

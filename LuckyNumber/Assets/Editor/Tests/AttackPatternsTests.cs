@@ -43,6 +43,15 @@ public class AttackPatternsTests
             AttackPatterns.Slam(Vector2Int.zero, 2, Vector2Int.right, 1));
     }
 
+    // Una sala de 5x5 rodeada por un muro de una casilla, sin nada detrás
+    [Test]
+    public void Reachable_StaysInsideTheRoom()
+    {
+        bool IsWall(Vector2Int cell) => Mathf.Max(Mathf.Abs(cell.x), Mathf.Abs(cell.y)) == 3;
+
+        Assert.AreEqual(25, AttackPatterns.Reachable(Vector2Int.zero, 16, IsWall).Count);
+    }
+
     private static void CheckEveryStepIsSafe(List<Vector2Int> cells)
     {
         Assert.IsTrue(cells.Contains(Player));

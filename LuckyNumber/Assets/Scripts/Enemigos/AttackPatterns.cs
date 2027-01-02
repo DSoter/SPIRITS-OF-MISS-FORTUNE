@@ -45,6 +45,30 @@ public static class AttackPatterns
         }
     }
 
+    // Casillas a las que se llega desde start sin cruzar muros, a range pasos como mucho.
+    // Sirve para no salirse de la sala: al otro lado de sus muros no hay más muros
+    public static HashSet<Vector2Int> Reachable(Vector2Int start, int range, System.Func<Vector2Int, bool> isWall)
+    {
+        HashSet<Vector2Int> reached = new HashSet<Vector2Int> { start };
+        List<Vector2Int> border = new List<Vector2Int> { start };
+        Vector2Int[] steps = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+
+        for (int i = 0; i < range; i++)
+        {
+            List<Vector2Int> next = new List<Vector2Int>();
+            foreach (Vector2Int cell in border)
+            {
+                foreach (Vector2Int step in steps)
+                {
+                    Vector2Int neighbour = cell + step;
+                    if (!isWall(neighbour) && reached.Add(neighbour)) { next.Add(neighbour); }
+                }
+            }
+            border = next;
+        }
+        return reached;
+    }
+
     // Aspa: el centro y las cuatro diagonales. Cualquier paso la esquiva
     public static IEnumerable<Vector2Int> Diagonals(Vector2Int center, int length)
     {

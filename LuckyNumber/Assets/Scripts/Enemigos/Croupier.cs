@@ -1,14 +1,18 @@
 using UnityEngine;
 
 // El Crupier: alterna una ruleta en tablero de ajedrez, que obliga a moverse cada turno,
-// con una serie de aspas y rombos sobre el jugador. Después se teletransporta cerca
+// con una serie de aspas y rombos sobre el jugador. Después se teletransporta cerca y descansa
 public class Croupier : PatternEnemy
 {
     [SerializeField, Min(1)] private int rouletteRadius = 3;
     [SerializeField, Min(1)] private int rouletteSpins = 3;
     [SerializeField, Min(1)] private int diagonalLength = 4;
     [SerializeField, Min(0)] private int damage = 1;
-    [SerializeField, Min(1)] private int teleportDistance = 3;
+    [SerializeField, Min(1)] private int teleportDistance = 2;
+    [Tooltip("Turnos sin actuar después de teletransportarse.")]
+    [SerializeField, Min(0)] private int restTurns = 3;
+    [Tooltip("Lo mismo con media vida o menos.")]
+    [SerializeField, Min(0)] private int enragedRestTurns = 2;
 
     private enum Phase { Roulette, Cards, Teleport }
 
@@ -18,7 +22,7 @@ public class Croupier : PatternEnemy
 
     public override float TakeTurn()
     {
-        if (IsDead || IsVeryFar()) { return 0; }
+        if (IsDead || IsVeryFar() || SpendRestTurn()) { return 0; }
 
         bool struck = HasPrepared;
         if (struck) { Strike(); }
@@ -62,20 +66,37 @@ public class Croupier : PatternEnemy
         phase = next;
     }
 
-    // A una casilla libre a cierta distancia del jugador
+    // A una casilla libre de la sala, cerca del jugador. Si no cabe a la distancia pedida, más cerca
     private float Teleport()
     {
         Vector2Int[] directions = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
         int first = Random.Range(0, directions.Length);
+        Rest(IsBelowHalfHealth ? enragedRestTurns : restTurns);
 
-        for (int i = 0; i < directions.Length; i++)
+        for (int distance = teleportDistance; distance > 0; distance--)
         {
-            Vector2Int cell = PlayerCell + directions[(first + i) % directions.Length] * teleportDistance;
-            if (enemiesManager.IsWallCell(cell) || enemiesManager.GetEnemyAt(cell, this) != null) { continue; }
+            for (int i = 0; i < directions.Length; i++)
+            {
+                Vector2Int direction = directions[(first + i) % directions.Length];
+                if (!IsClearLine(PlayerCell, direction, distance)) { continue; }
 
-            StartCoroutine(MoveTo(CellCenter(cell)));
-            return moveDuration;
+                Vector2Int cell = PlayerCell + direction * distance;
+                if (enemiesManager.GetEnemyAt(cell, this) != null) { continue; }
+
+                StartCoroutine(MoveTo(CellCenter(cell)));
+                return moveDuration;
+            }
         }
         return 0;
+    }
+
+    // Sin muros por medio, para no saltar al otro lado de la pared
+    private bool IsClearLine(Vector2Int from, Vector2Int direction, int length)
+    {
+        for (int i = 1; i <= length; i++)
+        {
+            if (enemiesManager.IsWallCell(from + direction * i)) { return false; }
+        }
+        return true;
     }
 }

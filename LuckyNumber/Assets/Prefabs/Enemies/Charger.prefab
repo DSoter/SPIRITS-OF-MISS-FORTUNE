@@ -193,7 +193,8 @@ MonoBehaviour:
   chargeLength: 8
   sightRange: 6
   chargeDamage: 1
-  stunTurns: 2
+  recoverTurns: 2
+  stunTurns: 3
 --- !u!1001 &3518354364835683622
 PrefabInstance:
   m_ObjectHideFlags: 0
